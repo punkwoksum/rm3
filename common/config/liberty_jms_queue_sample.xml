@@ -1,0 +1,51 @@
+...
+!-- JMS Queue for Portal System -->
+<messagingEngine>
+    <queue id="BackgroundRecoveryQueue"/>
+    <queue id="PaymentMethodAvailEnquiryQueue"/>
+    <queue id="PSDRExporterScheduleJobQueue"/>
+</messagingEngine>
+
+<jmsQueue id="queue/BackgroundRecoveryQueue" jndiName="queue/BackgroundRecoveryQueue">
+    <properties.wasJms queueName="BackgroundRecoveryQueue"/>
+</jmsQueue>
+<jmsActivationSpec id="queue/BackgroundRecoveryQueue.ac">
+    <properties.wasJms destinationRef="queue/BackgroundRecoveryQueue"/>
+</jmsActivationSpec>
+
+<jmsQueue id="queue/PaymentMethodAvailEnquiryQueue" jndiName="queue/PaymentMethodAvailEnquiryQueue">
+    <properties.wasJms queueName="PaymentMethodAvailEnquiryQueue"/>
+</jmsQueue>
+<jmsActivationSpec id="queue/PaymentMethodAvailEnquiryQueue.ac">
+    <properties.wasJms destinationRef="queue/PaymentMethodAvailEnquiryQueue"/>
+</jmsActivationSpec>
+
+<jmsQueue id="queue/PSDRExporterScheduleJobQueue" jndiName="queue/PSDRExporterScheduleJobQueue">
+    <properties.wasJms queueName="PSDRExporterScheduleJobQueue"/>
+</jmsQueue>
+<jmsActivationSpec id="queue/PSDRExporterScheduleJobQueue.ac">
+    <properties.wasJms destinationRef="queue/PSDRExporterScheduleJobQueue"/>
+</jmsActivationSpec>
+ 
+<connectionManager id="jms/ConnectionManager" minPoolSize="2" maxPoolSize="5"/>
+<jmsQueueConnectionFactory id="jmsQueueConnectionFactory" jndiName="jms/ConnectionFactory" connectionManagerRef="jms/ConnectionManager">
+    <properties.wasJms/>
+</jmsQueueConnectionFactory>
+
+
+
+!-- JMS Queue for Departmental System -->
+<messagingEngine>
+    <queue id="PSDRImporterScheduleJobQueue"/>
+    <queue id="PaymentReconScheduleJobQueue"/>
+</messagingEngine>
+
+<jmsQueue id="queue/PSDRImporterScheduleJobQueue" jndiName="queue/PSDRImporterScheduleJobQueue">
+    <properties.wasJms queueName="PSDRImporterScheduleJobQueue"/>
+</jmsQueue>
+<jmsActivationSpec id="queue/PSDRImporterScheduleJobQueue.ac">
+    <properties.wasJms destinationRef="queue/PSDRImporterScheduleJobQueue"/>
+</jmsActivationSpec>
+
+<jmsQueue id="queue/PaymentReconScheduleJobQueue" jndiName="queue/PaymentReconScheduleJobQueue">
+    <properties.wasJms queueName="PaymentReconScheduleJobQueue"/>

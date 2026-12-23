@@ -1,0 +1,151 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>reconciliation_payment_portal_web_api</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_reconciliation_payment_portal_web_api</artifactId>
+    <packaging>war</packaging>
+
+    <properties>
+        <revision>${reconciliation_payment_portal_web_api.version}</revision>
+        <maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/Payment</module.dist.dir>
+        <module.release.no>1</module.release.no>
+    </properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_payment_common</artifactId>
+            <version>${payment_common.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>gcis_ss_pki_rest_client</artifactId>
+                    <groupId>hk.gov.gcis.ss</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>gcis_ss_pki_soap_client</artifactId>
+                    <groupId>hk.gov.gcis.ss</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>gcis_ss_msg_rest_client</artifactId>
+                    <groupId>hk.gov.gcis.ss</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>gcis_ss_msg_soap_client</artifactId>
+                    <groupId>hk.gov.gcis.ss</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>java-uuid-generator</artifactId>
+                    <groupId>com.fasterxml.uuid</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_reconciliation_payment_portal_web</artifactId>
+            <version>${reconciliation_payment_portal_web.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>gcis_rm_paymentclient_kit</artifactId>
+                    <groupId>hk.gov.gcis.rm</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>gcis_rm_keyservice_ejb</artifactId>
+                    <groupId>hk.gov.gcis.rm</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>quartz</artifactId>
+                    <groupId>org.quartz-scheduler</groupId>
+                </exclusion>
+                <exclusion>
+                    <artifactId>xmlsec</artifactId>
+                    <groupId>org.apache.santuario</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+        
+        
+        <!-- Jakarta EE 10 API START -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Jakarta EE 10 API END -->
+
+
+        <!-- Apache Common Libraries START -->
+        <dependency>
+            <artifactId>commons-lang3</artifactId>
+            <groupId>org.apache.commons</groupId>
+            <version>${commons-lang3.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+            <version>${commons-logging.version}</version>
+        </dependency>
+        <!-- Apache Common Libraries END -->
+
+
+        <!-- Jackson libraries START -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
+            <artifactId>jackson-jakarta-rs-json-provider</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.module</groupId>
+            <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
+        </dependency>
+        <!-- Jackson libraries END -->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy todir="${module.dist.dir}/portal/lib" overwrite="true">
+                                    <fileset dir="${project.build.directory}">
+                                        <include name="*.war"/>
+                                    </fileset>
+                                </copy>
+
+                                <checksum todir="${module.dist.dir}/portal/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                    <fileset dir="${module.dist.dir}/portal/lib">
+                                        <include name="*.war"/>
+                                    </fileset>
+                                </checksum>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

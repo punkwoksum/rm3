@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>Refund Search</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			
+			<ui:repeat value="#{gcis_rm_payment_reconciliation_dept_refund_refund.allPaymentMethodFiInfoList}" var="paymentMethodFiInfoList">
+				<script type="text/javascript">//<![CDATA[
+				var list_#{paymentMethodFiInfoList.fiCode} = new Array();
+				//]]></script>
+				<ui:repeat value="#{paymentMethodFiInfoList.paymentMethodInfoList}" var="paymentMethodFiInfo" varStatus="paymentMethodFiInfoStatus">
+					<script type="text/javascript">//<![CDATA[
+					list_#{paymentMethodFiInfoList.fiCode}[#{paymentMethodFiInfoStatus.index}] = new Option("#{paymentMethodFiInfo.paymentMethodName}", "#{paymentMethodFiInfo.paymentMethodCode}");
+					//]]></script>
+				</ui:repeat>
+			</ui:repeat>
+			
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function refundSearch() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					toForm['submitForm:merchantId'].value = fromForm['inputForm:merchantId'].value;
+					toForm['submitForm:fiCode'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].value;
+					toForm['submitForm:fiName'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].text;
+					toForm['submitForm:paymentMtdCode'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].value;
+					toForm['submitForm:paymentMtdName'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].text;
+					toForm['submitForm:txDateFromDay'].value = fromForm['inputForm:txDateFromDay'].value;
+					toForm['submitForm:txDateFromMonth'].value = fromForm['inputForm:txDateFromMonth'].value;
+					toForm['submitForm:txDateFromYear'].value = fromForm['inputForm:txDateFromYear'].value;
+					toForm['submitForm:txDateToDay'].value = fromForm['inputForm:txDateToDay'].value;
+					toForm['submitForm:txDateToMonth'].value = fromForm['inputForm:txDateToMonth'].value;
+					toForm['submitForm:txDateToYear'].value = fromForm['inputForm:txDateToYear'].value;
+					toForm['submitForm:refundAckDateFromDay'].value = fromForm['inputForm:refundAckDateFromDay'].value;
+					toForm['submitForm:refundAckDateFromMonth'].value = fromForm['inputForm:refundAckDateFromMonth'].value;
+					toForm['submitForm:refundAckDateFromYear'].value = fromForm['inputForm:refundAckDateFromYear'].value;
+					toForm['submitForm:refundAckDateToDay'].value = fromForm['inputForm:refundAckDateToDay'].value;
+					toForm['submitForm:refundAckDateToMonth'].value = fromForm['inputForm:refundAckDateToMonth'].value;
+					toForm['submitForm:refundAckDateToYear'].value = fromForm['inputForm:refundAckDateToYear'].value;
+					var obj = fromForm['inputForm:refundStatus'];
+					for(var i = 0; i < obj.length; i++) {
+					    if(obj[i].checked){
+					    	toForm['submitForm:refundStatus'].value = obj[i].value;
+					    	break;
+					    }
+					}
+					
+					toForm['submitForm:submitButton'].click();
+				}
+
+				function updatePaymentMethodList(x) {
+					var selectedarray = eval("list_" + x);
+					var form = document.inputForm;
+					var i = 0;
+					var selectedIndex = 0;
+					for (var m = form["inputForm:paymentMtdCode"].options.length - 1; m > 0; m--)
+						form["inputForm:paymentMtdCode"].options[m] = null;
+					for (i = 0; i < selectedarray.length; i++) {
+						form["inputForm:paymentMtdCode"].options[i] = selectedarray[i];
+			//]]>
+						if (selectedarray[i].value == &quot;<h:outputText value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}" escape="false"/>&quot;)
+			//<![CDATA[
+							selectedIndex = i;
+					}
+					form["inputForm:paymentMtdCode"].options[selectedIndex].selected = true;
+				}
+
+				function resetPaymentMethod() {
+					updatePaymentMethodList(document.inputForm["inputForm:fiCode"].options[document.inputForm["inputForm:fiCode"].selectedIndex].value);
+				}
+
+				function goBack() {
+					if (buttonPressed) return;
+					buttonPressed = true;
+			//]]>
+					document.location.href = &quot;<h:outputText value="#{request.contextPath}" escape="false"/>/refund/refund.jsf&quot;;
+			//<![CDATA[
+				}
+			//]]>
+			</script>
+				
+			<ui:fragment rendered='#{empty requestScope.showDefaultDateFlag or requestScope.showDefaultDateFlag != "false"}'>
+				<script type="text/javascript">//<![CDATA[
+					function showDefaultDate() {
+						//yesterday
+						var prevdate = new Date();
+						var tmpdate = prevdate.getTime();
+						tmpdate -= 24 * 60 * 60 * 1000;
+						prevdate.setTime(tmpdate);
+						var prevyear = prevdate.getFullYear();
+						var prevmonth = prevdate.getMonth() + 1;
+						var prevday = prevdate.getDate();
+
+						//today
+						var curdate  = new Date();
+						var curyear = curdate.getFullYear();
+						var curmonth = curdate.getMonth() + 1;
+						var curday = curdate.getDate();
+
+						document.inputForm["inputForm:refundAckDateFromDay"].value = (("" + prevday).length == 1)?("0" + prevday):("" + prevday);
+						document.inputForm["inputForm:refundAckDateFromMonth"].value = (("" + prevmonth).length == 1)?("0" + prevmonth):("" + prevmonth);
+						document.inputForm["inputForm:refundAckDateFromYear"].value = "" + prevyear;
+
+						document.inputForm["inputForm:refundAckDateToDay"].value = (("" + curday).length == 1)?("0" + curday):("" + curday);
+						document.inputForm["inputForm:refundAckDateToMonth"].value = (("" + curmonth).length == 1)?("0" + curmonth):("" + curmonth);
+						document.inputForm["inputForm:refundAckDateToYear"].value = "" + curyear;
+					}
+				//]]></script>
+			</ui:fragment>
+			<ui:fragment rendered='#{!empty requestScope.showDefaultDateFlag and requestScope.showDefaultDateFlag == "false"}'>
+				<script type="text/javascript">//<![CDATA[
+					function showDefaultDate() {
+					}
+				//]]></script>
+			</ui:fragment>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;" onload="showDefaultDate()">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="2">#{paymentrecon_dept['common.label.refund']}<br/></td>
+						</tr>
+						<tr>
+							<td colspan="2"><font color="red"><h:messages/></font></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:outputText value="&#160;" escape="false"/></td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['refundSearch.label.selectCriteria']} </td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" width="25%">#{paymentrecon_dept['common.label.txDate']}: </td>
+							<td class="tableItem"><h:inputText id="txDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromDay}" maxlength="2" size="2"/> / <h:inputText id="txDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromMonth}" maxlength="2" size="2"/> / <h:inputText id="txDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromYear}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span> to <h:inputText id="txDateToDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToDay}" maxlength="2" size="2"/> / <h:inputText id="txDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToMonth}" maxlength="2" size="2"/> / <h:inputText id="txDateToYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToYear}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" width="25%">#{paymentrecon_dept['common.label.refundAckDate']}: </td>
+							<td class="tableItem"><h:inputText id="refundAckDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromDay}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromMonth}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromYear}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span> to <h:inputText id="refundAckDateToDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToDay}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToMonth}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateToYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToYear}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.fiName']} : </td>
+							<td class="tableItem">
+								<h:selectOneMenu id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiCode}" onchange="updatePaymentMethodList(this.options[this.selectedIndex].value)">
+									<f:selectItems value="#{gcis_rm_payment_reconciliation_dept_refund_refund.allPaymentMethodFiInfoList}" var="p" itemValue="#{p.fiCode}" itemLabel="#{p.fiName}"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.paymentMtdName']} : </td>
+							<td class="tableItem">
+								<h:selectOneMenu id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}">
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.merchantID']}: </td>
+							<td class="tableItem"><h:inputText id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.merchantId}" maxlength="15" size="20"/></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.refundStatus']} :</td>
+							<td class="tableItem">
+								<h:selectOneRadio id="refundStatus" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus}">
+									<f:selectItem itemValue="Y" itemLabel="Yes"/>
+									<f:selectItem itemValue="N" itemLabel="No"/>
+									<f:selectItem itemValue="" itemLabel="All"/>
+								</h:selectOneRadio>
+							</td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2">
+								<h:commandButton type="button" value="#{paymentrecon_dept['refundSearch.button.submit']}" onclick="refundSearch()"/>
+								<h:commandButton type="button" value="#{paymentrecon_dept['refundSearch.button.back']}" onclick="goBack()"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.merchantId}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdName}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiName}"/>
+				<h:inputHidden id="txDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromDay}"/>
+				<h:inputHidden id="txDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromMonth}"/>
+				<h:inputHidden id="txDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromYear}"/>
+				<h:inputHidden id="txDateToDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToDay}"/>
+				<h:inputHidden id="txDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToMonth}"/>
+				<h:inputHidden id="txDateToYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToYear}"/>
+				<h:inputHidden id="refundAckDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromDay}"/>
+				<h:inputHidden id="refundAckDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromMonth}"/>
+				<h:inputHidden id="refundAckDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromYear}"/>
+				<h:inputHidden id="refundAckDateToDay" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToDay}"/>
+				<h:inputHidden id="refundAckDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToMonth}"/>
+				<h:inputHidden id="refundAckDateToYear" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToYear}"/>
+				<h:inputHidden id="refundStatus" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_refund_refund.search}">
+					<f:setPropertyActionListener value="true" target="#{gcis_rm_payment_reconciliation_dept_refund_refund.validateFlag}"/>
+				</h:commandButton>
+			</h:form>
+
+			<script type="text/javascript">
+			//<![CDATA[
+				resetPaymentMethod();
+			//]]>
+			</script>
+		</h:body>
+	</f:view>
+</html>

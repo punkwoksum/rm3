@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--xtools2_universal_type_manager-->
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:DB2Model="http:///com/ibm/db/models/db2/db2.ecore" xmlns:LUW="http:///com/ibm/db/models/db2/luw.ecore" xmlns:SQLConstraints="http:///org/eclipse/wst/rdb/models/sql/constraints.ecore" xmlns:SQLDataTypes="http:///org/eclipse/wst/rdb/models/sql/datatypes.ecore">
+  <LUW:LUWDatabase xmi:id="_CfNVoHqrEduoiIliojB4cg" name="rmtest" vendor="DB2 UDB" version="V8.2" schemas="_CiViIHqrEduoiIliojB4cg _Ctg3enqrEduoiIliojB4cg"/>
+  <DB2Model:DB2Schema xmi:id="_CiViIHqrEduoiIliojB4cg" name="DB2ADMIN" tables="_Ctg3YHqrEduoiIliojB4cg _Ctg4AnqrEduoiIliojB4cg _Ctg373qrEduoiIliojB4cg _Ctg3fnqrEduoiIliojB4cg _Ctg4FHqrEduoiIliojB4cg _Ctg31nqrEduoiIliojB4cg _Ctg3k3qrEduoiIliojB4cg" database="_CfNVoHqrEduoiIliojB4cg"/>
+  <LUW:LUWTable xmi:id="_Ctg3YHqrEduoiIliojB4cg" name="PA_POS_PSDO" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg3d3qrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3YXqrEduoiIliojB4cg" name="TRAN_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3YnqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3Y3qrEduoiIliojB4cg" name="ATTEMPT_NO" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg3ZHqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3ZXqrEduoiIliojB4cg" name="PAYMENT_TOKEN">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3ZnqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="1024"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3Z3qrEduoiIliojB4cg" name="SIGNATURE">
+      <containedType xsi:type="SQLDataTypes:BinaryStringDataType" xmi:id="_Ctg3aHqrEduoiIliojB4cg" name="BLOB" primitiveType="BINARY_LARGE_OBJECT" length="66560"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3aXqrEduoiIliojB4cg" name="SIGN_GEN_DT" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3anqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3a3qrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3bHqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3bXqrEduoiIliojB4cg" name="CREATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3bnqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg3b3qrEduoiIliojB4cg" name="SQL061122142007030" members="_Ctg3YXqrEduoiIliojB4cg _Ctg3Y3qrEduoiIliojB4cg"/>
+    <constraints xsi:type="SQLConstraints:ForeignKey" xmi:id="_Ctg3cHqrEduoiIliojB4cg" name="FK_PPPT_1" members="_Ctg3YXqrEduoiIliojB4cg _Ctg3Y3qrEduoiIliojB4cg" uniqueConstraint="_Ctg30nqrEduoiIliojB4cg" referencedTable="_Ctg3k3qrEduoiIliojB4cg">
+      <eAnnotations xmi:id="_Ctg3cXqrEduoiIliojB4cg" source="FK_MODELING_RELATIONSHIP">
+        <details xmi:id="_Ctg3cnqrEduoiIliojB4cg" key="FK_IS_IDENTIFYING_RELATIONSHIP" value="true"/>
+        <details xmi:id="_Ctg3c3qrEduoiIliojB4cg" key="FK_CHILD_MULTIPLICITY" value="*"/>
+        <details xmi:id="_Ctg3dHqrEduoiIliojB4cg" key="FK_CHILD_ROLE_NAME" value=""/>
+        <details xmi:id="_Ctg3dXqrEduoiIliojB4cg" key="FK_PARENT_MULTIPLICITY" value="0..1"/>
+        <details xmi:id="_Ctg3dnqrEduoiIliojB4cg" key="FK_PARENT_ROLE_NAME" value=""/>
+      </eAnnotations>
+    </constraints>
+  </LUW:LUWTable>
+  <DB2Model:DB2Index xmi:id="_Ctg3d3qrEduoiIliojB4cg" name="SQL061122142006820" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg3YHqrEduoiIliojB4cg">
+    <members xmi:id="_Ctg3eHqrEduoiIliojB4cg" column="_Ctg3YXqrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg3eXqrEduoiIliojB4cg" column="_Ctg3Y3qrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+  <DB2Model:DB2Schema xmi:id="_Ctg3enqrEduoiIliojB4cg" name="SYSIBM" indices="_Ctg3e3qrEduoiIliojB4cg _Ctg37XqrEduoiIliojB4cg _Ctg303qrEduoiIliojB4cg _Ctg3_3qrEduoiIliojB4cg _Ctg4NXqrEduoiIliojB4cg _Ctg3d3qrEduoiIliojB4cg _Ctg4OnqrEduoiIliojB4cg" database="_CfNVoHqrEduoiIliojB4cg"/>
+  <DB2Model:DB2Index xmi:id="_Ctg3e3qrEduoiIliojB4cg" name="SQL061122142005950" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg3fnqrEduoiIliojB4cg">
+    <members xmi:id="_Ctg3fHqrEduoiIliojB4cg" column="_Ctg3f3qrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg3fXqrEduoiIliojB4cg" column="_Ctg3gXqrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+  <LUW:LUWTable xmi:id="_Ctg3fnqrEduoiIliojB4cg" name="PA_POS_PAY_TRAN_SUMMARY" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg3e3qrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3f3qrEduoiIliojB4cg" name="TRAN_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3gHqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3gXqrEduoiIliojB4cg" name="ATTEMPT_NO" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg3gnqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3g3qrEduoiIliojB4cg" name="PAYMENT_SUMMARY_HTML">
+      <containedType xsi:type="SQLDataTypes:BinaryStringDataType" xmi:id="_Ctg3hHqrEduoiIliojB4cg" name="BLOB" primitiveType="BINARY_LARGE_OBJECT" length="66560"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3hXqrEduoiIliojB4cg" name="PAYMENT_SUMMARY_XML">
+      <containedType xsi:type="SQLDataTypes:BinaryStringDataType" xmi:id="_Ctg3hnqrEduoiIliojB4cg" name="BLOB" primitiveType="BINARY_LARGE_OBJECT" length="66560"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3h3qrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3iHqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3iXqrEduoiIliojB4cg" name="CREATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3inqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg3i3qrEduoiIliojB4cg" name="SQL061122142006150" members="_Ctg3f3qrEduoiIliojB4cg _Ctg3gXqrEduoiIliojB4cg"/>
+    <constraints xsi:type="SQLConstraints:ForeignKey" xmi:id="_Ctg3jHqrEduoiIliojB4cg" name="FK_PPPTS_1" members="_Ctg3f3qrEduoiIliojB4cg _Ctg3gXqrEduoiIliojB4cg" uniqueConstraint="_Ctg30nqrEduoiIliojB4cg" referencedTable="_Ctg3k3qrEduoiIliojB4cg">
+      <eAnnotations xmi:id="_Ctg3jXqrEduoiIliojB4cg" source="FK_MODELING_RELATIONSHIP">
+        <details xmi:id="_Ctg3jnqrEduoiIliojB4cg" key="FK_IS_IDENTIFYING_RELATIONSHIP" value="true"/>
+        <details xmi:id="_Ctg3j3qrEduoiIliojB4cg" key="FK_CHILD_MULTIPLICITY" value="*"/>
+        <details xmi:id="_Ctg3kHqrEduoiIliojB4cg" key="FK_CHILD_ROLE_NAME" value=""/>
+        <details xmi:id="_Ctg3kXqrEduoiIliojB4cg" key="FK_PARENT_MULTIPLICITY" value="0..1"/>
+        <details xmi:id="_Ctg3knqrEduoiIliojB4cg" key="FK_PARENT_ROLE_NAME" value=""/>
+      </eAnnotations>
+    </constraints>
+  </LUW:LUWTable>
+  <LUW:LUWTable xmi:id="_Ctg3k3qrEduoiIliojB4cg" name="PA_POS_PAY_TRAN" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg303qrEduoiIliojB4cg" referencingForeignKeys="_Ctg3jHqrEduoiIliojB4cg _Ctg3cHqrEduoiIliojB4cg _Ctg35nqrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3lHqrEduoiIliojB4cg" name="TRAN_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3lXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3lnqrEduoiIliojB4cg" name="ATTEMPT_NO" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg3l3qrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3mHqrEduoiIliojB4cg" name="PAYMENT_ID" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3mXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="16"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3mnqrEduoiIliojB4cg" name="APP_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3m3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="8"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3nHqrEduoiIliojB4cg" name="APP_BRANCH_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3nXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="2"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3nnqrEduoiIliojB4cg" name="APP_REF_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3n3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3oHqrEduoiIliojB4cg" name="CURRENCY_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3oXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="3"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3onqrEduoiIliojB4cg" name="PAYMENT_AMT" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg3o3qrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3pHqrEduoiIliojB4cg" name="LOCALE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3pXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="5"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3pnqrEduoiIliojB4cg" name="RETURN_URL" nullable="false">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3p3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="512"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3qHqrEduoiIliojB4cg" name="IP_ADDR" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3qXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="15"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3qnqrEduoiIliojB4cg" name="PREF_PAYMENT_MTD_LIST" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3q3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="64"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3rHqrEduoiIliojB4cg" name="PSDO_GEN_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3rXqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3rnqrEduoiIliojB4cg" name="PAYMENT_STATUS" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3r3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="4"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3sHqrEduoiIliojB4cg" name="AVAIL_PAYMENT_MTD_LIST" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3sXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="64"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3snqrEduoiIliojB4cg" name="SELECTED_FI_CODE" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3s3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="4"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3tHqrEduoiIliojB4cg" name="SELECTED_PAYMENT_MTD_CODE" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3tXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="2"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3tnqrEduoiIliojB4cg" name="MERCHANT_ID" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3t3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="15"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3uHqrEduoiIliojB4cg" name="BRAND_NAME" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3uXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="10"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3unqrEduoiIliojB4cg" name="RESPONSE_CODE" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3u3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="4"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3vHqrEduoiIliojB4cg" name="FI_LINK_KEY" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3vXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="50"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3vnqrEduoiIliojB4cg" name="FI_TRACE_KEY" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3v3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="50"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3wHqrEduoiIliojB4cg" name="PSDR_GEN_DT" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3wXqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3wnqrEduoiIliojB4cg" name="REC_RETRY_COUNT" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg3w3qrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3xHqrEduoiIliojB4cg" name="RECON_FI_FILE_ID" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3xXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3xnqrEduoiIliojB4cg" name="RECON_STATUS" defaultValue="'PN'">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3x3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="2"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3yHqrEduoiIliojB4cg" name="SETTLEMENT_DATE" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:DateDataType" xmi:id="_Ctg3yXqrEduoiIliojB4cg" name="DATE" primitiveType="DATE"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3ynqrEduoiIliojB4cg" name="EXPORT_STATUS" defaultValue="'PEND'">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3y3qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="4"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3zHqrEduoiIliojB4cg" name="EXPORT_BATCH_ID" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg3zXqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3znqrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3z3qrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg30HqrEduoiIliojB4cg" name="CREATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg30XqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctgx0nqrEduoiIliojB4cg" name="PREF_PS_SITE_ID_LIST" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_CtgX2XqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="64"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg30nqrEduoiIliojB4cg" name="SQL061122142005150" members="_Ctg3lHqrEduoiIliojB4cg _Ctg3lnqrEduoiIliojB4cg" ForeignKey="_Ctg3jHqrEduoiIliojB4cg _Ctg3cHqrEduoiIliojB4cg _Ctg35nqrEduoiIliojB4cg"/>
+  </LUW:LUWTable>
+  <DB2Model:DB2Index xmi:id="_Ctg303qrEduoiIliojB4cg" name="SQL061122142004280" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg3k3qrEduoiIliojB4cg">
+    <members xmi:id="_Ctg31HqrEduoiIliojB4cg" column="_Ctg3lHqrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg31XqrEduoiIliojB4cg" column="_Ctg3lnqrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+  <LUW:LUWTable xmi:id="_Ctg31nqrEduoiIliojB4cg" name="PA_POS_PSDR" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg4OnqrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg313qrEduoiIliojB4cg" name="TRAN_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg32HqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg32XqrEduoiIliojB4cg" name="ATTEMPT_NO" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg32nqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg323qrEduoiIliojB4cg" name="RECEIPT_TOKEN">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg33HqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="1024"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg33XqrEduoiIliojB4cg" name="SIGNATURE">
+      <containedType xsi:type="SQLDataTypes:BinaryStringDataType" xmi:id="_Ctg33nqrEduoiIliojB4cg" name="BLOB" primitiveType="BINARY_LARGE_OBJECT" length="66560"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg333qrEduoiIliojB4cg" name="SIGN_GEN_DT" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg34HqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg34XqrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg34nqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg343qrEduoiIliojB4cg" name="CREATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg35HqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg35XqrEduoiIliojB4cg" name="SQL061122142007870" members="_Ctg313qrEduoiIliojB4cg _Ctg32XqrEduoiIliojB4cg"/>
+    <constraints xsi:type="SQLConstraints:ForeignKey" xmi:id="_Ctg35nqrEduoiIliojB4cg" name="FK_PPPT_2" members="_Ctg313qrEduoiIliojB4cg _Ctg32XqrEduoiIliojB4cg" uniqueConstraint="_Ctg30nqrEduoiIliojB4cg" referencedTable="_Ctg3k3qrEduoiIliojB4cg">
+      <eAnnotations xmi:id="_Ctg353qrEduoiIliojB4cg" source="FK_MODELING_RELATIONSHIP">
+        <details xmi:id="_Ctg36HqrEduoiIliojB4cg" key="FK_IS_IDENTIFYING_RELATIONSHIP" value="true"/>
+        <details xmi:id="_Ctg36XqrEduoiIliojB4cg" key="FK_CHILD_MULTIPLICITY" value="*"/>
+        <details xmi:id="_Ctg36nqrEduoiIliojB4cg" key="FK_CHILD_ROLE_NAME" value=""/>
+        <details xmi:id="_Ctg363qrEduoiIliojB4cg" key="FK_PARENT_MULTIPLICITY" value="0..1"/>
+        <details xmi:id="_Ctg37HqrEduoiIliojB4cg" key="FK_PARENT_ROLE_NAME" value=""/>
+      </eAnnotations>
+    </constraints>
+  </LUW:LUWTable>
+  <DB2Model:DB2Index xmi:id="_Ctg37XqrEduoiIliojB4cg" name="SQL061122142008590" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg373qrEduoiIliojB4cg">
+    <members xmi:id="_Ctg37nqrEduoiIliojB4cg" column="_Ctg38HqrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+  <LUW:LUWTable xmi:id="_Ctg373qrEduoiIliojB4cg" name="PA_POS_AUDIT_TRAIL" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg37XqrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg38HqrEduoiIliojB4cg" name="TRAIL_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg38XqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="40"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg38nqrEduoiIliojB4cg" name="MODIFY_DT" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg383qrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg39HqrEduoiIliojB4cg" name="MODIFY_TABLE" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg39XqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="50"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg39nqrEduoiIliojB4cg" name="RECORD_KEY" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg393qrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="100"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3-HqrEduoiIliojB4cg" name="OLD_VALUE">
+      <containedType xsi:type="SQLDataTypes:BinaryStringDataType" xmi:id="_Ctg3-XqrEduoiIliojB4cg" name="BLOB" primitiveType="BINARY_LARGE_OBJECT" length="66560"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3-nqrEduoiIliojB4cg" name="NEW_VALUE">
+      <containedType xsi:type="SQLDataTypes:BinaryStringDataType" xmi:id="_Ctg3-3qrEduoiIliojB4cg" name="BLOB" primitiveType="BINARY_LARGE_OBJECT" length="66560"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg3_HqrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg3_XqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg3_nqrEduoiIliojB4cg" name="SQL061122142008620" members="_Ctg38HqrEduoiIliojB4cg"/>
+  </LUW:LUWTable>
+  <DB2Model:DB2Index xmi:id="_Ctg3_3qrEduoiIliojB4cg" name="SQL061122142002450" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg4AnqrEduoiIliojB4cg">
+    <members xmi:id="_Ctg4AHqrEduoiIliojB4cg" column="_Ctg4A3qrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg4AXqrEduoiIliojB4cg" column="_Ctg4BXqrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+  <LUW:LUWTable xmi:id="_Ctg4AnqrEduoiIliojB4cg" name="PA_POS_PAY_MTD" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg3_3qrEduoiIliojB4cg" referencingForeignKeys="_Ctg4LnqrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4A3qrEduoiIliojB4cg" name="FI_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4BHqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="4"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4BXqrEduoiIliojB4cg" name="PAYMENT_MTD_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4BnqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="2"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4B3qrEduoiIliojB4cg" name="PAYMENT_MTD_NAME" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4CHqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="15"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4CXqrEduoiIliojB4cg" name="REC_TIMEOUT_1" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4CnqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4C3qrEduoiIliojB4cg" name="REC_TIMEOUT_2" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4DHqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4DXqrEduoiIliojB4cg" name="REC_THRESHOLD" defaultValue="NULL">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4DnqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4D3qrEduoiIliojB4cg" name="ACTIVE_IND" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4EHqrEduoiIliojB4cg" name="CHAR"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4EXqrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg4EnqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg4E3qrEduoiIliojB4cg" name="SQL061122142002900" members="_Ctg4A3qrEduoiIliojB4cg _Ctg4BXqrEduoiIliojB4cg" ForeignKey="_Ctg4LnqrEduoiIliojB4cg"/>
+  </LUW:LUWTable>
+  <LUW:LUWTable xmi:id="_Ctg4FHqrEduoiIliojB4cg" name="PA_POS_MERCHANT" schema="_CiViIHqrEduoiIliojB4cg" index="_Ctg4NXqrEduoiIliojB4cg" partitionMode=" ">
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4FXqrEduoiIliojB4cg" name="FI_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4FnqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="4"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4F3qrEduoiIliojB4cg" name="PAYMENT_MTD_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4GHqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="2"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4GXqrEduoiIliojB4cg" name="APP_ID" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4GnqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="8"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4G3qrEduoiIliojB4cg" name="APP_BRANCH_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4HHqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="2"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4HXqrEduoiIliojB4cg" name="CURRENCY_CODE" nullable="false" defaultValue="''">
+      <containedType xsi:type="SQLDataTypes:CharacterStringDataType" xmi:id="_Ctg4HnqrEduoiIliojB4cg" name="VARCHAR" primitiveType="CHARACTER_VARYING" length="3"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4H3qrEduoiIliojB4cg" name="MAX_PAYMENT_AMT" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4IHqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4IXqrEduoiIliojB4cg" name="MIN_PAYMENT_AMT" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4InqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4I3qrEduoiIliojB4cg" name="MAX_REC_DAY" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4JHqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4JXqrEduoiIliojB4cg" name="MAX_REC_COUNT" nullable="false" defaultValue="0">
+      <containedType xsi:type="SQLDataTypes:IntegerDataType" xmi:id="_Ctg4JnqrEduoiIliojB4cg" name="INTEGER" primitiveType="INTEGER"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4J3qrEduoiIliojB4cg" name="PAYMENT_MTD_START_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg4KHqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4KXqrEduoiIliojB4cg" name="PAYMENT_MTD_END_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg4KnqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <columns xsi:type="LUW:LUWColumn" xmi:id="_Ctg4K3qrEduoiIliojB4cg" name="LAST_UPDATE_DT" nullable="false">
+      <containedType xsi:type="SQLDataTypes:TimeDataType" xmi:id="_Ctg4LHqrEduoiIliojB4cg" name="TIMESTAMP" primitiveType="TIMESTAMP"/>
+    </columns>
+    <constraints xsi:type="SQLConstraints:PrimaryKey" xmi:id="_Ctg4LXqrEduoiIliojB4cg" name="SQL061122142003750" members="_Ctg4FXqrEduoiIliojB4cg _Ctg4F3qrEduoiIliojB4cg _Ctg4GXqrEduoiIliojB4cg _Ctg4G3qrEduoiIliojB4cg"/>
+    <constraints xsi:type="SQLConstraints:ForeignKey" xmi:id="_Ctg4LnqrEduoiIliojB4cg" name="FK_PPPM_1" members="_Ctg4FXqrEduoiIliojB4cg _Ctg4F3qrEduoiIliojB4cg" uniqueConstraint="_Ctg4E3qrEduoiIliojB4cg" referencedTable="_Ctg4AnqrEduoiIliojB4cg">
+      <eAnnotations xmi:id="_Ctg4L3qrEduoiIliojB4cg" source="FK_MODELING_RELATIONSHIP">
+        <details xmi:id="_Ctg4MHqrEduoiIliojB4cg" key="FK_IS_IDENTIFYING_RELATIONSHIP" value="true"/>
+        <details xmi:id="_Ctg4MXqrEduoiIliojB4cg" key="FK_CHILD_MULTIPLICITY" value="*"/>
+        <details xmi:id="_Ctg4MnqrEduoiIliojB4cg" key="FK_CHILD_ROLE_NAME" value=""/>
+        <details xmi:id="_Ctg4M3qrEduoiIliojB4cg" key="FK_PARENT_MULTIPLICITY" value="0..1"/>
+        <details xmi:id="_Ctg4NHqrEduoiIliojB4cg" key="FK_PARENT_ROLE_NAME" value=""/>
+      </eAnnotations>
+    </constraints>
+  </LUW:LUWTable>
+  <DB2Model:DB2Index xmi:id="_Ctg4NXqrEduoiIliojB4cg" name="SQL061122142003640" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg4FHqrEduoiIliojB4cg">
+    <members xmi:id="_Ctg4NnqrEduoiIliojB4cg" column="_Ctg4FXqrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg4N3qrEduoiIliojB4cg" column="_Ctg4F3qrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg4OHqrEduoiIliojB4cg" column="_Ctg4GXqrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg4OXqrEduoiIliojB4cg" column="_Ctg4G3qrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+  <DB2Model:DB2Index xmi:id="_Ctg4OnqrEduoiIliojB4cg" name="SQL061122142007600" Schema="_Ctg3enqrEduoiIliojB4cg" fillFactor="10" unique="true" systemGenerated="true" table="_Ctg31nqrEduoiIliojB4cg">
+    <members xmi:id="_Ctg4O3qrEduoiIliojB4cg" column="_Ctg313qrEduoiIliojB4cg"/>
+    <members xmi:id="_Ctg4PHqrEduoiIliojB4cg" column="_Ctg32XqrEduoiIliojB4cg"/>
+  </DB2Model:DB2Index>
+</xmi:XMI>

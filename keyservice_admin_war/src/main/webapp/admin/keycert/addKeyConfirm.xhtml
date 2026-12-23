@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function confirm() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+
+						toForm['submitForm:realAliasInListBox'].value = fromForm['inputForm:realAliasInListBox'].options[fromForm['inputForm:realAliasInListBox'].selectedIndex].value;
+						toForm['submitForm:realAlias'].value = fromForm['inputForm:realAlias'].value;
+						toForm['submitForm:keyPassword'].value = fromForm['inputForm:keyPassword'].value;
+						toForm['submitForm:confirmButton'].click();
+					}
+
+					function amend() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var toForm = document.submitForm;
+
+						toForm['submitForm:amendButton'].click();
+					}
+				//]]>
+				</script>
+
+				<span class="errMsg">
+					<h:messages/>
+				</span>
+
+				<h:form id="inputForm">
+					<table width="580" border="0" cellspacing="2" cellpadding="2">
+						<tr bgcolor="#D2AE8C">
+							<td colspan="2">
+								<div align="left" class="tbl_row_title">#{keyservice_admin['admin.confirm.new.key']}</div>
+							</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.friendly.alias']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addKey.friendlyAlias}</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.key.alias']}</td>
+							<td>
+								<h:selectOneMenu id="realAliasInListBox" value="#{gcis_rm_keyservice_admin_keycert_addKey.realAliasInListBox}">
+									<f:selectItems value="${sessionScope.aliasCollection}" var="alias" itemValue="#{alias}" itemLabel="#{alias}" itemLabelEscaped="true"/>
+								</h:selectOneMenu>
+								<br/>
+								<br/>
+								<h:inputText id="realAlias" size="50" maxlength="50" value="#{gcis_rm_keyservice_admin_keycert_addKey.realAlias}"/>
+							</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.type']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addKey.storeType}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.location']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addKey.storeLoc}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.from']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addKey.validFrom}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.to']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addKey.validTo}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.key.password']}*</td>
+							<td><h:inputSecret id="keyPassword" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_keycert_addKey.keyPassword}"/></td>
+						</tr>
+						<tr>
+							<td colspan="2" align="center">
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.confirm']}" onclick="confirm()"/>
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.amend']}" onclick="amend()"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:inputHidden id="realAliasInListBox" value="#{gcis_rm_keyservice_admin_keycert_addKey.realAliasInListBox}"/>
+					<h:inputHidden id="realAlias" value="#{gcis_rm_keyservice_admin_keycert_addKey.realAlias}"/>
+					<h:inputHidden id="keyPassword" value="#{gcis_rm_keyservice_admin_keycert_addKey.keyPassword}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.friendlyAlias}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.storeType}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.storeLoc}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.provider}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validFromDate.day}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validFromDate.month}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validFromDate.year}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validFromDate.hour}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validFromDate.minute}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validFromDate.second}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validToDate.day}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validToDate.month}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validToDate.year}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validToDate.hour}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validToDate.minute}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.validToDate.second}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_addKey.keyStorePassword}"/>
+					<h:commandButton id="confirmButton" action="#{gcis_rm_keyservice_admin_keycert_addKey.add}"/>
+					<h:commandButton id="amendButton" action="#{gcis_rm_keyservice_admin_keycert_addKey.add}">
+						<f:setPropertyActionListener value="Y" target="#{gcis_rm_keyservice_admin_keycert_addKey.isAmend}"/>
+					</h:commandButton>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

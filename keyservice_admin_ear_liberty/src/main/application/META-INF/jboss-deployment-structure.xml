@@ -1,0 +1,14 @@
+<jboss-deployment-structure xmlns="urn:jboss:deployment-structure:1.1">
+    <deployment>
+        <resources>
+            <resource-root path="lib/bcprov-jdk18on-1.82.jar" use-physical-code-source="true"/>
+        </resources>
+
+        <dependencies>
+            <module name="org.apache.commons.io" export="true"/>
+            <module name="org.apache.commons.lang3" export="true"/>
+            
+            <module name="org.apache.ws.security" export="true"/>
+        </dependencies>
+    </deployment>
+</jboss-deployment-structure>

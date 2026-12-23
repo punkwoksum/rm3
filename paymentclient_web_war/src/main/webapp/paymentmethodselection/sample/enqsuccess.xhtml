@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>Sample Payment Method Selection Result</title>
+	</h:head>
+	<h:body>
+		<h:outputText
+			value="The returned payment method availability status is empty."
+			rendered="#{empty requestScope.PAYMENT_METHOD_SELECTION}" />
+		<ui:fragment
+			rendered="#{!empty requestScope.PAYMENT_METHOD_SELECTION}">
+			<table border="1" width="100%">
+				<tr>
+					<td width="100%" bgcolor="#000000" colspan="10"><b><font
+							color="#FFFFFF">Sample Payment Method Selection Result</font></b></td>
+				</tr>
+
+				<tr>
+					<td width="100%" colspan="10">Payment Method Availability
+						Status</td>
+				</tr>
+				<tr>
+					<th>Action</th>
+					<th>FI Code</th>
+					<th>Payment Method Code</th>
+					<th>Channel Type</th>
+					<th>Sub Type</th>
+					<th>Supported Card List</th>
+					<th>Payment Option Value</th>
+					<th>Is Active</th>
+					<th>Expected Resume Time</th>
+					<th>Status Update Time</th>
+				</tr>
+				<ui:repeat
+					value="#{requestScope.PAYMENT_METHOD_SELECTION.selectionEntryList}"
+					var="status">
+					<tr>
+					    <td>
+					 
+					    <h:link outcome = "/onlinepayment/sample/start.xhtml" value = "Pay Online" rendered="#{status.channelType eq 'WEB'}">
+					   	 	<f:param name="payOption" value="#{status.payOption}" />
+					    </h:link>
+					    
+					    <h:link outcome = "/mobilepayment/sample/start.xhtml" value = "Pay Mobile" rendered="#{status.channelType eq 'MOBILE_WALLET' and status.paymentMethodCode ne '04' and status.paymentMethodCode ne '05'}">
+					   	 	<f:param name="payOption" value="#{status.payOption}" />
+					    </h:link>
+					    
+					    <h:link outcome = "/fpspayment/sample/start.xhtml" value = "Pay FPS" rendered="#{status.paymentMethodCode eq '04'}">
+					   	 	<f:param name="payOption" value="#{status.payOption}" />
+					    </h:link>
+					    
+					     <h:link outcome = "/ldwpayment/sample/start.xhtml" value = "Pay LDW" rendered="#{status.paymentMethodCode eq '05'}">
+					   	 	<f:param name="payOption" value="#{status.payOption}" />
+					    </h:link>
+					 
+					     </td>
+						<td>#{status.fiCode}</td>
+						<td>#{status.paymentMethodCode}</td>
+						<td>#{status.channelType.friendlyName}</td>
+						<td>#{status.subType.friendlyName}</td>
+						<td>#{status.supportedCardList}</td>
+						<td>#{status.payOption}</td>
+						<td>#{status.activeInd}</td>
+						<td><h:outputText value="null"
+								rendered="#{empty status.downEndDt}" escape="false" /> <h:outputText
+								value='#{gcis_rm_paymentclient_common.getDateFormatter("yyyy/MM/dd HH:mm:ss").format(status.downEndDt)}'
+								rendered="#{!empty status.downEndDt}" /></td>
+						<td><h:outputText value="null"
+								rendered="#{empty status.statusUpdateDateTime}" escape="false" />
+							<h:outputText
+								value='#{gcis_rm_paymentclient_common.getDateFormatter("yyyy/MM/dd HH:mm:ss").format(status.statusUpdateDateTime)}'
+								rendered="#{!empty status.statusUpdateDateTime}" /></td>
+					</tr>
+				</ui:repeat>
+
+			</table>
+			<br />
+			<br />
+			Message<br />
+			<table border="1" width="100%">
+				<tr>
+					<td width="100%" bgcolor="#000000" colspan="4"><b><font
+							color="#FFFFFF">Message List</font></b></td>
+				</tr>
+
+
+				<tr>
+					<th>Order</th>
+					<th>Type</th>
+					<th>Content</th>
+					<th>Condition</th>
+
+				</tr>
+				<ui:repeat
+					value="#{requestScope.PAYMENT_METHOD_SELECTION.filteredMessages}"
+					var="message">
+					<tr>
+						<td>#{message.order}</td>
+						<td>#{message.messageType}</td>
+						<td>#{message.messageContent}</td>
+						<td>#{message.condition}</td>
+					</tr>
+				</ui:repeat>
+
+			</table>
+		</ui:fragment>
+		<br />
+		<h:outputLink value="enqform.jsf">Try again</h:outputLink>
+	</h:body>
+</f:view>
+</html>

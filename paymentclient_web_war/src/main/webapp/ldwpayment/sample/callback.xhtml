@@ -1,0 +1,18 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>LDW Sample Callback Page</title>
+			<link href="#{request.contextPath}/sinclude/css/html_ack_page_stylesheet_sample.css" rel="stylesheet" type="text/css"/>
+		</h:head>
+		<h:body>
+			LDW Sample Callback Page
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

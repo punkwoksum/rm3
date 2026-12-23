@@ -1,0 +1,54 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+	<f:view>
+		<h:head>
+			<title>Schedule/Un-schedule PSDR Importer Schedule Job (Dept)</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function confirmJob(what) {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					if (confirm('Are you sure to schedule/un-schedule the job')) {
+						var toForm = document.submitForm;
+
+						toForm['submitForm:task'].value = what;
+
+						toForm['submitForm:submitButton'].click();
+					} else
+						buttonPressed = false;
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;">
+			<h:form id="inputForm">
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%"><b><font size="4">Schedule/Un-schedule PSDR Importer Schedule Job (Dept)</font></b></td> 
+					</tr>
+					<tr>
+						<td width="100%">
+							<h:commandButton type="button" value="Schedule Job" onclick="confirmJob('scheduleJob')"/><h:outputText value="&#160;&#160;" escape="false"/>
+							<h:commandButton type="button" value="Un-schedule Job" onclick="confirmJob('unscheduleJob')"/>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%"><font color="red"><h:outputText value="#{requestScope.resultMessage}" escape="false" rendered="#{!empty requestScope.resultMessage}"/></font></td>
+					</tr>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="task" value="#{gcis_rm_payment_reconciliation_dept_psdrImporterScheduleJob.task}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_psdrImporterScheduleJob.submit}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+</html>

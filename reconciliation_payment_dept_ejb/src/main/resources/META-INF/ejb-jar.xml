@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+The persistence-context-ref elements are used to cope with the broken CDI implementation of GlassFish 3.x
+-->
+<ejb-jar xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+         https://jakarta.ee/xml/ns/jakartaee/ejb-jar_4_0.xsd"
+         version="4.0">
+	<module-name>gcis_rm_paymentrecon-dept_ejb</module-name>
+	<enterprise-beans>
+		<session>
+			<ejb-name>ManualReconciliatorSessionEJB</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>PaymentReconciliatorScheduleJobSessionEJB</ejb-name>
+			<resource-ref>
+				<res-ref-name>jdbc/RMDataSource</res-ref-name>
+				<res-type>javax.sql.DataSource</res-type>
+				<res-auth>Container</res-auth>
+			</resource-ref>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>PaymentReconciliatorSessionEJB</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>PSDRImporterScheduleJobSessionEJB</ejb-name>
+			<resource-ref>
+				<res-ref-name>jdbc/RMDataSource</res-ref-name>
+				<res-type>javax.sql.DataSource</res-type>
+				<res-auth>Container</res-auth>
+			</resource-ref>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>PSDRImporterSessionEJB</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>ReportGeneratorSessionEJB</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>FIReconFileImporterSessionEJB</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+	</enterprise-beans>
+	<!-- The empty assembly-descriptor element is necessary for deploying to JBoss 7.1.1 -->
+	<assembly-descriptor/>
+</ejb-jar>

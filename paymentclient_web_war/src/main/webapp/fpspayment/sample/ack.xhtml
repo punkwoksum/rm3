@@ -1,0 +1,66 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>FPS Payment Sample Acknowledgment Page</title>
+			<!-- Sample css file of html ack page BEGIN -->
+			<link href="#{request.contextPath}/sinclude/css/html_ack_page_stylesheet_sample.css" rel="stylesheet" type="text/css"/>
+			<!-- Sample css file of html ack page END -->
+
+		<script>
+			function retryPayment() {
+				window.location.href = './start.jsf';
+			}
+			function returnMainPage() {
+				window.location.href = '../../index.jsp';
+			}
+			function checkPaymentStatus() {
+				var toForm = document.submitPaymentStatusForm;
+				toForm['submitPaymentStatusForm:applicationRefId'].value = '#{requestScope.applicationRefID}';
+				toForm['submitPaymentStatusForm:applicationId'].value = '#{requestScope.applicationID}';
+				toForm['submitPaymentStatusForm:branchCode'].value = '#{requestScope.branchCode}';
+				document.submitPaymentStatusForm['submitPaymentStatusForm:checkPaymentStatus'].click();
+			}
+			function cancelPayment() {
+				var toForm = document.submitCancelPaymentForm;
+				toForm['submitCancelPaymentForm:paymentID'].value = '#{requestScope.paymentID}';
+				toForm['submitCancelPaymentForm:applicationId'].value = '#{requestScope.applicationID}';
+				toForm['submitCancelPaymentForm:branchCode'].value = '#{requestScope.branchCode}';
+				document.submitCancelPaymentForm['submitCancelPaymentForm:cancelPayment'].click();
+			}
+		</script>
+	</h:head>
+		<h:body>
+			<h:graphicImage value="#{requestScope.FPS_QR_CODE}"/>
+			<br/>
+		Payment ID: <h:outputText value="#{requestScope.paymentID}" escape="false" /><br/>
+		QR Code timeout: <h:outputText value="#{requestScope.FPS_MERCHANT_TIMEOUT}" escape="false" />
+	<br/><br/>
+   <h:outputFormat value="#{paymentclient['paymentclient.retrievefpsqrpayloadlink']}" escape="false" >
+    <f:param value="retrieveFPSQRPayload?paymentToken=#{requestScope.PAYMENT_TOKEN}" />
+    </h:outputFormat><br/>
+   <h:outputText value="#{paymentclient['paymentclient.cancelpaymentlink']}" escape="false" /><br/>
+   <h:outputText value="#{paymentclient['paymentclient.paymentstatuslink']}" escape="false" /><br/>
+   <h:outputText value="#{paymentclient['paymentclient.mainlink']}" escape="false" /><br/>
+   <h:outputText value="#{paymentclient['paymentclient.tryagainlink']}" escape="false" />
+   <h:form id="submitPaymentStatusForm" style="display:none;">
+       <h:inputHidden id="applicationRefId" value="#{gcis_rm_paymentclient_statusenquiry_sample.applicationRefId}"/>
+       <h:inputHidden id="applicationId" value="#{gcis_rm_paymentclient_statusenquiry_sample.applicationId}"/>
+       <h:inputHidden id="branchCode" value="#{gcis_rm_paymentclient_statusenquiry_sample.branchCode}"/>
+       <h:commandButton id="checkPaymentStatus" action="#{gcis_rm_paymentclient_statusenquiry_sample.submitStatusEnquiryRequest}"/>
+	</h:form>
+	<h:form id="submitCancelPaymentForm" style="display:none;">
+       <h:inputHidden id="paymentID" value="#{gcis_rm_paymentclient_cancel_sample.paymentID}"/>
+       <h:inputHidden id="applicationId" value="#{gcis_rm_paymentclient_cancel_sample.applicationId}"/>
+       <h:inputHidden id="branchCode" value="#{gcis_rm_paymentclient_cancel_sample.branchCode}"/>
+       <h:commandButton id="cancelPayment" action="#{gcis_rm_paymentclient_cancel_sample.submitRequest}"/>
+	</h:form>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

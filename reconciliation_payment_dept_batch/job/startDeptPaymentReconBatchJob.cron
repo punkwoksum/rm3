@@ -1,0 +1,17 @@
+# Report Generator Job -- BEGIN
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt01BatchJob.sh P01XXXXXX 01 ESPCO-PPS PPSB EPSCO 21/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt02BatchJob.sh P01XXXXXX 01 ESPCO-PPS PPSB EPSCO 21/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt03BatchJob.sh P01XXXXXX PPSB EPSCO 21/12/2005 22/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt04BatchJob.sh P01XXXXXX 01 ESPCO-PPS PPSB EPSCO 21/12/2005 >/bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt05BatchJob.sh P01XXXXXX 01 ESPCO-PPS PPSB EPSCO 21/12/2005 22/12/2005 21/12/2005 22/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt06BatchJob.sh P01XXXXXX 01 ESPCO-PPS PPSB EPSCO 21/12/2005 22/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt07BatchJob.sh S02XXXXXX 02 SCB-VC/MC SCBL SCB 21/12/2005 22/12/2005 21/12/2005 22/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+#0 2 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconRpt08BatchJob.sh S02XXXXXX SCBL SCB 21/12/2005 22/12/2005 > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_rpt_dept_batch_job.log 2>&1
+# Report Generator Job -- END
+# PSDR Importer Job -- BEGIN
+#0 1 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPSDRImporterBatchJob.sh > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_dept_batch_job.log 2>&1
+# PSDR Importer Job -- END
+# Payment Reconciliation Job -- BEGIN
+#0 3 * * * /bd-xxxxx-app/dept/batch/reconciliation/payment/script/startPaymentReconciliatorBatchJob.sh 01 PPSB > /bd-xxxxx-app/dept/batch/reconciliation/payment/log/paymentrecon_dept_batch_job.log 2>&1
+# Payment Reconciliation Job -- END
+

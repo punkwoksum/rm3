@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>paymentclient_ejb</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_paymentclient_ejb</artifactId>
+    <packaging>jar</packaging>
+
+    <properties>
+        <revision>${paymentclient_ejb.version}</revision>
+		<maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/Payment</module.dist.dir>
+    </properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_common</artifactId>
+            <version>${common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_keyservice_common</artifactId>
+            <version>${keyservice_common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_keyservice_ejb</artifactId>
+            <version>${keyservice_ejb.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.bouncycastle</groupId>
+                    <artifactId>bcpkix-jdk18on</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.bouncycastle</groupId>
+                    <artifactId>bcprov-jdk18on</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_paymentclient_kit</artifactId>
+            <version>${paymentclient_kit.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>jjwt-jackson</artifactId>
+                    <groupId>io.jsonwebtoken</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_payment_common</artifactId>
+            <version>${payment_common.version}</version>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+
+
+        <!-- Jakarta EE 10 API START -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Jakarta EE 10 API END -->
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        
+        <plugins>
+            <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <archive>
+                                <manifestEntries>
+                                    <Implementation-Title>${project.artifactId}</Implementation-Title>>
+                                    <Implementation-Version>${paymentclient_ejb.version} r${module.release.no} ${maven.build.timestamp}</Implementation-Version>
+                                    <Implementation-Vendor>${project.vendor}</Implementation-Vendor>
+                                    <Implementation-Name>${project.artifactId}</Implementation-Name>
+                                    <Build-Time>${maven.build.timestamp}</Build-Time>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>client-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>client</classifier>
+                            <includes>
+                                <include>**/paymentclient/appserver/*</include>
+                                <include>**/paymentclient/appserver/ejb/session/**/IBackgroundRecoverySession.class</include>
+                                <include>**/paymentclient/appserver/ejb/session/**/IOnlinePaymentSession.class</include>
+                                <include>**/paymentclient/appserver/ejb/session/**/IOnlineStatusEnquirySession.class</include>
+                                <include>**/paymentclient/appserver/ejb/session/**/IPaymentConfigEnquirySession.class</include>
+                                <include>**/paymentclient/appserver/ejb/session/**/IPaymentManagementSession.class</include>
+                                <include>**/paymentclient/jpa/**</include>
+                                <include>**/paymentclient/utils/**</include>
+                            </includes>
+                            <archive>
+                                <manifestEntries>
+                                    <Implementation-Name>${project.artifactId}</Implementation-Name>
+                                    <Implementation-Version>${project.version}</Implementation-Version>
+                                    <Build-Time>${maven.build.timestamp}</Build-Time>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <executions>
+                    <!-- Build JAR with open liberty resource set -->
+                    <execution>
+                        <id>build_liberty-resources-set</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>src/assembly/liberty-resources-set.xml</descriptor>
+                            </descriptors>
+                            <classifier>liberty</classifier>
+                            <archive>
+                                <manifestEntries>
+                                    <Implementation-Title>${project.artifactId}</Implementation-Title>>
+                                    <Implementation-Version>${paymentclient_ejb.version} r${module.release.no} ${maven.build.timestamp}</Implementation-Version>
+                                    <Implementation-Vendor>${project.vendor}</Implementation-Vendor>
+                                    <Implementation-Name>${project.artifactId}</Implementation-Name>
+                                    <Build-Time>${maven.build.timestamp}</Build-Time>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy todir="${module.dist.dir}/portal/lib" overwrite="true">
+                                    <fileset dir="${project.build.directory}">
+                                        <exclude name="*_liberty.jar"/>
+                                        <include name="*.jar"/>
+                                    </fileset>
+                                </copy>
+
+                                <!-- <copy todir="${module.dist.dir}/doc/${project.artifactId}" overwrite="true">
+                                    <fileset dir="${project.build.directory}/reports/apidocs">
+                                        <include name="**/*"/>
+                                    </fileset>
+                                </copy> -->
+
+                                <checksum todir="${module.dist.dir}/portal/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                    <fileset dir="${module.dist.dir}/portal/lib">
+                                        <include name="*.jar"/>
+                                    </fileset>
+                                </checksum>
+
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- <plugin>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>tree</goal>
+                        </goals>
+                        <configuration>
+                            <scope>runtime</scope>
+                            <outputFile>${module.dist.dir}/META-INF/maven/${project.artifactId}-${paymentclient_ejb.version}-dependencies.txt</outputFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin> -->
+        </plugins>
+    </build>
+</project>

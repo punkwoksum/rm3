@@ -1,0 +1,84 @@
+<!DOCTYPE web-app PUBLIC
+ "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+ "http://java.sun.com/dtd/web-app_2_3.dtd" >
+
+<web-app
+        xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+        version="3.0">
+    
+    <!-- SRAA-2017:6343 Missing X Frame Options -->
+    <filter>
+        <filter-name>XFSFilter</filter-name>
+        <filter-class>hk.gov.gcis.rm.common.webserver.filter.CustomHeaderFilter</filter-class>
+        <init-param>
+            <param-name>headerName</param-name>
+            <param-value>X-Frame-Options</param-value>
+        </init-param>
+        <init-param>
+            <param-name>headerValue</param-name>
+            <param-value>SAMEORIGIN</param-value>
+        </init-param>
+    </filter>
+    <filter>
+        <filter-name>CSPFilter</filter-name>
+        <filter-class>hk.gov.gcis.rm.common.webserver.filter.CustomHeaderFilter</filter-class>
+        <init-param>
+            <param-name>headerName</param-name>
+            <param-value>Content-Security-Policy</param-value>
+        </init-param>
+        <init-param>
+            <param-name>headerValue</param-name>
+            <param-value>frame-ancestors 'self'</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>XFSFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>CSPFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Secure Content</web-resource-name>
+            <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>pradmin</role-name>
+        </auth-constraint>
+        <user-data-constraint>
+            <transport-guarantee>NONE</transport-guarantee>
+        </user-data-constraint>
+    </security-constraint>
+
+    <login-config>
+		<auth-method>BASIC</auth-method>
+		<realm-name>Payment Reconciliation (Dept RESTful API) Realm</realm-name>
+	</login-config>
+
+	<security-role>
+		<description>The role used to protect resources not directly accessible by client</description>
+		<role-name>none</role-name>
+	</security-role>
+	
+	<security-role>
+		<description>The role required to access payment recon administrator content</description>
+		<role-name>pradmin</role-name>
+	</security-role>
+
+	<env-entry>
+		<env-entry-name>COMMON_PROPERTIES_FILENAME</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value><![CDATA[/config/common_app.properties]]></env-entry-value>
+	</env-entry>
+
+	<env-entry>
+		<env-entry-name>APP_PROPERTIES_FILENAME</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value><![CDATA[/config/reconciliation/payment/departmental/paymentrecon_dept_web.properties]]></env-entry-value>
+	</env-entry>
+</web-app>

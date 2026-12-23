@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<f:event listener="#{gcis_rm_keyservice_admin_keycert_listKeyCert.retrieve}" type="preRenderView"/>
+
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function search() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+
+						toForm['submitForm:friendlyAlias'].value = fromForm['inputForm:friendlyAlias'].value;
+						for (var i = 0; i < fromForm['inputForm:validity'].length; i++)
+							if (fromForm['inputForm:validity'][i].checked) {
+								toForm['submitForm:validity'].value = fromForm['inputForm:validity'][i].value;
+								break;
+							}
+						toForm['submitForm:searchButton'].click();
+					}
+
+					function chgValidity(idx) {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var form = document.changeForm;
+
+						form['changeForm:keyStoreIndex'].value = idx;
+						form['changeForm:changeButton'].click();
+					}
+
+					function deleteEntry(idx, type) {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var form = document.deleteForm;
+
+						form['deleteForm:keyStoreIndex'].value = idx;
+
+						if (type == 'Key')
+							form['deleteForm:isKey'].value = 'Y';
+						else if (type == 'Cert')
+							form['deleteForm:isKey'].value = 'N';
+
+						form['deleteForm:deleteButton'].click();
+					}
+				//]]>
+				</script>
+
+				<h:form id="inputForm">
+					<table width="580" border="0" cellspacing="1" cellpadding="1">
+						<tr>
+							<td bgcolor="#D2AE8C" class="tbl_row_title">#{keyservice_admin['admin.input.friendly.alias']}</td>
+							<td bgColor="#EEF0DA"><h:inputText id="friendlyAlias" value="#{gcis_rm_keyservice_admin_keycert_listKeyCert.friendlyAlias}" size="50" maxlength="50"/></td>
+						</tr>
+						<tr>
+							<td bgcolor="#D2AE8C" class="tbl_row_title">#{keyservice_admin['admin.input.validity']}</td>
+							<td bgColor="#EEF0DA" class="content">
+								<h:selectOneRadio id="validity" value="#{gcis_rm_keyservice_admin_keycert_listKeyCert.validity}">
+									<f:selectItem itemLabel="#{keyservice_admin['admin.input.validity.all']}" itemValue="VALIDITY_ALL"/>
+									<f:selectItem itemLabel="#{keyservice_admin['admin.input.validity.expired']}" itemValue="VALIDITY_EXPIRED"/>
+									<f:selectItem itemLabel="#{keyservice_admin['admin.input.validity.valid']}" itemValue="VALIDITY_VALID"/>
+									<f:selectItem itemLabel="#{keyservice_admin['admin.input.validity.notyetvalid']}" itemValue="VALIDITY_NOT_YET_VALID"/>
+								</h:selectOneRadio>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" align="center">
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.submit']}" onclick="search()"/>
+								<h:commandButton type="reset" value="#{keyservice_admin['admin.button.reset']}"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:inputHidden id="friendlyAlias" value="#{gcis_rm_keyservice_admin_keycert_listKeyCert.friendlyAlias}"/>
+					<h:inputHidden id="validity" value="#{gcis_rm_keyservice_admin_keycert_listKeyCert.validity}"/>
+					<h:commandButton id="searchButton" action="#{gcis_rm_keyservice_admin_keycert_listKeyCert.search}"/>
+				</h:form>
+
+				<table width="580" border="0" cellspacing="2" cellpadding="2">
+					<tr bgcolor="#D2AE8C">
+						<td colspan="7" class="tbl_row_title">
+							<div align="left">#{keyservice_admin['admin.header.keystore.entries']}</div>
+						</td>
+					</tr>
+					<tr bgcolor="#D2AE8C" class="tbl_row_title">
+						<td>#{keyservice_admin['admin.col.alias']}</td>
+						<td>#{keyservice_admin['admin.col.key.cert']}</td>
+						<td>#{keyservice_admin['admin.col.name']}</td>
+						<td>#{keyservice_admin['admin.col.issuer']}</td>
+						<td>#{keyservice_admin['admin.col.valid.from']}</td>
+						<td>#{keyservice_admin['admin.col.valid.to']}</td>
+						<td>#{keyservice_admin['admin.col.delete']}</td>
+					</tr>
+					<ui:repeat value="#{sessionScope.keyCollection.values().toArray()}" var="keyCert">
+						<tr bgColor="#EEF0DA" class="content">
+							<td><a href="javascript:chgValidity('#{keyCert.keyStoreIndexID}')">#{keyCert.friendlyAlias}</a></td>
+							<td><a href="javascript:chgValidity('#{keyCert.keyStoreIndexID}')">#{keyCert.key?"Key":"Cert"}</a></td>
+							<td><a href="javascript:chgValidity('#{keyCert.keyStoreIndexID}')">#{keyCert.realAlias}</a></td>
+							<td><a href="javascript:chgValidity('#{keyCert.keyStoreIndexID}')">#{keyCert.issuerCN}</a></td>
+							<td><a href="javascript:chgValidity('#{keyCert.keyStoreIndexID}')">#{gcis_rm_keyservice_admin_common.df.format(keyCert.validFrom)}</a></td>
+							<td><a href="javascript:chgValidity('#{keyCert.keyStoreIndexID}')">#{gcis_rm_keyservice_admin_common.df.format(keyCert.validTo)}</a></td>
+							<ui:fragment rendered="#{keyCert.key}">
+								<td><a href="javascript:deleteEntry('#{keyCert.keyStoreIndexID}', 'Key')">Delete</a></td>
+							</ui:fragment>
+							<ui:fragment rendered="#{!keyCert.key}">
+								<td><a href="javascript:deleteEntry('#{keyCert.keyStoreIndexID}', 'Cert')">Delete</a></td>
+							</ui:fragment>
+						</tr>
+					</ui:repeat>
+				</table>
+
+				<h:form id="changeForm" style="display:none;">
+					<h:inputHidden id="keyStoreIndex" value="#{gcis_rm_keyservice_admin_keycert_changeValidity.keyStoreIndex}"/>
+					<h:commandButton id="changeButton" action="#{gcis_rm_keyservice_admin_keycert_changeValidity.start}"/>
+				</h:form>
+
+				<h:form id="deleteForm" style="display:none;">
+					<h:inputHidden id="keyStoreIndex" value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.keyStoreIndex}"/>
+					<h:inputHidden id="isKey" value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey}"/>
+					<h:commandButton id="deleteButton" action="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.start}"/>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

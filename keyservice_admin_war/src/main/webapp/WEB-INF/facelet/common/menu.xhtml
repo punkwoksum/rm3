@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:c="jakarta.tags.core"
+      xmlns:fn="jakarta.tags.functions"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition>
+			<script type="text/javascript">
+			//<![CDATA[
+				function MM_swapImgRestore() { //v3.0
+					var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+				}
+
+				function MM_preloadImages() { //v3.0
+					var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+						var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+						if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+				}
+
+				function MM_findObj(n, d) { //v4.01
+					var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+						d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+					if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+					for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+					if(!x && d.getElementById) x=d.getElementById(n); return x;
+				}
+
+				function MM_swapImage() { //v3.0
+					var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+						if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+				}
+			//]]>
+			</script>
+
+			<table width="183" border="0" cellpadding="0" cellspacing="0" bgcolor="CFEFD6">
+				<tr rowspan="12">
+					<td>
+						<c:choose>
+							<c:when test="#{sessionScope.loginSuccess == 'Y'}">
+								<c:set var="homeString" value="/admin/keycert/keyServiceMain.jsf"/>
+							</c:when>
+							<c:otherwise>
+								<c:set var="homeString" value="/admin/login/loginKeyServiceAdmin.jsf"/>
+							</c:otherwise>
+						</c:choose>
+						<h:outputLink value="#{request.contextPath}#{homeString}" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('home','','#{gcis_rm_keyservice_admin_common.imagePath}/home_on.gif',1)"><img name="home" src="#{gcis_rm_keyservice_admin_common.imagePath}/home_off.gif" border="0" alt="#{keyservice_admin['admin.alt.home']}"/></h:outputLink>
+					</td>
+				</tr>
+				<c:if test="#{sessionScope.loginSuccess == 'Y'}">
+					<c:if test="#{fn:contains(request.requestURL, 'keyServiceMain.jsf')}">
+						<c:set var="menuSel" value="listKeyCert" scope="session"/>
+					</c:if>
+					<c:if test="#{fn:contains(request.requestURL, 'addKey.jsf')}">
+						<c:set var="menuSel" value="addKey" scope="session"/>
+					</c:if>
+					<c:if test="#{fn:contains(request.requestURL, 'addCert.jsf')}">
+						<c:set var="menuSel" value="addCert" scope="session"/>
+					</c:if>
+					<c:if test="#{fn:contains(request.requestURL, 'listPassword.jsf')}">
+						<c:set var="menuSel" value="listPassword" scope="session"/>
+					</c:if>
+					<c:if test="#{fn:contains(request.requestURL, 'addPassword.jsf')}">
+						<c:set var="menuSel" value="addPassword" scope="session"/>
+					</c:if>
+					<c:choose>
+						<c:when test="#{empty sessionScope.menuSel}">
+							<c:set var="sSection" value="HOME"/>
+						</c:when>
+						<c:otherwise>
+							<c:set var="sSection" value="#{sessionScope.menuSel}"/>
+						</c:otherwise>
+					</c:choose>
+					<tr>
+						<td>
+							<img src="#{gcis_rm_keyservice_admin_common.imagePath}/spacer.gif" height="15" />
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<c:choose>
+								<c:when test="#{sSection == 'listKeyCert'}">
+									<h:outputLink value="#{request.contextPath}/admin/keycert/keyServiceMain.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('key_certs','','#{gcis_rm_keyservice_admin_common.imagePath}/keys_certs_sel.gif',1)"><img name="key_certs" src="#{gcis_rm_keyservice_admin_common.imagePath}/keys_certs_sel.gif" border="0" alt="#{keyservice_admin['admin.menu.keyAndCerts']}"/></h:outputLink>
+								</c:when>
+								<c:otherwise>
+									<h:outputLink value="#{request.contextPath}/admin/keycert/keyServiceMain.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('key_certs','','#{gcis_rm_keyservice_admin_common.imagePath}/keys_certs_on.gif',1)"><img name="key_certs" src="#{gcis_rm_keyservice_admin_common.imagePath}/keys_certs_off.gif" border="0" alt="#{keyservice_admin['admin.menu.keyAndCerts']}"/></h:outputLink>
+								</c:otherwise>
+							</c:choose>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<c:choose>
+								<c:when test="#{sSection == 'addKey'}">
+									<h:outputLink value="#{request.contextPath}/admin/keycert/addKey.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('add_key','','#{gcis_rm_keyservice_admin_common.imagePath}/add_key_sel.gif',1)"><img name="add_key" src="#{gcis_rm_keyservice_admin_common.imagePath}/add_key_sel.gif" border="0" alt="#{keyservice_admin['admin.menu.add.key']}"/></h:outputLink>
+								</c:when>
+								<c:otherwise>
+									<h:outputLink value="#{request.contextPath}/admin/keycert/addKey.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('add_key','','#{gcis_rm_keyservice_admin_common.imagePath}/add_key_on.gif',1)"><img name="add_key" src="#{gcis_rm_keyservice_admin_common.imagePath}/add_key_off.gif" border="0" alt="#{keyservice_admin['admin.menu.add.key']}"/></h:outputLink>
+								</c:otherwise>
+							</c:choose>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<c:choose>
+								<c:when test="#{sSection == 'addCert'}">
+									<h:outputLink value="#{request.contextPath}/admin/keycert/addCert.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('add_cert','','#{gcis_rm_keyservice_admin_common.imagePath}/add_cert_sel.gif',1)"><img name="add_cert" src="#{gcis_rm_keyservice_admin_common.imagePath}/add_cert_sel.gif" border="0" alt="#{keyservice_admin['admin.menu.add.cert']}"/></h:outputLink>
+								</c:when>
+								<c:otherwise>
+									<h:outputLink value="#{request.contextPath}/admin/keycert/addCert.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('add_cert','','#{gcis_rm_keyservice_admin_common.imagePath}/add_cert_on.gif',1)"><img name="add_cert" src="#{gcis_rm_keyservice_admin_common.imagePath}/add_cert_off.gif" border="0" alt="#{keyservice_admin['admin.menu.add.cert']}"/></h:outputLink>
+								</c:otherwise>
+							</c:choose>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<img src="#{gcis_rm_keyservice_admin_common.imagePath}/spacer.gif" height="15" />
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<c:choose>
+								<c:when test="#{sSection == 'listPassword'}">
+									<h:outputLink value="#{request.contextPath}/admin/passwords/listPassword.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('passphrase','','#{gcis_rm_keyservice_admin_common.imagePath}/passphrase_sel.gif',1)"><img name="passphrase" src="#{gcis_rm_keyservice_admin_common.imagePath}/passphrase_sel.gif" border="0" alt="#{keyservice_admin['admin.menu.passwords']}"/></h:outputLink>
+								</c:when>
+								<c:otherwise>
+									<h:outputLink value="#{request.contextPath}/admin/passwords/listPassword.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('passphrase','','#{gcis_rm_keyservice_admin_common.imagePath}/passphrase_on.gif',1)"><img name="passphrase" src="#{gcis_rm_keyservice_admin_common.imagePath}/passphrase_off.gif" border="0" alt="#{keyservice_admin['admin.menu.passwords']}"/></h:outputLink>
+								</c:otherwise>
+							</c:choose>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<c:choose>
+								<c:when test="#{sSection == 'addPassword'}">
+									<h:outputLink value="#{request.contextPath}/admin/passwords/addPassword.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('add_passphrase','','#{gcis_rm_keyservice_admin_common.imagePath}/add_passphrase_sel.gif',1)"><img name="add_passphrase" src="#{gcis_rm_keyservice_admin_common.imagePath}/add_passphrase_sel.gif" border="0" alt="#{keyservice_admin['admin.menu.add.password']}"/></h:outputLink>
+								</c:when>
+								<c:otherwise>
+									<h:outputLink value="#{request.contextPath}/admin/passwords/addPassword.jsf" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('add_passphrase','','#{gcis_rm_keyservice_admin_common.imagePath}/add_passphrase_on.gif',1)"><img name="add_passphrase" src="#{gcis_rm_keyservice_admin_common.imagePath}/add_passphrase_off.gif" border="0" alt="#{keyservice_admin['admin.menu.add.password']}"/></h:outputLink>
+								</c:otherwise>
+							</c:choose>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<img src="#{gcis_rm_keyservice_admin_common.imagePath}/spacer.gif" height="15" />
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<h:form>
+								<h:commandLink action="#{gcis_rm_keyservice_admin_logout.logout}" onmouseout="MM_swapImgRestore()" onmouseover="MM_swapImage('logout','','#{gcis_rm_keyservice_admin_common.imagePath}/logout_on.gif',1)"><img name="logout" src="#{gcis_rm_keyservice_admin_common.imagePath}/logout_off.gif" border="0" alt="#{keyservice_admin['admin.menu.logout']}"/></h:commandLink>
+							</h:form>
+						</td>
+					</tr>
+				</c:if>
+			</table>
+		</ui:composition>
+	</h:body>
+</html>

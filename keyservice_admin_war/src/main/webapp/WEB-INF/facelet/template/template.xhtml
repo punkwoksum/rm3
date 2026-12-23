@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title><ui:insert name="title">Key Service Maintenance</ui:insert></title>
+			<meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+			<h:outputStylesheet library="css" name="keyservice.css"/>
+		</h:head>
+		<h:body style="margin:0px;padding:0px">
+			<table border="0" cellspacing="0" cellpadding="0" width="780">
+				<tr>
+					<td colspan="2" valign="top">
+						<ui:insert name="header">
+							<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+						</ui:insert>
+					</td>
+				</tr>
+				<tr>
+					<td width="183" valign="top" height="100%">
+						<ui:insert name="menu">
+							<ui:include src="/WEB-INF/facelet/common/menu.xhtml"/>
+						</ui:insert>
+					</td>
+					<td width="597" valign="top" class="content">
+						<ui:insert name="content"></ui:insert>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<ui:insert name="footer">
+							<ui:include src="/WEB-INF/facelet/common/footer.xhtml"/>
+						</ui:insert>
+					</td>
+				</tr>
+			</table>
+		</h:body>
+	</f:view>
+</html>

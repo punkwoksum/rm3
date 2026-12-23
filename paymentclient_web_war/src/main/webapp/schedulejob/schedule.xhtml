@@ -1,0 +1,79 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<title>Schedule/Un-schedule Payment Client Schedule Job</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function confirmJob(what, jobName) {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var result = false;
+					if (what == 'runJob')
+						result = confirm('Are you sure to run the job');
+					else
+						result = confirm('Are you sure to schedule/un-schedule the job');
+
+					if (result) {
+						var toForm = document.submitForm;
+
+						toForm['submitForm:task'].value = what;
+						if (jobName == 'backgroundRecovery')
+							toForm['submitForm:backgroundRecovery'].click();
+						else if (jobName == 'paymentConfigEnquiry')
+							toForm['submitForm:paymentConfigEnquiry'].click();
+						else
+							buttonPressed = false;
+					} else
+						buttonPressed = false;
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body>
+			<h:form id="inputForm">
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%"><b><font size="4">Schedule/Un-schedule/Run Background Recovery Schedule Job</font></b></td>
+					</tr>
+					<tr>
+						<td width="100%">
+							<h:commandButton type="button" onclick="confirmJob('scheduleJob', 'backgroundRecovery')" value="Schedule Job"/><h:outputText value="&#160;&#160;" escape="false"/>
+							<h:commandButton type="button" onclick="confirmJob('unscheduleJob', 'backgroundRecovery')" value="Un-schedule Job"/><h:outputText value="&#160;&#160;" escape="false"/>
+							<h:commandButton type="button" onclick="confirmJob('runJob', 'backgroundRecovery')" value="Run Job"/>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%"><b><font size="4">Schedule/Un-schedule Payment Method Availability Enquiry Schedule Job</font></b></td>
+					</tr>
+					<tr>
+						<td width="100%">
+							<h:commandButton type="button" onclick="confirmJob('scheduleJob', 'paymentConfigEnquiry')" value="Schedule Job"/><h:outputText value="&#160;&#160;" escape="false"/>
+							<h:commandButton type="button" onclick="confirmJob('unscheduleJob', 'paymentConfigEnquiry')" value="Un-schedule Job"/><h:outputText value="&#160;&#160;" escape="false"/>
+							<h:commandButton type="button" onclick="confirmJob('runJob', 'paymentConfigEnquiry')" value="Run Job"/>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%"><font color="red"><h:outputText value="#{requestScope.resultMessage}" rendered="#{!empty requestScope.resultMessage}" escape="false"/></font></td>
+					</tr>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="task" value="#{gcis_rm_paymentclient_schedulejob_scheduler.task}"/>
+				<h:commandButton id="backgroundRecovery" action="#{gcis_rm_paymentclient_schedulejob_scheduler.backgroundRecovery}"/>
+				<h:commandButton id="paymentConfigEnquiry" action="#{gcis_rm_paymentclient_schedulejob_scheduler.paymentConfigEnquiry}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>RPTRECON-R06</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			
+			<ui:repeat value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.allPaymentMethodFiInfoList}" var="paymentMethodFiInfoList">
+				<script type="text/javascript">//<![CDATA[
+				var list_#{paymentMethodFiInfoList.fiCode} = new Array();
+				//]]></script>
+				<ui:repeat value="#{paymentMethodFiInfoList.paymentMethodInfoList}" var="paymentMethodFiInfo" varStatus="paymentMethodFiInfoStatus">
+					<script type="text/javascript">//<![CDATA[
+					list_#{paymentMethodFiInfoList.fiCode}[#{paymentMethodFiInfoStatus.index}] = new Option("#{paymentMethodFiInfo.paymentMethodName}", "#{paymentMethodFiInfo.paymentMethodCode}");
+					//]]></script>
+				</ui:repeat>
+			</ui:repeat>
+			
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function searchRpt() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					toForm['submitForm:merchantId'].value = fromForm['inputForm:merchantId'].value;
+					toForm['submitForm:fiCode'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].value;
+					toForm['submitForm:fiName'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].text;
+					toForm['submitForm:paymentMtdCode'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].value;
+					toForm['submitForm:paymentMtdName'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].text;
+					toForm['submitForm:txDateDayFrom'].value = fromForm['inputForm:txDateDayFrom'].value;
+					toForm['submitForm:txDateMonthFrom'].value = fromForm['inputForm:txDateMonthFrom'].value;
+					toForm['submitForm:txDateYearFrom'].value = fromForm['inputForm:txDateYearFrom'].value;
+					toForm['submitForm:txDateDayTo'].value = fromForm['inputForm:txDateDayTo'].value;
+					toForm['submitForm:txDateMonthTo'].value = fromForm['inputForm:txDateMonthTo'].value;
+					toForm['submitForm:txDateYearTo'].value = fromForm['inputForm:txDateYearTo'].value;
+					toForm.target = '_self';
+					toForm['submitForm:submitButton'].click();
+				}
+
+				function viewRpt(rptName, rptFormat) {
+					if (buttonPressed) return;
+
+					var toForm = document.viewForm;
+
+					toForm['viewForm:rptName'].value = rptName;
+					toForm['viewForm:rptFormat'].value = rptFormat;
+					toForm.target = '_blank';
+					toForm['viewForm:submitButton'].click();
+				}
+
+				function downloadRpt(rptName, rptFormat) {
+					if (buttonPressed) return;
+
+					var toForm = document.downloadForm;
+
+					toForm['downloadForm:rptName'].value = rptName;
+					toForm['downloadForm:rptFormat'].value = rptFormat;
+					toForm.target = '_self';
+					toForm['downloadForm:submitButton'].click();
+				}
+
+				function backToRptList() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+			//]]>
+					document.location.href = &quot;<h:outputText value="#{request.contextPath}" escape="false"/>/report/report.jsf&quot;;
+			//<![CDATA[
+				}
+
+				function updatePaymentMethodList(x) {
+					var selectedarray = eval("list_" + x);
+					var form = document.inputForm;
+					var i = 0;
+					var selectedIndex = 0;
+					for (var m = form["inputForm:paymentMtdCode"].options.length - 1; m > 0; m--)
+						form["inputForm:paymentMtdCode"].options[m] = null;
+					for (i = 0; i < selectedarray.length; i++) {
+						form["inputForm:paymentMtdCode"].options[i] = selectedarray[i];
+			//]]>
+						if (selectedarray[i].value == &quot;<h:outputText value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.paymentMtdCode}" escape="false"/>&quot;)
+			//<![CDATA[
+							selectedIndex = i;
+					}
+					form["inputForm:paymentMtdCode"].options[selectedIndex].selected = true;
+				}
+
+				function resetPaymentMethod() {
+					updatePaymentMethodList(document.inputForm["inputForm:fiCode"].options[document.inputForm["inputForm:fiCode"].selectedIndex].value);
+				}
+			//]]>
+			</script>
+			
+			<ui:fragment rendered='#{empty requestScope.showDefaultDateFlag or requestScope.showDefaultDateFlag != "false"}'>
+			<script type="text/javascript">//<![CDATA[
+				function showDefaultDate() {
+					//yesterday
+					var prevdate = new Date();
+					var tmpdate = prevdate.getTime();
+					tmpdate -= 24 * 60 * 60 * 1000;
+					prevdate.setTime(tmpdate);
+					var prevyear = prevdate.getFullYear();
+					var prevmonth = prevdate.getMonth() + 1;
+					var prevday = prevdate.getDate();
+
+					//today
+					var curdate  = new Date();
+					var curyear = curdate.getFullYear();
+					var curmonth = curdate.getMonth() + 1;
+					var curday = curdate.getDate();
+
+					document.inputForm["inputForm:txDateDayFrom"].value = (("" + prevday).length == 1)?("0" + prevday):("" + prevday);
+					document.inputForm["inputForm:txDateMonthFrom"].value = (("" + prevmonth).length == 1)?("0" + prevmonth):("" + prevmonth);
+					document.inputForm["inputForm:txDateYearFrom"].value = "" + prevyear;
+
+					document.inputForm["inputForm:txDateDayTo"].value = (("" + curday).length == 1)?("0" + curday):("" + curday);
+					document.inputForm["inputForm:txDateMonthTo"].value = (("" + curmonth).length == 1)?("0" + curmonth):("" + curmonth);
+					document.inputForm["inputForm:txDateYearTo"].value = "" + curyear;
+				}
+			//]]></script>
+			</ui:fragment>
+			<ui:fragment rendered='#{!empty requestScope.showDefaultDateFlag and requestScope.showDefaultDateFlag == "false"}'>
+			<script type="text/javascript">//<![CDATA[
+				function showDefaultDate() {
+				}
+			//]]></script>
+			</ui:fragment>
+			
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;" onload="showDefaultDate()">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="2">Payment Reconciliation - List of Outstanding Payment Transactions over a Threshold (RPTRECON-R06)<br/></td>
+						</tr>
+						<tr>
+							<td colspan="2"><font color="red"><h:messages/></font></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:outputText value="&#160;" escape="false"/></td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="2">Selection Criteria</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Merchant ID:</td>
+							<td class="tableItem"><h:inputText id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.merchantId}" maxlength="15" size="15"/></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Transaction Date : </td>
+							<td class="tableItem"><h:inputText id="txDateDayFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateDayFrom}" maxlength="2" size="2"/> / <h:inputText id="txDateMonthFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateMonthFrom}" maxlength="2" size="2"/> / <h:inputText id="txDateYearFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateYearFrom}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span> to <h:inputText id="txDateDayTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateDayTo}" maxlength="2" size="2"/> / <h:inputText id="txDateMonthTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateMonthTo}" maxlength="2" size="2"/> / <h:inputText id="txDateYearTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateYearTo}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Financial Institution:</td>
+							<td class="tableItem">
+								<h:selectOneMenu id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.fiCode}" onchange="updatePaymentMethodList(this.options[this.selectedIndex].value)">
+									<f:selectItems value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.allPaymentMethodFiInfoList}" var="p" itemValue="#{p.fiCode}" itemLabel="#{p.fiName}"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Payment Method:</td>
+							<td class="tableItem">
+								<h:selectOneMenu id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.paymentMtdCode}">
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:commandButton type="button" value="Submit" onclick="searchRpt()"/> <h:commandButton type="button" value="Back" onclick="backToRptList()"/></td>
+						</tr>
+						<ui:fragment rendered="#{!empty requestScope.XML_DATA_LINK and !empty requestScope.HTML_RPT_LINK}">
+							<tr>
+								<td class="tableItem" colspan="2">
+									<span class="tableItemRed">Please click the following links to view/download the report:<br/></span>
+									<a href="javascript:viewRpt('#{requestScope.XML_DATA_LINK}', 'xml')">View XML file</a><h:outputText value="&#160;&#160;" escape="false"/>
+									<a href="javascript:viewRpt('#{requestScope.HTML_RPT_LINK}', 'html')">View Report</a><h:outputText value="&#160;&#160;" escape="false"/>
+									<a href="javascript:downloadRpt('#{requestScope.XML_DATA_LINK}', 'xml')">Download XML file</a><h:outputText value="&#160;&#160;" escape="false"/>
+									<a href="javascript:downloadRpt('#{requestScope.HTML_RPT_LINK}', 'html')">Download Report</a>
+								</td>
+							</tr>
+						</ui:fragment>
+					</tbody>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.merchantId}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.paymentMtdName}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.fiName}"/>
+				<h:inputHidden id="txDateDayFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateDayFrom}"/>
+				<h:inputHidden id="txDateMonthFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateMonthFrom}"/>
+				<h:inputHidden id="txDateYearFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateYearFrom}"/>
+				<h:inputHidden id="txDateDayTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateDayTo}"/>
+				<h:inputHidden id="txDateMonthTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateMonthTo}"/>
+				<h:inputHidden id="txDateYearTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.txDateYearTo}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.submit}">
+					<f:setPropertyActionListener value="true" target="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt06.generateReport}"/>
+				</h:commandButton>
+			</h:form>
+
+			<h:form id="viewForm" style="display:none;">
+				<h:inputHidden id="rptName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptView.rptName}"/>
+				<h:inputHidden id="rptFormat" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptView.rptFormat}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptView.submit}"/>
+			</h:form>
+
+			<h:form id="downloadForm" style="display:none;">
+				<h:inputHidden id="rptName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptDownload.rptName}"/>
+				<h:inputHidden id="rptFormat" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptDownload.rptFormat}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptDownload.submit}"/>
+			</h:form>
+
+			<script type="text/javascript">
+			//<![CDATA[
+				resetPaymentMethod();
+			//]]>
+			</script>
+		</h:body>
+	</f:view>
+</html>

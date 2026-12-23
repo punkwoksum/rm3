@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejb-jar xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee 
+         https://jakarta.ee/xml/ns/jakartaee/ejb-jar_4_0.xsd"
+         version="4.0">
+	<module-name>gcis_rm_keyservice_ejb</module-name>
+	<enterprise-beans>
+		<session>
+			<ejb-name>KeyAdmin</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>KeyOperations</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>KeyServiceManager</ejb-name>
+			<timeout-method>
+				<method-name>onTimer</method-name>
+				<method-params>
+					<method-param>jakarta.ejb.Timer</method-param>
+				</method-params>
+			</timeout-method>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>PasswordAdmin</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+		<session>
+			<ejb-name>PasswordOperations</ejb-name>
+			<persistence-context-ref>
+				<persistence-context-ref-name>persistence/RMEntityManager</persistence-context-ref-name>
+			</persistence-context-ref>
+		</session>
+	</enterprise-beans>
+	<!-- The empty assembly-descriptor element is necessary for deploying to JBoss 7.1.1 -->
+	<assembly-descriptor />
+</ejb-jar>

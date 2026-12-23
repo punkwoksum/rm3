@@ -1,0 +1,11 @@
+create alias coaer161.qrtz_job_details for coaer061.qrtz_job_details;
+create alias coaer161.qrtz_triggers for coaer061.qrtz_triggers;
+create alias coaer161.qrtz_simple_triggers for coaer061.qrtz_simple_triggers;
+create alias coaer161.qrtz_cron_triggers for coaer061.qrtz_cron_triggers;
+create alias coaer161.qrtz_simprop_triggers for coaer061.qrtz_simprop_triggers;
+create alias coaer161.qrtz_blob_triggers for coaer061.qrtz_blob_triggers;
+create alias coaer161.qrtz_calendars for coaer061.qrtz_calendars;
+create alias coaer161.qrtz_fired_triggers for coaer061.qrtz_fired_triggers;
+create alias coaer161.qrtz_paused_trigger_grps for coaer061.qrtz_paused_trigger_grps;
+create alias coaer161.qrtz_scheduler_state for coaer061.qrtz_scheduler_state;
+create alias coaer161.qrtz_locks for coaer061.qrtz_locks;

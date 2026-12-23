@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<![CDATA[ declare the cc namespace in the following tag is to cope with the broken JSF implementation used by JBoss 7.1.1 ]]>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<f:event listener="#{gcis_rm_keyservice_admin_adm_chgMasterKey.start}" type="preRenderView"/>
+			
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function confirm() {
+						if (buttonPressed) return;
+						buttonPressed = true;
+						
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+						toForm['submitForm:realAlias'].value = fromForm['inputForm:realAlias'].value;
+						toForm['submitForm:storeType'].value = fromForm['inputForm:storeType'].options[fromForm['inputForm:storeType'].selectedIndex].value;
+						toForm['submitForm:storeLoc'].value = fromForm['inputForm:storeLoc'].value;
+						toForm['submitForm:oldMasterKeystorePassword'].value = fromForm['inputForm:oldMasterKeystorePassword'].value;
+						toForm['submitForm:oldMasterKeyPassword'].value = fromForm['inputForm:oldMasterKeyPassword'].value;
+						toForm['submitForm:newMasterKeystorePassword'].value = fromForm['inputForm:newMasterKeystorePassword'].value;
+						toForm['submitForm:newMasterKeyPassword'].value = fromForm['inputForm:newMasterKeyPassword'].value;
+						toForm['submitForm:newHashAlgo'].value = fromForm['inputForm:newHashAlgo'].value;
+						toForm['submitForm:newCipherAlgo'].value = fromForm['inputForm:newCipherAlgo'].value;
+						toForm['submitForm:newPBEKeyFacAlgo'].value = fromForm['inputForm:newPBEKeyFacAlgo'].value;
+						toForm['submitForm:newPBEKeyFacSalt'].value = fromForm['inputForm:newPBEKeyFacSalt'].value;
+						toForm['submitForm:newPBEKeyFacIterations'].value = fromForm['inputForm:newPBEKeyFacIterations'].value;
+						toForm['submitForm:newPBECipherAlgo'].value = fromForm['inputForm:newPBECipherAlgo'].value;
+						
+						toForm['submitForm:confirmButton'].click();
+					}
+					
+					function goBack() {
+						if (buttonPressed) return;
+						buttonPressed = true;
+						
+						var toForm = document.submitForm;
+						toForm['submitForm:cancelButton'].click();
+					}
+				//]]>
+				</script>
+
+				<table width="580" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+						<td colspan="2">
+							<font color="red">#{keyservice_admin['admin.chg.master.key.warning.msg']}</font>
+						</td>
+					</tr>
+				</table>
+
+				<span class="errMsg">
+					<h:messages/>
+				</span>
+
+				<h:form id="inputForm">
+					<table width="580" border="0" cellspacing="2" cellpadding="2">
+						<tr bgcolor="#D2AE8C">
+							<td colspan="2">
+								<div align="left" class="tbl_row_title">#{keyservice_admin['admin.input.new.master.key.msg']}</div>
+							</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.master.real.alias']}*</td>
+							<td><h:inputText id="realAlias" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.realAlias}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.master.store.type']}*</td>
+							<td>
+								<h:selectOneMenu id="storeType" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.storeType}">
+									<f:selectItems value="${sessionScope.keyTypeCollection}" var="storeType" itemValue="#{storeType}" itemLabel="#{storeType}" itemLabelEscaped="true"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.master.store.location']}*</td>
+							<td><h:inputText id="storeLoc" size="70" maxlength="200" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.storeLoc}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.old.master.keystore.password']}*</td>
+							<td><h:inputSecret id="oldMasterKeystorePassword" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.oldMasterKeystorePassword}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.old.master.key.password']}*</td>
+							<td><h:inputSecret id="oldMasterKeyPassword" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.oldMasterKeyPassword}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.master.keystore.password']}*</td>
+							<td><h:inputSecret id="newMasterKeystorePassword" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newMasterKeystorePassword}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.master.key.password']}*</td>
+							<td><h:inputSecret id="newMasterKeyPassword" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newMasterKeyPassword}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.hash.algo']}*</td>
+							<td><h:inputText id="newHashAlgo" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newHashAlgo}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.cipher.algo']}*</td>
+							<td><h:inputText id="newCipherAlgo" size="70" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newCipherAlgo}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.pbe.keyfac.algo']}*</td>
+							<td><h:inputText id="newPBEKeyFacAlgo" size="70" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBEKeyFacAlgo}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.pbe.keyfac.salt']}*</td>
+							<td><h:inputText id="newPBEKeyFacSalt" size="70" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBEKeyFacSalt}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.pbe.keyfac.iterations']}*</td>
+							<td><h:inputText id="newPBEKeyFacIterations" size="70" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBEKeyFacIterations}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.new.pbe.cipher.algo']}*</td>
+							<td><h:inputText id="newPBECipherAlgo" size="70" maxlength="50" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBECipherAlgo}"/></td>
+						</tr>
+						<tr>
+							<td colspan="2" align="center">
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.confirm']}" onclick="confirm()"/>
+								<h:commandButton type="reset" value="#{keyservice_admin['admin.button.cancel']}" onclick="goBack()"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:inputHidden id="realAlias" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.realAlias}"/>
+					<h:inputHidden id="storeType" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.storeType}"/>
+					<h:inputHidden id="storeLoc" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.storeLoc}"/>
+					<h:inputHidden id="oldMasterKeystorePassword" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.oldMasterKeystorePassword}"/>
+					<h:inputHidden id="oldMasterKeyPassword" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.oldMasterKeyPassword}"/>
+					<h:inputHidden id="newMasterKeystorePassword" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newMasterKeystorePassword}"/>
+					<h:inputHidden id="newMasterKeyPassword" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newMasterKeyPassword}"/>
+					<h:inputHidden id="newHashAlgo" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newHashAlgo}"/>
+					<h:inputHidden id="newCipherAlgo" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newCipherAlgo}"/>
+					<h:inputHidden id="newPBEKeyFacAlgo" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBEKeyFacAlgo}"/>
+					<h:inputHidden id="newPBEKeyFacSalt" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBEKeyFacSalt}"/>
+					<h:inputHidden id="newPBEKeyFacIterations" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBEKeyFacIterations}"/>
+					<h:inputHidden id="newPBECipherAlgo" value="#{gcis_rm_keyservice_admin_adm_chgMasterKey.newPBECipherAlgo}"/>
+					<h:commandButton id="confirmButton" action="#{gcis_rm_keyservice_admin_adm_chgMasterKey.confirm}"/>
+					<h:commandButton id="cancelButton" action="#{gcis_rm_keyservice_admin_adm_chgMasterKey.cancel}"/>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

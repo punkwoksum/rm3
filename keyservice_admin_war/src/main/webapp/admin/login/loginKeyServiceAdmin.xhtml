@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function login() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+
+						toForm['submitForm:keystorePassPhrase'].value = fromForm['inputForm:keystorePassPhrase'].value;
+						toForm['submitForm:keyPassPhrase'].value = fromForm['inputForm:keyPassPhrase'].value;
+						toForm['submitForm:loginButton'].click();
+					}
+				//]]>
+				</script>
+
+				<span class="errMsg">
+					<h:messages/>
+				</span>
+
+				<h:form id="inputForm">
+					<table width="580" border="0" cellspacing="2" cellpadding="2">
+						<tr>
+							<td colspan="2" class="tbl_row_title">
+								#{keyservice_admin['admin.login.msg']}
+							</td>
+						</tr>
+						<tr bgcolor="#EDF0DB">
+							<td width="140" class="tbl_row_title">
+								<h:outputLabel id="keystorePassPhraseLabel" for="keystorePassPhrase" value="#{keyservice_admin['admin.login.keystore.passphrase']}"/>*
+							</td>
+							<td width="360">
+								<h:inputSecret id="keystorePassPhrase" value="#{gcis_rm_keyservice_admin_login_login.keystorePassPhrase}"/>
+							</td>
+						</tr>
+						<tr bgcolor="#EDF0DB">
+							<td width="140" class="tbl_row_title">
+								<h:outputLabel id="keyPassPhraseLabel" for="keyPassPhrase" value="#{keyservice_admin['admin.login.key.passphrase']}"/>*
+							</td>
+							<td width="360">
+								<h:inputSecret id="keyPassPhrase" value="#{gcis_rm_keyservice_admin_login_login.keyPassPhrase}"/>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<h:outputText value="&#160;" escape="false"/>
+							</td>
+							<td>
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.login']}" onclick="login()"/>
+								<h:commandButton type="reset" value="#{keyservice_admin['admin.button.reset']}"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:inputHidden id="keystorePassPhrase" value="#{gcis_rm_keyservice_admin_login_login.keystorePassPhrase}"/>
+					<h:inputHidden id="keyPassPhrase" value="#{gcis_rm_keyservice_admin_login_login.keyPassPhrase}"/>
+					<h:commandButton id="loginButton" action="#{gcis_rm_keyservice_admin_login_login.login}"/>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

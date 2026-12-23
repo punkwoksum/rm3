@@ -1,0 +1,119 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>keyservice_admin_war</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_keyservice_admin_war</artifactId>
+    <packaging>war</packaging>
+
+    <properties>
+        <revision>${keyservice_admin.version}</revision>
+		<maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/Keyservice</module.dist.dir>
+        <module.release.no>1</module.release.no>
+    </properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_keyservice_admin</artifactId>
+            <version>${keyservice_admin.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>jakarta.xml.bind-api</artifactId>
+                    <groupId>jakarta.xml.bind</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+
+        
+        <!-- Jakarta EE 10 API START -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Jakarta EE 10 API END -->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-war-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>packing-thin-war</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>war</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>thin</classifier>
+                            <packagingIncludes>
+                                /*,
+                                /admin/**,
+                                /images/**,
+                                /resources/**,
+                                /WEB-INF/*,
+                                /WEB-INF/classes/**,
+                                /WEB-INF/facelet/**,
+                                /WEB-INF/lib/gcis_rm_keyservice_admin-${keyservice_admin.version}.jar
+                            </packagingIncludes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy todir="${module.dist.dir}/lib" overwrite="true">
+                                    <fileset dir="${project.build.directory}">
+                                        <include name="*.war"/>
+                                    </fileset>
+                                </copy>
+
+                                <checksum todir="${module.dist.dir}/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                    <fileset dir="${module.dist.dir}/lib">
+                                        <include name="*.war"/>
+                                    </fileset>
+                                </checksum>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- <plugin>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>tree</goal>
+                        </goals>
+                        <configuration>
+                            <scope>runtime</scope>
+                            <outputFile>${module.dist.dir}/META-INF/maven/${project.artifactId}-${keyservice_admin.version}-dependencies.txt</outputFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin> -->
+        </plugins>
+    </build>
+</project>

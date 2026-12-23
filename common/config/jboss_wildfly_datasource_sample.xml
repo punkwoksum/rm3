@@ -1,0 +1,56 @@
+<subsystem xmlns="urn:jboss:domain:datasources:7.0">
+    <datasource jta="true" jndi-name="java:jboss/jdbc/RMDataSource" pool-name="RMDataSource" enabled="true" use-ccm="false">
+        <connection-url>jdbc:mysql://127.0.0.1:xxxxx/rm_portal_uat?useUnicode=true&amp;</connection-url>
+        <driver>com.mysql</driver>
+        <security>
+            <user-name>{database_username}</user-name>
+            <credential-reference store="{credential-store-name}" alias="{database_password_alias}"/>
+        </security>
+        <validation>
+            <validate-on-match>false</validate-on-match>
+            <background-validation>false</background-validation>
+        </validation>
+        <statement>
+            <share-prepared-statements>false</share-prepared-statements>
+        </statement>
+    </datasource>
+    <datasource jta="false" jndi-name="java:jboss/jdbc/nonManagedTXDS" pool-name="nonManagedTXDS" enabled="true" use-ccm="false">
+        <connection-url>jdbc:mysql://127.0.0.1:xxxxx/rm_portal_uat?useUnicode=true&amp;</connection-url>
+        <driver>com.mysql</driver>
+        <security>
+            <user-name>{database_username}</user-name>
+            <credential-reference store="{credential-store-name}" alias="{database_password_alias}"/>
+        </security>
+    </datasource>
+    <drivers>
+        <driver name="com.mysql" module="com.mysql">
+            <driver-class>com.mysql.cj.jdbc.Driver</driver-class>
+            <xa-datasource-class>com.mysql.cj.jdbc.MysqlXADataSource</xa-datasource-class>
+        </driver>
+        <driver name="h2" module="com.h2database.h2">
+            <xa-datasource-class>org.h2.jdbcx.JdbcDataSource</xa-datasource-class>
+        </driver>
+    </drivers>
+</subsystem>
+
+<subsystem xmlns="urn:wildfly:elytron:15.0" final-providers="combined-providers" disallowed-providers="OracleUcrypto">
+    <credential-stores>
+        <credential-store name="{credential-store-name}" relative-to="jboss.server.data.dir" path="credentials/{credential-store-name}.cs" create="true">
+            <credential-reference clear-text="{encoded_credential_password}"/>
+        </credential-store>
+    </credential-stores>
+</subsystem>
+
+<!-- 
+ 
+[Steps to create Credential Store with Database Password]
+
+1. Create a credential password using Elytron Utility, please run the following command: 
+
+{wildfly_home}/bin/elytron-tool.sh mask -i 10000 -s {8-byte-length-salt-value} -x {credential _password} [encoded_credential_password] 
+
+2. Create a Credential Store and store database password in it using Elytron Utility, please run the following command: 
+
+{wildfly_home}/bin/elytron-tool.sh credential-store -c -l ../standalone/data/credentials/{credential-store-name}.cs -p "{encoded_credential_password}" -a {database_password_alias} -x {database_password}
+
+-->

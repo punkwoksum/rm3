@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+	<f:view>
+		<h:head>
+			<title>Manual Import FI Recon File (Dept)</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function confirmJob() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					if (confirm('Are you sure to execute the job')) {
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+
+						toForm['submitForm:paymentMethodCode'].value = fromForm['inputForm:paymentMethodCode'].value;
+						toForm['submitForm:fiCode'].value = fromForm['inputForm:fiCode'].value;
+
+						toForm['submitForm:confirmButton'].click();
+					} else
+						buttonPressed = false;
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;">
+			<h:form id="inputForm">
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%" colspan="3"><b><font size="4">Manual Import FI Recon File (Dept)</font></b></td>
+					</tr>
+					<tr>
+						<td width="20%"><b>Payment Method Code</b></td>
+						<td width="20%"><b>FI Code</b></td>
+						<td width="60%"><h:outputText value="&#160;&#160;" escape="false"/></td>
+					</tr>
+					<tr>
+						<td width="20%"><h:inputText id="paymentMethodCode" value="#{gcis_rm_payment_reconciliation_dept_fiReconFileImporter.paymentMethodCode}" size="6" maxlength="2" /></td>
+						<td width="20%"><h:inputText id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_fiReconFileImporter.fiCode}" size="6" maxlength="4" /></td>
+						<td width="60%"><h:commandButton type="button" value="Submit" onclick="confirmJob()"/></td>
+					</tr>
+					<tr>
+						<td width="100%" colspan="3"><font color="red"><h:outputText value="#{requestScope.resultMessage}" escape="false" rendered="#{!empty requestScope.resultMessage}"/></font></td>
+					</tr>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="paymentMethodCode" value="#{gcis_rm_payment_reconciliation_dept_fiReconFileImporter.paymentMethodCode}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_fiReconFileImporter.fiCode}"/>
+				<h:commandButton id="confirmButton" action="#{gcis_rm_payment_reconciliation_dept_fiReconFileImporter.confirm}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+</html>

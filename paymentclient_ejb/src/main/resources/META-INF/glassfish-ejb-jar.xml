@@ -1,0 +1,42 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<!DOCTYPE glassfish-ejb-jar PUBLIC "-//GlassFish.org//DTD GlassFish Application Server 3.1 EJB 3.1//EN" "http://glassfish.org/dtds/glassfish-ejb-jar_3_1-1.dtd">
+<glassfish-ejb-jar>
+	<enterprise-beans>
+		<ejb>
+			<ejb-name>BackgroundRecoverySessionEJB</ejb-name>
+			<resource-ref>
+				<res-ref-name>jdbc/RMDataSource</res-ref-name>
+				<jndi-name>jdbc/RMDataSource</jndi-name>
+			</resource-ref>
+		</ejb>
+		<ejb>
+			<ejb-name>OnlinePaymentSessionEJB</ejb-name>
+			<resource-ref>
+				<res-ref-name>jdbc/RMDataSource</res-ref-name>
+				<jndi-name>jdbc/RMDataSource</jndi-name>
+			</resource-ref>
+		</ejb>
+		<ejb>
+			<ejb-name>OnlineStatusEnquirySessionEJB</ejb-name>
+			<resource-ref>
+				<res-ref-name>jdbc/RMDataSource</res-ref-name>
+				<jndi-name>jdbc/RMDataSource</jndi-name>
+			</resource-ref>
+		</ejb>
+		<ejb>
+			<ejb-name>PaymentConfigEnquirySessionEJB</ejb-name>
+			<resource-ref>
+				<res-ref-name>jdbc/RMDataSource</res-ref-name>
+				<jndi-name>jdbc/RMDataSource</jndi-name>
+			</resource-ref>
+		</ejb>
+		<ejb>
+			<ejb-name>BackgroundRecoveryMessageDrivenEJB</ejb-name>
+			<jndi-name>queue/BackgroundRecoveryQueue</jndi-name>
+		</ejb>
+		<ejb>
+			<ejb-name>PaymentConfigEnquiryMessageDrivenEJB</ejb-name>
+			<jndi-name>queue/PaymentMethodAvailEnquiryQueue</jndi-name>
+		</ejb>
+	</enterprise-beans>
+</glassfish-ejb-jar>

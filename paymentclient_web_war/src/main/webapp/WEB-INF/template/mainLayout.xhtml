@@ -1,0 +1,13 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:body>
+            <ui:insert name="header">
+                <ui:insert name="mainContent"/>
+                <ui:include src="footer.xhtml"/>
+            </ui:insert>
+		</h:body>
+	</f:view>
+</ui:composition>

@@ -1,0 +1,73 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<title>FPS Payment Sample Page</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+		</h:head>
+		<h:body>
+			<h:form>
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%" colspan="2" bgcolor="#000000">
+							<b><font color="#FFFFFF">FPS Payment Sample Page</font></b>
+						</td>
+					</tr>
+					<tr>
+						<td width="22%">Transaction ID (Max. 40)</td>
+						<td width="78%"><h:inputText id="transactionId" value="#{gcis_rm_paymentclient_fpspayment_sample.transactionId}" size="40"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Application Ref ID (Max. 40)</td>
+						<td width="78%"><h:inputText id="applicationRefId" value="#{gcis_rm_paymentclient_fpspayment_sample.applicationRefId}" size="40"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Application ID (Max. 8)</td>
+						<td width="78%"><h:inputText id="applicationId" value="#{gcis_rm_paymentclient_fpspayment_sample.applicationId}" size="20"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Branch Code (Max. 2)</td>    
+						<td width="78%"><h:inputText id="branchCode" value="#{gcis_rm_paymentclient_fpspayment_sample.branchCode}" size="20"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Currency Code (Max. 3)</td>
+						<td width="78%"><h:inputText id="currencyCode" value="#{gcis_rm_paymentclient_fpspayment_sample.currencyCode}" size="20"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Payment Amount (Max. 9999999.99)</td>
+						<td width="78%"><h:inputText id="paymentAmount" value="#{gcis_rm_paymentclient_fpspayment_sample.paymentAmount}" size="20"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Locale</td>
+						<td width="78%">
+							<h:selectOneMenu id="locale" value="#{gcis_rm_paymentclient_fpspayment_sample.locale}">
+								<f:selectItem itemValue="en" itemLabel="ENGLISH"/>
+								<f:selectItem itemValue="zh_TW" itemLabel="TRADITIONAL CHINESE"/>
+								<f:selectItem itemValue="zh_CN" itemLabel="SIMPLIFIED CHINESE"/>
+								<f:selectItem itemValue="jp" itemLabel="JAPANESE (for testing only)"/>
+								<f:selectItem itemValue="na" itemLabel="UNKNOWN LOCALE (for testing only)"/>
+								<f:selectItem itemValue="" itemLabel="NOT SPECIFIED (for testing only)"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+					<tr>
+						<td width="22%">Pay Option Value</td>
+						<td width="78%"><h:inputText id="payOptionValue" value="#{gcis_rm_paymentclient_fpspayment_sample.payOptionValue}" size="20"/>
+						<br/> To get the pay option value, please call <a href="../../paymentmethodselection/sample/enqform.jsf">Sample Payment Method Selection Page</a>
+						</td>
+					</tr>	
+					<tr>
+						<td width="100%" colspan="2">
+							<p><h:commandButton action="#{gcis_rm_paymentclient_fpspayment_sample.submitFPSOrderRequest}" value="Submit"/><h:commandButton type="reset" value="Reset"/></p>
+						</td>
+					</tr>
+				</table>
+			</h:form>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

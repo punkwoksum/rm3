@@ -1,0 +1,33 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>Mobile Payment Sample Acknowledgment Page</title>
+			<!-- Sample css file of html ack page BEGIN -->
+			<link href="#{request.contextPath}/sinclude/css/html_ack_page_stylesheet_sample.css" rel="stylesheet" type="text/css"/>
+			<!-- Sample css file of html ack page END -->
+
+		<script>
+			function retryPayment() {
+				window.location.href = './start.jsf';
+			}
+			function returnMainPage() {
+				window.location.href = '../../index.jsp';
+			}
+		</script>
+	</h:head>
+		<h:body>
+			<h:outputText value="#{requestScope.PSDR_STATUS.paymentSummaryHTML}" escape="false"/>
+		</h:body>
+	</f:view>
+	<br/>
+   <h:outputText value="#{paymentclient['paymentclient.mainlink']}" escape="false" /><br/>
+   <h:outputText value="#{paymentclient['paymentclient.tryagainlink']}" escape="false"  />
+
+    </ui:define>
+</ui:composition>

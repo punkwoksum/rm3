@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:cc="jakarta.faces.composite/component">
+	<h:body>
+		<![CDATA[ declare the cc namespace in the following tag is to cope with the broken JSF implementation used by JBoss 7.1.1 ]]>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<f:event listener="#{gcis_rm_keyservice_admin_keycert_addCert.start}" type="preRenderView"/>
+
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function confirm() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+
+						toForm['submitForm:friendlyAlias'].value = fromForm['inputForm:friendlyAlias'].value;
+						toForm['submitForm:realAlias'].value = fromForm['inputForm:realAlias'].value;
+						toForm['submitForm:storeType'].value = fromForm['inputForm:storeType'].options[fromForm['inputForm:storeType'].selectedIndex].value;
+						toForm['submitForm:storeLoc'].value = fromForm['inputForm:storeLoc'].value;
+						toForm['submitForm:validFromDate_day'].value = fromForm['inputForm:validFromDate:day'].value;
+						toForm['submitForm:validFromDate_month'].value = fromForm['inputForm:validFromDate:month'].value;
+						toForm['submitForm:validFromDate_year'].value = fromForm['inputForm:validFromDate:year'].value;
+						toForm['submitForm:validFromDate_hour'].value = fromForm['inputForm:validFromDate:hour'].options[fromForm['inputForm:validFromDate:hour'].selectedIndex].value;
+						toForm['submitForm:validFromDate_minute'].value = fromForm['inputForm:validFromDate:minute'].options[fromForm['inputForm:validFromDate:minute'].selectedIndex].value;
+						toForm['submitForm:validFromDate_second'].value = fromForm['inputForm:validFromDate:second'].options[fromForm['inputForm:validFromDate:second'].selectedIndex].value;
+						toForm['submitForm:validToDate_day'].value = fromForm['inputForm:validToDate:day'].value;
+						toForm['submitForm:validToDate_month'].value = fromForm['inputForm:validToDate:month'].value;
+						toForm['submitForm:validToDate_year'].value = fromForm['inputForm:validToDate:year'].value;
+						toForm['submitForm:validToDate_hour'].value = fromForm['inputForm:validToDate:hour'].options[fromForm['inputForm:validToDate:hour'].selectedIndex].value;
+						toForm['submitForm:validToDate_minute'].value = fromForm['inputForm:validToDate:minute'].options[fromForm['inputForm:validToDate:minute'].selectedIndex].value;
+						toForm['submitForm:validToDate_second'].value = fromForm['inputForm:validToDate:second'].options[fromForm['inputForm:validToDate:second'].selectedIndex].value;
+						toForm['submitForm:keyStorePassword'].value = fromForm['inputForm:keyStorePassword'].value;
+						toForm['submitForm:confirmButton'].click();
+					}
+				//]]>
+				</script>
+
+				<span class="errMsg">
+					<h:messages/>
+				</span>
+
+				<h:form id="inputForm">
+					<table width="580" border="0" cellspacing="2" cellpadding="2">
+						<tr bgcolor="#D2AE8C">
+							<td colspan="2">
+								<div align="left" class="tbl_row_title">#{keyservice_admin['admin.input.new.cert.msg']}</div>
+							</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.friendly.alias']}*</td>
+							<td><h:inputText id="friendlyAlias" size="60" maxlength="300" value="#{gcis_rm_keyservice_admin_keycert_addCert.friendlyAlias}"/></td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.cert.alias']}*</td>
+							<td><h:inputText id="realAlias" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_keycert_addCert.realAlias}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.type']}*</td>
+							<td>
+								<h:selectOneMenu id="storeType" value="#{gcis_rm_keyservice_admin_keycert_addCert.storeType}">
+									<f:selectItems value="${sessionScope.keyTypeCollection}" var="storeType" itemValue="#{storeType}" itemLabel="#{storeType}" itemLabelEscaped="true"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.location']}*</td>
+							<td><h:inputText id="storeLoc" size="70" maxlength="200" value="#{gcis_rm_keyservice_admin_keycert_addCert.storeLoc}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.from']}*</td>
+							<td class="content"><cc:validityDate id="validFromDate" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.to']}*</td>
+							<td class="content"><cc:validityDate id="validToDate" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate}"/></td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.key.store.password']}*</td>
+							<td><h:inputSecret id="keyStorePassword" size="30" maxlength="50" value="#{gcis_rm_keyservice_admin_keycert_addCert.keyStorePassword}"/></td>
+						</tr>
+						<tr>
+							<td colspan="2" align="center">
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.submit']}" onclick="confirm()"/>
+								<h:commandButton type="reset" value="#{keyservice_admin['admin.button.reset']}"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:inputHidden id="friendlyAlias" value="#{gcis_rm_keyservice_admin_keycert_addCert.friendlyAlias}"/>
+					<h:inputHidden id="realAlias" value="#{gcis_rm_keyservice_admin_keycert_addCert.realAlias}"/>
+					<h:inputHidden id="storeType" value="#{gcis_rm_keyservice_admin_keycert_addCert.storeType}"/>
+					<h:inputHidden id="storeLoc" value="#{gcis_rm_keyservice_admin_keycert_addCert.storeLoc}"/>
+					<h:inputHidden id="validFromDate_day" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate.day}"/>
+					<h:inputHidden id="validFromDate_month" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate.month}"/>
+					<h:inputHidden id="validFromDate_year" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate.year}"/>
+					<h:inputHidden id="validFromDate_hour" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate.hour}"/>
+					<h:inputHidden id="validFromDate_minute" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate.minute}"/>
+					<h:inputHidden id="validFromDate_second" value="#{gcis_rm_keyservice_admin_keycert_addCert.validFromDate.second}"/>
+					<h:inputHidden id="validToDate_day" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate.day}"/>
+					<h:inputHidden id="validToDate_month" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate.month}"/>
+					<h:inputHidden id="validToDate_year" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate.year}"/>
+					<h:inputHidden id="validToDate_hour" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate.hour}"/>
+					<h:inputHidden id="validToDate_minute" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate.minute}"/>
+					<h:inputHidden id="validToDate_second" value="#{gcis_rm_keyservice_admin_keycert_addCert.validToDate.second}"/>
+					<h:inputHidden id="keyStorePassword" value="#{gcis_rm_keyservice_admin_keycert_addCert.keyStorePassword}"/>
+					<h:commandButton id="confirmButton" action="#{gcis_rm_keyservice_admin_keycert_addCert.confirm}"/>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

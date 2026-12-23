@@ -1,0 +1,46 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+	<f:view locale="#{gcis_rm_paymentclient_common.getLocale(gcis_rm_paymentclient_onlinepayment_sample.locale)}">
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>LDW Payment Sample Error Page</title>
+		</h:head>
+		<h:body>
+			<table width="100%" border="0">
+				<tr>
+					<td>#{paymentclient['paymentclient.errorpage.title']}</td>
+				</tr>
+			</table>
+			<table width="100%" border="0">
+				<tr>
+					<td>
+						<h:messages/>
+					</td>
+				</tr>
+				<tr>
+					<td><br/>
+						<h:outputLink value="start.jsf">Try again</h:outputLink>
+					</td>
+				</tr>
+			</table>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="transactionId" value="#{gcis_rm_paymentclient_onlinepayment_sample.transactionId}"/>
+				<h:inputHidden id="applicationId" value="#{gcis_rm_paymentclient_onlinepayment_sample.applicationId}"/>
+				<h:inputHidden id="branchCode" value="#{gcis_rm_paymentclient_onlinepayment_sample.branchCode}"/>
+				<h:inputHidden id="applicationRefId" value="#{gcis_rm_paymentclient_onlinepayment_sample.applicationRefId}"/>
+				<h:inputHidden id="paymentAmount" value="#{gcis_rm_paymentclient_onlinepayment_sample.paymentAmount}"/>
+				<h:inputHidden id="locale" value="#{gcis_rm_paymentclient_onlinepayment_sample.locale}"/>
+				<h:inputHidden id="currencyCode" value="#{gcis_rm_paymentclient_onlinepayment_sample.currencyCode}"/>
+			 	<h:inputHidden id="payOptionValue" value="#{gcis_rm_paymentclient_onlinepayment_sample.payOptionValue}"/>
+				<h:inputHidden id="paymentWalletToken" value="#{gcis_rm_paymentclient_onlinepayment_sample.paymentWalletToken}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_paymentclient_onlinepayment_sample.submitPaymentRequest}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

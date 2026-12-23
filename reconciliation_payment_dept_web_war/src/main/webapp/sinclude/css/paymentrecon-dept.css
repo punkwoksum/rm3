@@ -1,0 +1,50 @@
+/* CSS Document */
+
+a {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #000066
+}
+input, select {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #000000
+}
+.content_bold {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #000000;
+  font-weight: bolder;
+}
+.error_msg { 
+	font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #FF0000; 
+}
+.tablebgItem1 {
+	BACKGROUND-COLOR: #f3e6b6
+}
+.tablebgItem2 {
+	BACKGROUND-COLOR: #eef0da
+}
+.tableItemFixed {
+	FONT-SIZE: 12px; COLOR: #000000; LINE-HEIGHT: 150%; FONT-FAMILY: Courier New, Arial, Helvetica, sans-serif;
+}
+.tableItem {
+	FONT-SIZE: 12px; COLOR: #000000; LINE-HEIGHT: 150%; FONT-FAMILY: Arial, Helvetica, sans-serif;
+}
+.tableItemRed {
+	FONT-SIZE: 12px; COLOR: #FF0000; LINE-HEIGHT: 150%; FONT-FAMILY: Arial, Helvetica, sans-serif;
+}
+.tablebgRowHeader {
+	BACKGROUND-COLOR: #cfb08a
+}
+.tableRowHeader {
+	FONT-SIZE: 12px; COLOR: #000000; LINE-HEIGHT: 150%; FONT-FAMILY: Arial, Helvetica, sans-serif;
+}
+.tableRowHeaderB {
+	FONT-WEIGHT: bold; FONT-SIZE: 12px; COLOR: #000000; LINE-HEIGHT: 150%; FONT-FAMILY: Arial, Helvetica, sans-serif;
+}
+.pageHeader {
+	FONT-WEIGHT: bold; FONT-SIZE: 14px; COLOR: #000000; LINE-HEIGHT: 150%; FONT-FAMILY: Arial, Helvetica, sans-serif;
+}

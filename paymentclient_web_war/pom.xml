@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>paymentclient_web_war</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_paymentclient_web_war</artifactId>
+    <packaging>war</packaging>
+
+    <properties>
+        <revision>${paymentclient_web.version}</revision>
+		<maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/Payment</module.dist.dir>
+        <module.release.no>1</module.release.no>
+    </properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_paymentclient_web</artifactId>
+            <version>${paymentclient_web.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>jakarta.xml.bind-api</artifactId>
+                    <groupId>jakarta.xml.bind</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-war-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>packing-thin-war</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>war</goal>
+                        </goals>
+                        <configuration>
+                            <classifier>thin</classifier>
+                            <packagingIncludes>
+                                /*,
+                                /cancelpayment/**,
+                                /fpspayment/**,
+                                /ldwpayment/**,
+                                /mobilepayment/**,
+                                /onlinepayment/**,
+                                /paymentconfigenquiry/**,
+                                /paymentmethodselection/**,
+                                /schedulejob/**,
+                                /sinclude/**,
+                                /statusenquiry/**,
+                                /statushistory/**,
+                                /voidpayment/**,
+                                /WEB-INF/template/*,
+                                /WEB-INF/*,
+                                /WEB-INF/classes/resources,
+                                /WEB-INF/classes/resources/paymentclient*,
+                                /WEB-INF/lib/gcis_rm_paymentclient_web-${paymentclient_web.version}.jar
+                            </packagingIncludes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy todir="${module.dist.dir}/portal/batch" overwrite="true">
+                                    <fileset dir="${project.basedir}/batch">
+                                        <include name="**"/>
+                                    </fileset>
+                                </copy>
+                                <copy todir="${module.dist.dir}/portal/config" overwrite="true">
+                                    <fileset dir="${project.basedir}/config">
+                                        <include name="**"/>
+                                    </fileset>
+                                </copy>
+                                <copy todir="${module.dist.dir}/portal/db" overwrite="true">
+                                    <fileset dir="${project.basedir}/script/db">
+                                        <include name="**"/>
+                                    </fileset>
+                                </copy>
+                                
+                                <copy todir="${module.dist.dir}/portal/lib" overwrite="true">
+                                    <fileset dir="${project.build.directory}">
+                                        <include name="*.war"/>
+                                    </fileset>
+                                </copy>
+
+                                <checksum todir="${module.dist.dir}/portal/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                    <fileset dir="${module.dist.dir}/portal/lib">
+                                        <include name="*.war"/>
+                                    </fileset>
+                                </checksum>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- <plugin>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>tree</goal>
+                        </goals>
+                        <configuration>
+                            <scope>runtime</scope>
+                            <outputFile>${module.dist.dir}/META-INF/maven/${project.artifactId}-${paymentclient_web.version}-dependencies.txt</outputFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin> -->
+        </plugins>
+    </build>
+</project>

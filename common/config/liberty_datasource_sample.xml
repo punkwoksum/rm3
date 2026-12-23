@@ -1,0 +1,25 @@
+<dataSource id="RMDataSource" jndiName="jdbc/RMDataSource" transactional="true" 
+            type="javax.sql.ConnectionPoolDataSource" onConnect="SELECT 1">
+    <jdbcDriver libraryRef="jdbcLib"/>
+    <properties URL="jdbc:mysql://hostname:port/schema?useUnicode=true&amp;characterEncoding=utf8"
+                ...
+                />
+</dataSource>
+<dataSource id="MobileDemoDS" jndiName="jdbc/MobileDemoDS" transactional="true" 
+            type="javax.sql.ConnectionPoolDataSource" onConnect="SELECT 1">
+    <jdbcDriver libraryRef="jdbcLib"/>
+    <properties URL="jdbc:mysql://hostname:port/schema?useUnicode=true&amp;characterEncoding=utf8"
+                ...
+                />
+</dataSource>
+
+<dataSource id="nonManagedTXDS" jndiName="jdbc/nonManagedTXDS" transactional="true" 
+            type="javax.sql.ConnectionPoolDataSource" onConnect="SELECT 1">
+    <jdbcDriver libraryRef="jdbcLib"/>
+    <properties URL="jdbc:mysql://hostname:port/schema?useUnicode=true&amp;characterEncoding=utf8"
+                ...
+                />
+</dataSource>
+
+
+ 

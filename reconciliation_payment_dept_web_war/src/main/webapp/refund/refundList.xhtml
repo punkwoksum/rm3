@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>Refund List</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function goToRefundEditPage(merchantID, fiLinkKey) {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var toForm = document.submitForm;
+					toForm['submitForm:merchantId'].value = merchantID;
+					toForm['submitForm:fiLinkKey'].value = fiLinkKey;
+					toForm['submitForm:submitButton'].click();
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="900" border="0" align="center" cellpadding="2" cellspacing="2">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="9">#{paymentrecon_dept['common.label.refund']}<br/></td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="10">#{paymentrecon_dept['refundSearch.label.selectCriteria']}</td>
+						</tr>
+						<ui:fragment rendered='#{!empty gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromDay and "" != gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromDay}'>
+							<tr class="tablebgItem2">
+								<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['common.label.txDate']}: </td>
+								<td class="tableItemFixed" colspan="8">#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromDay}/#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromMonth}/#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateFromYear} to #{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToDay}/#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToMonth}/#{gcis_rm_payment_reconciliation_dept_refund_refund.txDateToYear}</td>
+							</tr>
+						</ui:fragment>
+						<ui:fragment rendered='#{!empty gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromDay and "" != gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromDay}'>
+							<tr class="tablebgItem2">
+								<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['common.label.refundAckDate']}: </td>
+								<td class="tableItemFixed" colspan="8">#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromDay}/#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromMonth}/#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateFromYear} to #{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToDay}/#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToMonth}/#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDateToYear}</td>
+							</tr>
+						</ui:fragment>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['common.label.fiName']} : </td>
+							<td class="tableItemFixed" colspan="8">#{gcis_rm_payment_reconciliation_dept_refund_refund.fiName}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['common.label.paymentMtdName']} : </td>
+							<td class="tableItemFixed" colspan="8">#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdName}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['common.label.merchantID']} : </td>
+							<ui:fragment rendered='#{empty gcis_rm_payment_reconciliation_dept_refund_refund.merchantId or gcis_rm_payment_reconciliation_dept_refund_refund.merchantId == ""}'>
+								<td class="tableItemFixed" colspan="8">All</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{!empty gcis_rm_payment_reconciliation_dept_refund_refund.merchantId and gcis_rm_payment_reconciliation_dept_refund_refund.merchantId != ""}'>
+								<td class="tableItemFixed" colspan="8">#{gcis_rm_payment_reconciliation_dept_refund_refund.merchantId}</td>
+							</ui:fragment>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['common.label.refundStatus']} :</td>
+							<ui:fragment rendered='#{"Y" == gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus or "y" == gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus}'>
+								<td class="tableItemFixed" colspan="8">Yes</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{"N" == gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus or "n" == gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus}'>
+								<td class="tableItemFixed" colspan="8">No</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{"Y" != gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus and "y" != gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus and "N" != gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus and "n" != gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus}'>
+								<td class="tableItemFixed" colspan="8">All</td>
+							</ui:fragment>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['refundList.label.searchResult']}</td>
+							<td class="tableRowHeaderB" colspan="9" align="right">No. of record(s) : #{requestScope.refundResultList.size()}</td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.fiLinkKey']}</td>
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.merchantID']}</td>
+							<td class="tableRowHeaderB" width="150">#{paymentrecon_dept['common.label.txDate']}</td>
+							<td class="tableRowHeaderB" width="150">#{paymentrecon_dept['common.label.fiSettlementDate']}</td>
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.refundAmount']}</td>
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.refundAckDate']}</td>
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.refundStatus']}</td>
+							<td class="tableRowHeaderB">#{paymentrecon_dept['refundList.button.edit']}</td>
+						</tr>
+						<ui:repeat value="#{requestScope.refundResultList}" var="refundResult">
+							<tr class="tablebgItem2">
+								<td class="tableItemFixed">#{refundResult.fiLinkKey}</td>
+								<td class="tableItemFixed">#{refundResult.merchantID}</td>
+								<td class="tableItemFixed">#{refundResult.txDate}</td>
+								<td class="tableItemFixed">#{refundResult.settlementDate}</td>
+								<td class="tableItemFixed">#{gcis_rm_payment_reconciliation_dept_common.getPaymentAmountFormatterDisplayFormat(refundResult.fiPaymentAmount)}</td>
+								<td class="tableItemFixed">#{refundResult.refundAckDate}</td>
+								<td class="tableItemFixed">#{refundResult.refundStatus}</td>
+								<td class="tableItemFixed">
+									<a href="#" onclick="goToRefundEditPage(
+											'#{refundResult.merchantID}', 
+											'#{refundResult.fiLinkKey}')">
+											<img src="#{request.contextPath}/images/edit.gif" border="0"/>
+									</a>
+								</td>
+							</tr>
+						</ui:repeat>
+						<tr>
+							<td align="left" colspan="10">
+								<h:commandButton type="button" value="#{paymentrecon_dept['refundList.button.back']}" onclick="javascript:location.href='refundSearch.jsf'"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.merchantId}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdName}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiName}"/>
+				<h:inputHidden id="fiLinkKey" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiLinkKey}"/>
+				<h:inputHidden id="refundAckDate" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundAckDate}"/>
+				<h:inputHidden id="refundStatus" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.refundStatus}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_refund_refund.edit}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+</html>

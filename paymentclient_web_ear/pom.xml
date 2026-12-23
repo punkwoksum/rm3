@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>paymentclient_web_ear</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_paymentclient_web_ear</artifactId>
+    <packaging>ear</packaging>
+
+    <properties>
+        <revision>${paymentclient_web.version}</revision>
+		<maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/Payment</module.dist.dir>
+    </properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_paymentclient_persistence</artifactId>
+            <version>${payment_common.version}</version>
+            <type>jar</type>
+        </dependency>
+
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_paymentclient_ejb</artifactId>
+            <version>${paymentclient_ejb.version}</version>
+            <type>ejb</type>
+        </dependency>
+
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_paymentclient_web_war</artifactId>
+            <version>${paymentclient_web.version}</version>
+            <type>war</type>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+    </dependencies>
+    
+    <profiles>
+        <profile>
+            <id>without_testing_sample_page</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-ear-plugin</artifactId>
+                        <configuration>
+                            <skinnyWars>true</skinnyWars>
+                            <defaultLibBundleDir>lib</defaultLibBundleDir>
+                            <earSourceIncludes>META-INF/*</earSourceIncludes>
+                            <outputFileNameMapping>${ear.output.file.name.pattern}</outputFileNameMapping>
+                            <modules>
+                                <jarModule>
+                                    <groupId>hk.gov.gcis.rm</groupId>
+                                    <artifactId>gcis_rm_paymentclient_persistence</artifactId>
+                                </jarModule>
+                                <webModule>
+                                    <excluded>true</excluded>
+                                    <groupId>hk.gov.gcis.rm</groupId>
+                                    <artifactId>gcis_rm_paymentclient_web_war</artifactId>
+                                    <!-- Update the context path for the gp8app52 deployment (temporary) -->
+                                    <contextRoot>/paymentclient_web</contextRoot>
+                                </webModule>
+                                <ejbModule>
+                                    <groupId>hk.gov.gcis.rm</groupId>
+                                    <artifactId>gcis_rm_paymentclient_ejb</artifactId>
+                                </ejbModule>
+                            </modules>
+                            <applicationName>gcis_rm_paymentclient</applicationName>
+                            <displayName>GCIS PaymentClient Module</displayName>
+                            <generateApplicationXml>true</generateApplicationXml>
+                        </configuration>
+                    </plugin>
+
+                    <plugin>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <configuration>
+                                    <target>
+                                        <copy todir="${module.dist.dir}/portal/lib" overwrite="true">
+                                            <fileset dir="${project.build.directory}">
+                                                <include name="*.ear"/>
+                                            </fileset>
+                                        </copy>
+
+                                        <copy todir="${module.dist.dir}/portal/lib/META-INF" overwrite="true">
+                                            <fileset dir="${project.build.directory}/${project.artifactId}-${paymentclient_web.version}/META-INF" >
+                                                <include name="application.xml"/>
+                                                <include name="jboss-deployment-structure.xml"/>
+                                            </fileset>
+                                        </copy>
+
+                                        <checksum todir="${module.dist.dir}/portal/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                            <fileset dir="${module.dist.dir}/portal/lib">
+                                                <include name="*.ear"/>
+                                            </fileset>
+                                        </checksum>
+                                    </target>
+                                </configuration>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        
+        <profile>
+            <id>with_testing_sample_page</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-ear-plugin</artifactId>
+                        <configuration>
+                            <skinnyWars>true</skinnyWars>
+                            <defaultLibBundleDir>lib</defaultLibBundleDir>
+                            <earSourceIncludes>META-INF/*</earSourceIncludes>
+                            <outputFileNameMapping>${ear.output.file.name.pattern}</outputFileNameMapping>
+                            <modules>
+                                <jarModule>
+                                    <groupId>hk.gov.gcis.rm</groupId>
+                                    <artifactId>gcis_rm_paymentclient_persistence</artifactId>
+                                </jarModule>
+                                <webModule>
+                                    <groupId>hk.gov.gcis.rm</groupId>
+                                    <artifactId>gcis_rm_paymentclient_web_war</artifactId>
+                                    <!-- Update the context path for the gp8app52 deployment (temporary) -->
+                                    <contextRoot>/paymentclient_web</contextRoot>
+                                </webModule>
+                                <ejbModule>
+                                    <groupId>hk.gov.gcis.rm</groupId>
+                                    <artifactId>gcis_rm_paymentclient_ejb</artifactId>
+                                </ejbModule>
+                            </modules>
+                            <applicationName>gcis_rm_paymentclient</applicationName>
+                            <displayName>GCIS PaymentClient Module</displayName>
+                            <generateApplicationXml>true</generateApplicationXml>
+                        </configuration>
+                    </plugin>
+
+                    <plugin>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <configuration>
+                                    <target>
+                                        <copy todir="${module.dist.dir}/portal/lib" overwrite="true">
+                                            <fileset dir="${project.build.directory}">
+                                                <include name="*.ear"/>
+                                            </fileset>
+                                        </copy>
+
+                                        <copy todir="${module.dist.dir}/portal/lib/META-INF" overwrite="true">
+                                            <fileset dir="${project.build.directory}/${project.artifactId}-${paymentclient_web.version}/META-INF" >
+                                                <include name="application.xml"/>
+                                                <include name="jboss-deployment-structure.xml"/>
+                                            </fileset>
+                                        </copy>
+
+                                        <checksum todir="${module.dist.dir}/portal/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                            <fileset dir="${module.dist.dir}/portal/lib">
+                                                <include name="*.ear"/>
+                                            </fileset>
+                                        </checksum>
+                                    </target>
+                                </configuration>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <!-- <plugin>
+                        <artifactId>maven-dependency-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <phase>package</phase>
+                                <goals>
+                                    <goal>tree</goal>
+                                </goals>
+                                <configuration>
+                                    <scope>runtime</scope>
+                                    <outputFile>${module.dist.dir}/META-INF/maven/${project.artifactId}-${paymentclient_web.version}-dependencies.txt</outputFile>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin> -->
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

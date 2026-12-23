@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejb-jar-bnd xmlns="http://websphere.ibm.com/xml/ns/javaee"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://websphere.ibm.com/xml/ns/javaee http://websphere.ibm.com/xml/ns/javaee/ibm-ejb-jar-bnd_1_0.xsd"
+             version="1.0">
+  <session name="PaymentReconciliatorSessionEJB" component-id="gcis_rm_paymentrecon-dept/gcis_rm_paymentrecon-dept_ejb/PaymentReconciliatorSessionEJB">
+   <resource-ref name="jdbc/RMDataSource" binding-name="jdbc/RMDataSource"/>
+  </session>
+
+  <session name="PSDRImporterSessionEJB" component-id="gcis_rm_paymentrecon-dept/gcis_rm_paymentrecon-dept_ejb/PSDRImporterSessionEJB">
+    <resource-ref name="jdbc/RMDataSource" binding-name="jdbc/RMDataSource"/>
+  </session>
+
+  <session name="FIReconFileImporterSessionEJB" component-id="gcis_rm_paymentrecon-dept/gcis_rm_paymentrecon-dept_ejb/FIReconFileImporterSessionEJB" />
+
+  <session name="ReportGeneratorSessionEJB" component-id="gcis_rm_paymentrecon-dept/gcis_rm_paymentrecon-dept_ejb/ReportGeneratorSessionEJB" />
+  
+  <message-driven name="PaymentReconciliatorScheduleJobMessageDrivenEJB">
+    <jca-adapter activation-spec-binding-name="queue/PaymentReconScheduleJobQueue.ac" destination-binding-name="queue/PaymentReconScheduleJobQueue"/>
+  </message-driven>
+
+  <message-driven name="PSDRImporterScheduleJobMessageDrivenEJB">
+    <jca-adapter activation-spec-binding-name="queue/PSDRImporterScheduleJobQueue.ac" destination-binding-name="queue/PSDRImporterScheduleJobQueue"/>
+  </message-driven>
+</ejb-jar-bnd>

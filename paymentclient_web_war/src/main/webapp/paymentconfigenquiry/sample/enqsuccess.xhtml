@@ -1,0 +1,47 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>Sample Payment Method Availability Status Enquiry Result</title>
+		</h:head>
+		<h:body>
+			<h:outputText value="The returned payment method availability status is empty." rendered="#{empty requestScope.PAYMENT_METHOD_AVAIL_STATUS}"/>
+			<ui:fragment rendered="#{!empty requestScope.PAYMENT_METHOD_AVAIL_STATUS}">
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%" colspan="4" bgcolor="#000000">
+							<b><font color="#FFFFFF">Sample Payment Method Availability Enquiry Result</font></b>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%" colspan="4">Payment Method Availability Status</td>
+					</tr>
+					<tr>
+						<td width="25%">Payment Method Code</td>
+						<td width="25%">FI Code</td>
+						<td width="25%">Availability Status</td>
+						<td width="25%">Status Update Time (from EGIS Payment Server)</td>
+					</tr>
+					<ui:repeat value="#{requestScope.PAYMENT_METHOD_AVAIL_STATUS}" var="paymentAvailabilityStatus">
+						<tr>
+							<td width="25%">#{paymentAvailabilityStatus.paymentMethodCode}</td>
+							<td width="25%">#{paymentAvailabilityStatus.fiCode}</td>
+							<td width="25%">#{paymentAvailabilityStatus.activeInd}</td>
+							<td width="25%">
+								<h:outputText value="&#160;" rendered="#{empty paymentAvailabilityStatus.statusUpdateDateTime}" escape="false"/>
+								<h:outputText value='#{gcis_rm_paymentclient_common.getDateFormatter("yyyy/MM/dd HH:mm:ss").format(paymentAvailabilityStatus.statusUpdateDateTime)}' rendered="#{!empty paymentAvailabilityStatus.statusUpdateDateTime}"/>
+							</td>
+						</tr>
+					</ui:repeat>
+				</table>
+			</ui:fragment>
+			<br/><h:outputLink value="enqform.jsf">Try again</h:outputLink>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

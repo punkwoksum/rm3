@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>Sample Payment Status History Result</title>
+	</h:head>
+	<h:body>
+		<h3>Sample Payment Status History Result</h3>
+		<b>Application Ref ID:</b> #{requestScope.applicationRefID}<br />
+		<b>Application ID:</b> #{requestScope.applicationID}<br />
+		<b>Branch Code:</b> #{requestScope.branchCode}<br />
+		<br />
+		<h:outputText
+			value="Record not found. Please ensure you have input the application reference number correctly."
+			rendered="#{empty requestScope.PSDR_STATUS_LIST}" />
+
+		<ui:fragment rendered="#{!empty requestScope.PSDR_STATUS_LIST}">
+			<table border="1" width="100%">
+				<tr>
+					<th>Transaction ID</th>
+					<th>Attempt Number</th>
+					<th>Payment Amount</th>
+					<th>Locale</th>
+					<th>Payment Status</th>
+					<th>Channel Type</th>
+					<th>Sub type</th>
+					<th>FI code</th>
+					<th>Payment method code</th>
+					<th>Brand name</th>
+					<th>Response code</th>
+					<th>PSDR generate time</th>
+				</tr>
+				<ui:repeat value="#{requestScope.PSDR_STATUS_LIST}" var="psdr">
+
+					<tr>
+						<td>#{psdr.transactionID}</td>
+						<td>#{psdr.attemptNo}</td>
+						<td>#{psdr.currencyCode} #{psdr.paymentAmount}</td>
+						<td>#{psdr.locale}</td>
+						<td>#{psdr.paymentStatus}</td>
+						<td>#{empty psdr.selectedChannelType? "Web" :
+							psdr.selectedChannelType}</td>
+						<td>#{psdr.selectedSubType}</td>
+						<td>#{psdr.selectedFiCode}</td>
+						<td>#{psdr.selectedPaymentMethodCode}</td>
+						<td>#{psdr.brandName}</td>
+						<td>#{psdr.responseCode}</td>
+						<td>#{psdr.psdrGenDateTime}</td>
+					</tr>
+				</ui:repeat>
+			</table>
+		</ui:fragment>
+		<br />
+		<h:outputLink value="enqform.jsf">Try again</h:outputLink>
+	</h:body>
+</f:view>
+</html>

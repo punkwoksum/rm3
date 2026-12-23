@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>Void Payment Sample Page</title>
+	</h:head>
+	<h:body>
+		<h:outputText
+			value="No result"
+			rendered="#{empty requestScope.VOID_STATUS}" />
+		<ui:fragment
+			rendered="#{!empty requestScope.VOID_STATUS}">
+			<table border="1" width="100%">
+				<tr>
+					<td width="100%" bgcolor="#000000" colspan="10"><b><font
+							color="#FFFFFF">Void Payment Sample Page</font></b></td>
+				</tr>
+
+				<tr>
+					<td width="100%" colspan="10">Void Payment Status</td>
+				</tr>
+				<tr>
+					<th>Result Code</th>
+					<th>Reason</th>
+				</tr>
+				<tr>
+
+					<td>#{requestScope.VOID_STATUS.resultCode}</td>
+					<td>#{requestScope.VOID_STATUS.reason}</td>
+				</tr>
+
+			</table>
+			<br />
+		</ui:fragment>
+		<br />
+		<h:outputLink value="enqform.jsf">Try again</h:outputLink>
+	</h:body>
+</f:view>
+</html>

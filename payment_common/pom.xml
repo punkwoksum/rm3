@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>payment_common</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_payment_common</artifactId>
+    <packaging>jar</packaging>
+
+    <properties>
+        <revision>${payment_common.version}</revision>
+        <maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/Payment</module.dist.dir>
+    </properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_common</artifactId>
+            <version>${common.version}</version>
+            <exclusions>
+                <exclusion>
+                    <artifactId>slf4j-api</artifactId>
+                    <groupId>org.slf4j</groupId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+
+
+        <!-- Jakarta EE 10 API START -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Jakarta EE 10 API END -->
+
+
+        <!-- Apache Common Libraries START -->
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+        </dependency>
+        <!-- Apache Common Libraries END -->
+
+
+        <!-- Miscellaneous libraries START -->
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.google.zxing</groupId>
+            <artifactId>javase</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.github.jai-imageio</groupId>
+                    <artifactId>jai-imageio-core</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.beust</groupId>
+                    <artifactId>jcommander</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- Miscellaneous libraries END -->
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <archive>
+                                <manifestEntries>
+                                    <Implementation-Title>${project.artifactId}</Implementation-Title>>
+                                    <Implementation-Version>${payment_common.version} r${module.release.no} ${maven.build.timestamp}</Implementation-Version>
+                                    <Implementation-Vendor>${project.vendor}</Implementation-Vendor>
+                                    <Implementation-Name>${project.artifactId}</Implementation-Name>
+                                    <Build-Time>${maven.build.timestamp}</Build-Time>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </execution>
+                    
+                    <!-- Build a common jar for PaymentClient Kit -->
+                    <execution>
+                        <id>paymentclient_kit</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <classifier>paymentclient_kit</classifier>
+                            <excludes>
+                                <exclude>**/FiInfo.*</exclude>
+                                <exclude>**/PaymentMethodDowntimeInfo.*</exclude>
+                                <exclude>**/PaymentMethodFiInfo.*</exclude>
+                                <exclude>**/PaymentMethodInfo.*</exclude>
+                                <exclude>**/PaymentMethodSelectPageInfo.*</exclude>
+                                <exclude>**/PaymentTransactionInfo.*</exclude>
+                                <exclude>**/IPaymentServerErrorCodes.*</exclude>
+                                <exclude>**/ICurrencyCodes.*</exclude>
+                                <exclude>**/IFiCodes.*</exclude>
+                                <exclude>**/IFiNames.*</exclude>
+                                <exclude>**/IKeyServiceConstants.*</exclude>
+                                <exclude>**/IPaymentMethodCodes.*</exclude>
+                                <exclude>**/IPaymentMethodNames.*</exclude>
+                                <exclude>**/ComparisonUtils.*</exclude>
+                                <exclude>**/CurrencyUtils.*</exclude>
+                                <exclude>**/EJBLocator.*</exclude>
+                                <exclude>**/PaymentMethodCodeMap.*</exclude>
+                                <exclude>**/PropertiesUtils.*</exclude>
+                                <exclude>**/TRNFormatter.*</exclude>
+                                <exclude>**/idgenerator/**</exclude>
+                            </excludes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy todir="${module.dist.dir}/common/lib" overwrite="true">
+                                    <fileset dir="${project.build.directory}">
+                                        <include name="${project.artifactId}-${payment_common.version}.jar"/>
+                                    </fileset>
+                                </copy>
+
+                                <!-- Copy the common jar for PaymentClient Kit -->
+                                <copy file="${project.build.directory}/${project.artifactId}-${payment_common.version}-paymentclient_kit.jar" 
+                                      tofile="${module.dist.dir}Kit/lib/gcis_rm_paymentclient_kit_common-${paymentclient_kit.version}.jar"/>
+
+                                <checksum todir="${module.dist.dir}/common/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                    <fileset dir="${module.dist.dir}/common/lib">
+                                        <include name="*.jar"/>
+                                    </fileset>
+                                </checksum>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- <plugin>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>tree</goal>
+                        </goals>
+                        <configuration>
+                            <scope>runtime</scope>
+                            <outputFile>${module.dist.dir}/META-INF/maven/${project.artifactId}-${payment_common.version}-dependencies.txt</outputFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin> -->
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

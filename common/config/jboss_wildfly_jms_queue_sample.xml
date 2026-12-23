@@ -1,0 +1,16 @@
+<subsystem xmlns="urn:jboss:domain:messaging-activemq:15.0">
+    <server name="default">
+...
+        <!-- use "standalone-full.xml" to enable JMS feature -->
+        
+        <!-- JMS Queue for Portal System -->
+        <jms-queue name="BackgroundRecoveryQueue" entries="queue/BackgroundRecoveryQueue"/>
+        <jms-queue name="PaymentMethodAvailEnquiryQueue" entries="queue/PaymentMethodAvailEnquiryQueue"/>
+        <jms-queue name="PSDRExporterScheduleJobQueue" entries="queue/PSDRExporterScheduleJobQueue"/>
+        
+        <!-- JMS Queue for Departmental System -->
+        <jms-queue name="PSDRImporterScheduleJobQueue" entries="queue/PSDRImporterScheduleJobQueue"/>
+        <jms-queue name="PaymentReconScheduleJobQueue" entries="queue/PaymentReconScheduleJobQueue"/>
+...
+    </server>
+</subsystem>

@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>hk.gov.gcis.rm</groupId>
+    <artifactId>gcis_rm_parent</artifactId>
+    <version>1.1.1</version>
+    <name>gcis_rm</name>
+    <packaging>pom</packaging>
+
+    <modules>
+        <!-- Modules mangaged by Maven START -->
+        <module>common</module>
+        
+        <module>keyservice_persistence</module>
+        <module>keyservice_persistence_liberty</module>
+        <module>keyservice_common</module>
+        <module>keyservice_ejb</module>
+        <module>keyservice_admin</module>
+        <module>keyservice_admin_war</module>
+        <module>keyservice_admin_ear</module>
+        <module>keyservice_admin_ear_liberty</module>
+        
+        <module>payment_common</module>
+        <module>paymentclient_persistence</module>
+        <module>paymentclient_persistence_liberty</module>
+        <module>paymentclient_ejb</module>
+        <module>paymentclient_kit</module>
+        <module>paymentclient_web</module>
+        <module>paymentclient_batch</module>
+        <module>paymentclient_web_war</module>
+        <module>paymentclient_web_api</module>
+        <module>paymentclient_web_ear</module>
+        <module>paymentclient_web_ear_liberty</module>
+        
+        <module>reconciliation_common</module>
+        <module>reconciliation_payment_common</module>
+        
+        <module>reconciliation_payment_dept_ejb</module>
+        <module>reconciliation_payment_dept_persistence</module>
+        <module>reconciliation_payment_dept_persistence_liberty</module>
+        <module>reconciliation_payment_dept_batch</module>
+        <module>reconciliation_payment_dept_web</module>
+        <module>reconciliation_payment_dept_web_api</module>
+        <module>reconciliation_payment_dept_web_war</module>
+        <module>reconciliation_payment_dept_web_ear</module>
+        <module>reconciliation_payment_dept_web_ear_liberty</module>
+        
+        <module>reconciliation_payment_portal_ejb</module>
+        <module>reconciliation_payment_portal_persistence</module>
+        <module>reconciliation_payment_portal_persistence_liberty</module>
+        <module>reconciliation_payment_portal_web</module>
+        <module>reconciliation_payment_portal_web_api</module>
+        <module>reconciliation_payment_portal_web_war</module>
+        <module>reconciliation_payment_portal_batch</module>
+        <module>reconciliation_payment_portal_web_ear</module>
+        <module>reconciliation_payment_portal_web_ear_liberty</module>
+        
+        <!-- Modules mangaged by Maven END -->
+    </modules>
+
+    <properties>
+        <!-- Project setting -->
+        <java.version>17</java.version>
+        <encoding>UTF-8</encoding>
+        <dist.path>../dist</dist.path>
+        <project.vendor>Digital Policy Office, HKSAR</project.vendor>
+        <project.basedir.resdir>${project.basedir}/src/main/resources</project.basedir.resdir>
+        <project.basedir.webappdir>${project.basedir}/src/main/webapp</project.basedir.webappdir>
+        <ear.output.file.name.pattern>@{artifactId}@-@{version}@@{dashClassifier?}@.@{extension}@</ear.output.file.name.pattern>
+        
+        <module.release.no>1</module.release.no>
+
+        <build.profile.jboss>jboss</build.profile.jboss>
+        <build.profile.liberty>liberty</build.profile.liberty>
+
+        <!-- Maven properties -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.build.timestamp.format>hhmm MMMM dd yyyy</maven.build.timestamp.format>
+        <copy-rename-maven-plugin.version>1.0.1</copy-rename-maven-plugin.version>
+        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+        <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+        <maven-war-plugin.version>3.5.1</maven-war-plugin.version>
+        <maven-ear-plugin.version>3.3.0</maven-ear-plugin.version>
+        <maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
+        <maven-clean-plugin.version>3.4.0</maven-clean-plugin.version>
+        <maven-javadoc-plugin.version>3.10.1</maven-javadoc-plugin.version>
+        <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
+        
+        <!-- OpenRewrite Maven plugin -->
+        <rewrite-maven-plugin.version>6.27.0</rewrite-maven-plugin.version>
+        <rewrite-migrate-java.version>3.25.0</rewrite-migrate-java.version>
+        <rewrite-rewrite.version>0.18.0</rewrite-rewrite.version>
+
+        <!-- RM modules version -->
+        <parent.version>1.1.1</parent.version>
+        <common.version>1.1.1</common.version>
+        <keyservice_common.version>1.1.1</keyservice_common.version>
+        <keyservice_ejb.version>1.1.1</keyservice_ejb.version>
+        <keyservice_admin.version>1.1.1</keyservice_admin.version>
+        <payment_common.version>1.1.1</payment_common.version>
+        <paymentclient_ejb.version>1.1.1</paymentclient_ejb.version>
+        <paymentclient_kit.version>1.1.1</paymentclient_kit.version>
+        <paymentclient_web.version>1.1.1</paymentclient_web.version>
+        <paymentclient_web_api.version>1.1.1</paymentclient_web_api.version>
+        <paymentclient_batch.version>1.1.1</paymentclient_batch.version>
+        <reconciliation_common.version>1.1.1</reconciliation_common.version>
+        <reconciliation_payment_common.version>1.1.1</reconciliation_payment_common.version>
+        <reconciliation_payment_portal_batch.version>1.1.1</reconciliation_payment_portal_batch.version>
+        <reconciliation_payment_portal_ejb.version>1.1.1</reconciliation_payment_portal_ejb.version>
+        <reconciliation_payment_portal_web.version>1.1.1</reconciliation_payment_portal_web.version>
+        <reconciliation_payment_portal_web_api.version>1.1.1</reconciliation_payment_portal_web_api.version>
+        <reconciliation_payment_dept_batch.version>1.1.1</reconciliation_payment_dept_batch.version>
+        <reconciliation_payment_dept_ejb.version>1.1.1</reconciliation_payment_dept_ejb.version>
+        <reconciliation_payment_dept_web.version>1.1.1</reconciliation_payment_dept_web.version>
+        <reconciliation_payment_dept_web_api.version>1.1.1</reconciliation_payment_dept_web_api.version>
+        <reference_application.version>1.1.2</reference_application.version>
+
+        <!-- GCIS SS Clients (a.k.a Helper Class) -->
+        <gcis_ss_common.version>1.1.2</gcis_ss_common.version>
+        <gcis_ss_msg_soap_client.version>1.1.2</gcis_ss_msg_soap_client.version>
+        <gcis_ss_msg_rest_client.version>1.1.2</gcis_ss_msg_rest_client.version>
+        <gcis_ss_pki_soap_client.version>1.1.0</gcis_ss_pki_soap_client.version>
+        <gcis_ss_pki_rest_client.version>1.1.2</gcis_ss_pki_rest_client.version>
+
+        <!-- Jakarta EE 10 -->
+        <jakarta.jakartaee-api.version>10.0.0</jakarta.jakartaee-api.version>
+        <jakarta.jakartaee-mvc.version>2.1.0</jakarta.jakartaee-mvc.version>
+
+        <!-- Apache Common Libraries -->
+        <log4j.version>2.25.2</log4j.version>
+        <xmlsec.version>4.0.4</xmlsec.version>
+        <commons-io.version>2.20.0</commons-io.version>
+        <commons-lang3.version>3.19.0</commons-lang3.version>
+        <commons-codec.version>1.19.0</commons-codec.version>
+        <commons-logging.version>1.3.5</commons-logging.version>
+
+        <!-- RSETEasy API -->
+        <resteasy.version>6.2.10.Final</resteasy.version>
+        <jjwt.version>0.13.0</jjwt.version>
+        
+        <jackson-bundle.version>2.22.2</jackson-bundle.version>
+        <jackson-annotations.version>2.22</jackson-annotations.version>
+
+        <!-- SOAP API -->
+        <wss4j.version>4.0.0</wss4j.version>
+        <saaj-impl.version>3.0.4</saaj-impl.version>
+
+        <!-- Miscellaneous libraies -->
+        <bouncycastle.version>1.84</bouncycastle.version>
+        <quartz.version>2.5.0</quartz.version>
+        <dom4j.version>2.2.0</dom4j.version>
+        <java-uuid-generator.version>5.1.1</java-uuid-generator.version>
+        <com.google.zxing.version>3.5.3</com.google.zxing.version>
+        <xalan.version>2.7.3</xalan.version>
+        <xalan-serializer.version>2.7.3</xalan-serializer.version>
+        <xercesImpl.version>2.12.2</xercesImpl.version>
+
+        <!-- Unit Test libraries -->
+        <junit.version>4.13.2</junit.version>
+        <easymock.version>3.4</easymock.version>
+        <powermock.version>1.6.6</powermock.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- GCIS SS Clients (a.k.a Helper Class) START -->
+            <dependency>
+                <groupId>hk.gov.gcis.ss</groupId>
+                <artifactId>gcis_ss_common</artifactId>
+                <version>${gcis_ss_common.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>hk.gov.gcis.ss</groupId>
+                <artifactId>gcis_ss_msg_soap_client</artifactId>
+                <version>${gcis_ss_msg_soap_client.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>hk.gov.gcis.ss</groupId>
+                <artifactId>gcis_ss_msg_rest_client</artifactId>
+                <version>${gcis_ss_msg_rest_client.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>hk.gov.gcis.ss</groupId>
+                <artifactId>gcis_ss_pki_soap_client</artifactId>
+                <version>${gcis_ss_pki_soap_client.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>hk.gov.gcis.ss</groupId>
+                <artifactId>gcis_ss_pki_rest_client</artifactId>
+                <version>${gcis_ss_pki_rest_client.version}</version>
+            </dependency>
+            <!-- GCIS SS Clients (a.k.a Helper Class) END -->
+
+
+            <!-- Jakarta EE 10 API START -->
+            <dependency>
+                <groupId>jakarta.platform</groupId>
+                <artifactId>jakarta.jakartaee-api</artifactId>
+                <version>${jakarta.jakartaee-api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>jakarta.mvc</groupId>
+                <artifactId>jakarta.mvc-api</artifactId>
+                <version>${jakarta.jakartaee-mvc.version}</version>
+            </dependency>
+            <!-- Jakarta EE 10 API END -->
+
+
+            <!-- Log4J2 START -->
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-api</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-core</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-jul</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-slf4j2-impl</artifactId>
+                <version>${log4j.version}</version>
+            </dependency>
+            <!-- Log4J2 START -->
+
+
+            <!-- Apache Common Libraries START -->
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>${commons-codec.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-logging</groupId>
+                <artifactId>commons-logging</artifactId>
+                <version>${commons-logging.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.santuario</groupId>
+                <artifactId>xmlsec</artifactId>
+                <version>${xmlsec.version}</version>
+            </dependency>
+            <!-- Apache Common Libraries END -->
+
+
+            <!-- SOAP libraries START -->
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-ws-security-web</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-bindings</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-ws-security-stax</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-ws-security-policy-stax</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-ws-security-dom</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-ws-security-common</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.wss4j</groupId>
+                <artifactId>wss4j-policy</artifactId>
+                <version>${wss4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.sun.xml.messaging.saaj</groupId>
+                <artifactId>saaj-impl</artifactId>
+                <version>${saaj-impl.version}</version>
+            </dependency>
+            <!-- SOAP libraries END -->
+
+
+            <!-- RESTEasy libraries START -->
+            <dependency>
+                <groupId>org.jboss.resteasy</groupId>
+                <artifactId>resteasy-client</artifactId>
+                <version>${resteasy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.resteasy</groupId>
+                <artifactId>resteasy-jackson2-provider</artifactId>
+                <version>${resteasy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.resteasy</groupId>
+                <artifactId>resteasy-jaxb-provider</artifactId>
+                <version>${resteasy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.resteasy</groupId>
+                <artifactId>resteasy-jaxrs-all</artifactId>
+                <version>${resteasy.version}</version>
+                <type>pom</type>
+            </dependency>
+            <dependency>
+                <groupId>org.jboss.resteasy</groupId>
+                <artifactId>resteasy-multipart-provider</artifactId>
+                <version>${resteasy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.jaxrs</groupId>
+                <artifactId>jackson-jaxrs-json-provider</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.dataformat</groupId>
+                <artifactId>jackson-dataformat-xml</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+                <version>${jackson-annotations.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.datatype</groupId>
+                <artifactId>jackson-datatype-jsr310</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.module</groupId>
+                <artifactId>jackson-module-jakarta-xmlbind-annotations</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.jakarta.rs</groupId>
+                <artifactId>jackson-jakarta-rs-json-provider</artifactId>
+                <version>${jackson-bundle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-api</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-impl</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt-jackson</artifactId>
+                <version>${jjwt.version}</version>
+            </dependency>
+            <!-- RESTEasy libraries END -->
+
+            <!-- Miscellaneous libraries START -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcpkix-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcpg-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.quartz-scheduler</groupId>
+                <artifactId>quartz</artifactId>
+                <version>${quartz.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.dom4j</groupId>
+                <artifactId>dom4j</artifactId>
+                <version>${dom4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.uuid</groupId>
+                <artifactId>java-uuid-generator</artifactId>
+                <version>${java-uuid-generator.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.zxing</groupId>
+                <artifactId>core</artifactId>
+                <version>${com.google.zxing.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.zxing</groupId>
+                <artifactId>javase</artifactId>
+                <version>${com.google.zxing.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>xalan</groupId>
+                <artifactId>xalan</artifactId>
+                <version>${xalan.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>xalan</groupId>
+                <artifactId>serializer</artifactId>
+                <version>${xalan-serializer.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>xerces</groupId>
+                <artifactId>xercesImpl</artifactId>
+                <version>${xercesImpl.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>xml-apis</groupId>
+                        <artifactId>xml-apis</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <!-- Miscellaneous libraries END -->
+
+            <!-- Unit Test libraries START -->
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <version>${junit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.easymock</groupId>
+                <artifactId>easymock</artifactId>
+                <version>${easymock.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.powermock</groupId>
+                <artifactId>powermock-module-junit4</artifactId>
+                <version>${powermock.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.powermock</groupId>
+                <artifactId>powermock-api-easymock</artifactId>
+                <version>${powermock.version}</version>
+            </dependency>
+            <!-- Unit Test libraries END -->
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>com.coderplus.maven.plugins</groupId>
+                    <artifactId>copy-rename-maven-plugin</artifactId>
+                    <version>${copy-rename-maven-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven-compiler-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>${maven-jar-plugin.version}</version>
+                    <configuration>
+                        <archive>
+                            <manifestEntries>
+                                <App-Version>${project.version}</App-Version>
+                                <Git-Commit>${git.commit.id.abbrev}</Git-Commit>
+                            </manifestEntries>
+                        </archive>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>${maven-war-plugin.version}</version>
+                    <configuration>
+                        <archive>
+                            <manifestEntries>
+                                <App-Version>${project.version}</App-Version>
+                                <Git-Commit>${git.commit.id.abbrev}</Git-Commit>
+                            </manifestEntries>
+                        </archive>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-ear-plugin</artifactId>
+                    <version>${maven-ear-plugin.version}</version>
+                    <configuration>
+                        <archive>
+                            <manifestEntries>
+                                <App-Version>${project.version}</App-Version>
+                                <Git-Commit>${git.commit.id.abbrev}</Git-Commit>
+                            </manifestEntries>
+                        </archive>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-antrun-plugin</artifactId>
+                    <version>${maven-antrun-plugin.version}</version>
+                </plugin>
+                 <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    
+                    <configuration>
+                        <doclint>none</doclint>
+
+                        <additionalOptions>
+                            <additionalOption>-html5</additionalOption>
+                            <additionalOption>-Xmaxerrs</additionalOption>
+                            <additionalOption>1000</additionalOption>
+                            <additionalOption>-Xmaxwarns</additionalOption>
+                            <additionalOption>1000</additionalOption>
+                        </additionalOptions>
+                        <useStandardDocletOptions>false</useStandardDocletOptions>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>${maven-assembly-plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint:unchecked</arg>
+                        <arg>-Xlint:deprecation</arg>
+                        <arg>-parameters</arg>
+                    </compilerArgs>
+					<release>${java.version}</release>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>${maven-clean-plugin.version}</version>
+                <configuration>
+                    <filesets>
+                        <fileset>
+                            <directory>${project.basedir}/dist</directory>
+                            <includes>
+                                <include>**</include>
+                            </includes>
+                            <followSymlinks>false</followSymlinks>
+                        </fileset>
+                    </filesets>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.openrewrite.maven</groupId>
+                <artifactId>rewrite-maven-plugin</artifactId>
+                <version>${rewrite-maven-plugin.version}</version>
+                <configuration>
+                    <exportDatatables>true</exportDatatables>
+                    <activeRecipes>
+                        <recipe>org.openrewrite.java.migrate.jakarta.UpdateJakartaPlatform10</recipe>
+                        <recipe>org.openrewrite.java.migrate.UpgradeToJava17</recipe>
+                        <recipe>org.openrewrite.java.recipes.JavaRecipeBestPractices</recipe>
+                    </activeRecipes>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.openrewrite.recipe</groupId>
+                        <artifactId>rewrite-migrate-java</artifactId>
+                        <version>${rewrite-migrate-java.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.openrewrite.recipe</groupId>
+                        <artifactId>rewrite-rewrite</artifactId>
+                        <version>${rewrite-rewrite.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>pl.project13.maven</groupId>
+                <artifactId>git-commit-id-plugin</artifactId>
+                <version>4.9.10</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>revision</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!-- Using native git does not seem to work on the build machine -->
+                     <useNativeGit>false</useNativeGit>
+                     <failOnNoGitDirectory>false</failOnNoGitDirectory>
+                </configuration>
+            </plugin>            
+        </plugins>
+    </build>
+</project>

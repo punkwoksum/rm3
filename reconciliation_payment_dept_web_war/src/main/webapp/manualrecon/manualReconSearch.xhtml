@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>Manual Recon Search</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			
+			<ui:repeat value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.allPaymentMethodFiInfoList}" var="paymentMethodFiInfoList">
+				<script type="text/javascript">//<![CDATA[
+				var list_#{paymentMethodFiInfoList.fiCode} = new Array();
+				//]]></script>
+				<ui:repeat value="#{paymentMethodFiInfoList.paymentMethodInfoList}" var="paymentMethodFiInfo" varStatus="paymentMethodFiInfoStatus">
+					<script type="text/javascript">//<![CDATA[
+					list_#{paymentMethodFiInfoList.fiCode}[#{paymentMethodFiInfoStatus.index}] = new Option("#{paymentMethodFiInfo.paymentMethodName}", "#{paymentMethodFiInfo.paymentMethodCode}");
+					//]]></script>
+				</ui:repeat>
+			</ui:repeat>
+			
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function manualReconSearch() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					toForm['submitForm:merchantId'].value = fromForm['inputForm:merchantId'].value;
+					toForm['submitForm:fiCode'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].value;
+					toForm['submitForm:fiName'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].text;
+					toForm['submitForm:paymentMtdCode'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].value;
+					toForm['submitForm:paymentMtdName'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].text;
+					toForm['submitForm:txDateFromDay'].value = fromForm['inputForm:txDateFromDay'].value;
+					toForm['submitForm:txDateFromMonth'].value = fromForm['inputForm:txDateFromMonth'].value;
+					toForm['submitForm:txDateFromYear'].value = fromForm['inputForm:txDateFromYear'].value;
+					toForm['submitForm:txDateToDay'].value = fromForm['inputForm:txDateToDay'].value;
+					toForm['submitForm:txDateToMonth'].value = fromForm['inputForm:txDateToMonth'].value;
+					toForm['submitForm:txDateToYear'].value = fromForm['inputForm:txDateToYear'].value;
+					
+					var obj = fromForm['inputForm:errorType'];
+					for(var i = 0; i < obj.length; i++) {
+					    if(obj[i].checked){
+					    	toForm['submitForm:errorType'].value = obj[i].value;
+					    	break;
+					    }
+					}
+					
+					obj = fromForm['inputForm:manualReconStatus'];
+					for(var j = 0; j < obj.length; j++) {
+					    if(obj[j].checked){
+					    	toForm['submitForm:manualReconStatus'].value = obj[j].value;
+					    	break;
+					    }
+					}
+					
+					toForm['submitForm:submitButton'].click();
+				}
+
+				function updatePaymentMethodList(x) {
+					var selectedarray = eval("list_" + x);
+					var form = document.inputForm;
+					var i = 0;
+					var selectedIndex = 0;
+					for (var m = form["inputForm:paymentMtdCode"].options.length - 1; m > 0; m--)
+						form["inputForm:paymentMtdCode"].options[m] = null;
+					for (i = 0; i < selectedarray.length; i++) {
+						form["inputForm:paymentMtdCode"].options[i] = selectedarray[i];
+			//]]>
+						if (selectedarray[i].value == &quot;<h:outputText value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdCode}" escape="false"/>&quot;)
+			//<![CDATA[
+							selectedIndex = i;
+					}
+					form["inputForm:paymentMtdCode"].options[selectedIndex].selected = true;
+				}
+
+				function resetPaymentMethod() {
+					updatePaymentMethodList(document.inputForm["inputForm:fiCode"].options[document.inputForm["inputForm:fiCode"].selectedIndex].value);
+				}
+			//]]>
+			</script>
+			
+			<ui:fragment rendered='#{empty requestScope.showDefaultDateFlag or requestScope.showDefaultDateFlag != "false"}'>
+			<script type="text/javascript">//<![CDATA[
+				function showDefaultDate() {
+					//yesterday
+					var prevdate = new Date();
+					var tmpdate = prevdate.getTime();
+					tmpdate -= 24 * 60 * 60 * 1000;
+					prevdate.setTime(tmpdate);
+					var prevyear = prevdate.getFullYear();
+					var prevmonth = prevdate.getMonth() + 1;
+					var prevday = prevdate.getDate();
+
+					//today
+					var curdate  = new Date();
+					var curyear = curdate.getFullYear();
+					var curmonth = curdate.getMonth() + 1;
+					var curday = curdate.getDate();
+
+					document.inputForm["inputForm:txDateFromDay"].value = (("" + prevday).length == 1)?("0" + prevday):("" + prevday);
+					document.inputForm["inputForm:txDateFromMonth"].value = (("" + prevmonth).length == 1)?("0" + prevmonth):("" + prevmonth);
+					document.inputForm["inputForm:txDateFromYear"].value = "" + prevyear;
+
+					document.inputForm["inputForm:txDateToDay"].value = (("" + curday).length == 1)?("0" + curday):("" + curday);
+					document.inputForm["inputForm:txDateToMonth"].value = (("" + curmonth).length == 1)?("0" + curmonth):("" + curmonth);
+					document.inputForm["inputForm:txDateToYear"].value = "" + curyear;
+				}
+			//]]></script>
+			</ui:fragment>
+			<ui:fragment rendered='#{!empty requestScope.showDefaultDateFlag and requestScope.showDefaultDateFlag == "false"}'>
+			<script type="text/javascript">//<![CDATA[
+				function showDefaultDate() {
+				}
+			//]]></script>
+			</ui:fragment>
+			
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;" onload="showDefaultDate()">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="2">#{paymentrecon_dept['common.label.manualRecon']}<br/></td>
+						</tr>
+						<tr>
+							<td colspan="2"><font color="red"><h:messages/></font></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:outputText value="&#160;" escape="false"/></td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['manualReconSearch.label.selectCriteria']} </td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" width="25%">#{paymentrecon_dept['common.label.txDate']}: </td>
+							<td class="tableItem"><h:inputText id="txDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromDay}" maxlength="2" size="2"/> / <h:inputText id="txDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromMonth}" maxlength="2" size="2"/> / <h:inputText id="txDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromYear}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span> to <h:inputText id="txDateToDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToDay}" maxlength="2" size="2"/> / <h:inputText id="txDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToMonth}" maxlength="2" size="2"/> / <h:inputText id="txDateToYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToYear}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.fiName']} : </td>
+							<td class="tableItem">
+								<h:selectOneMenu id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiCode}" onchange="updatePaymentMethodList(this.options[this.selectedIndex].value)">
+									<f:selectItems value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.allPaymentMethodFiInfoList}" var="p" itemValue="#{p.fiCode}" itemLabel="#{p.fiName}"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.paymentMtdName']} : </td>
+							<td class="tableItem">
+								<h:selectOneMenu id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdCode}">
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.merchantID']}: </td>
+							<td class="tableItem"><h:inputText id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.merchantId}" maxlength="15" size="20"/></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.errorType']}:</td>
+							<td class="tableItem">
+								<h:selectOneRadio id="errorType" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.errorType}">
+									<f:selectItem itemValue="MM" itemLabel="#{paymentrecon_dept['manualReconSearch.option.mismatch']}"/>
+									<f:selectItem itemValue="NF" itemLabel="#{paymentrecon_dept['manualReconSearch.option.notInFI']}"/>
+									<f:selectItem itemValue="NP" itemLabel="#{paymentrecon_dept['manualReconSearch.option.notInPSDR']}"/>
+									<f:selectItem itemValue="" itemLabel="All"/>
+								</h:selectOneRadio>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.manualReconcilied']} :</td>
+							<td class="tableItem">
+								<h:selectOneRadio id="manualReconStatus" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.manualReconStatus}">
+									<f:selectItem itemValue="Y" itemLabel="Yes"/>
+									<f:selectItem itemValue="N" itemLabel="No"/>
+									<f:selectItem itemValue="" itemLabel="All"/>
+								</h:selectOneRadio>
+							</td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:commandButton type="button" value="#{paymentrecon_dept['manualReconSearch.button.submit']}" onclick="manualReconSearch()"/> <h:outputText value="&#160;&#160;" escape="false"/></td>
+						</tr>
+					</tbody>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.merchantId}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdName}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiName}"/>
+				<h:inputHidden id="txDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromDay}"/>
+				<h:inputHidden id="txDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromMonth}"/>
+				<h:inputHidden id="txDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromYear}"/>
+				<h:inputHidden id="txDateToDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToDay}"/>
+				<h:inputHidden id="txDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToMonth}"/>
+				<h:inputHidden id="txDateToYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToYear}"/>
+				<h:inputHidden id="errorType" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.errorType}"/>
+				<h:inputHidden id="manualReconStatus" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.manualReconStatus}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.search}">
+					<f:setPropertyActionListener value="true" target="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.validateFlag}"/>
+				</h:commandButton>
+			</h:form>
+
+			<script type="text/javascript">
+			//<![CDATA[
+				resetPaymentMethod();
+			//]]>
+			</script>
+		</h:body>
+	</f:view>
+</html>

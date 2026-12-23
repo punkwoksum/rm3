@@ -1,0 +1,42 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>Sample Payment Status History Form</title>
+		</h:head>
+		<h:body>
+			<h:form>
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%" colspan="2" bgcolor="#000000">
+							<b><font color="#FFFFFF">Sample Payment Status History Form</font></b>
+						</td>
+					</tr>
+					<tr>
+						<td width="22%">Application Ref ID (Max. 40)</td>
+						<td width="78%"><h:inputText id="applicationRefId" value="#{gcis_rm_paymentclient_statushistory_sample.applicationRefId}" maxlength="40" size="50"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Application ID (Max. 8)</td>
+						<td width="78%"><h:inputText id="applicationId" value="#{gcis_rm_paymentclient_statushistory_sample.applicationId}" maxlength="8" size="10"/></td>
+					</tr>
+					<tr>
+						<td width="22%">Branch Code (Max. 2)</td>
+						<td width="78%"><h:inputText id="branchCode" value="#{gcis_rm_paymentclient_statushistory_sample.branchCode}" maxlength="2" size="10"/></td>
+					</tr>
+					<tr>
+						<td width="100%" colspan="2">
+							<p><h:commandButton action="#{gcis_rm_paymentclient_statushistory_sample.submitStatusHistoryRequest}" value="Submit"/><h:commandButton type="reset" value="Reset"/></p>
+						</td>
+					</tr>
+				</table>
+			</h:form>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

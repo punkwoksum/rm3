@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>RPTRECON-R08</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function searchRpt() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					toForm['submitForm:merchantId'].value = fromForm['inputForm:merchantId'].value;
+					toForm['submitForm:fiCode'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].value;
+					toForm['submitForm:fiName'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].text;
+					toForm['submitForm:refundAckDateDayFrom'].value = fromForm['inputForm:refundAckDateDayFrom'].value;
+					toForm['submitForm:refundAckDateMonthFrom'].value = fromForm['inputForm:refundAckDateMonthFrom'].value;
+					toForm['submitForm:refundAckDateYearFrom'].value = fromForm['inputForm:refundAckDateYearFrom'].value;
+					toForm['submitForm:refundAckDateDayTo'].value = fromForm['inputForm:refundAckDateDayTo'].value;
+					toForm['submitForm:refundAckDateMonthTo'].value = fromForm['inputForm:refundAckDateMonthTo'].value;
+					toForm['submitForm:refundAckDateYearTo'].value = fromForm['inputForm:refundAckDateYearTo'].value;
+					toForm.target = '_self';
+					toForm['submitForm:submitButton'].click();
+				}
+
+				function viewRpt(rptName, rptFormat) {
+					if (buttonPressed) return;
+
+					var toForm = document.viewForm;
+
+					toForm['viewForm:rptName'].value = rptName;
+					toForm['viewForm:rptFormat'].value = rptFormat;
+					toForm.target = '_blank';
+					toForm['viewForm:submitButton'].click();
+				}
+
+				function downloadRpt(rptName, rptFormat) {
+					if (buttonPressed) return;
+
+					var toForm = document.downloadForm;
+
+					toForm['downloadForm:rptName'].value = rptName;
+					toForm['downloadForm:rptFormat'].value = rptFormat;
+					toForm.target = '_self';
+					toForm['downloadForm:submitButton'].click();
+				}
+
+				function backToRptList() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+			//]]>
+					document.location.href = &quot;<h:outputText value="#{request.contextPath}" escape="false"/>/report/report.jsf&quot;;
+			//<![CDATA[
+				}
+			//]]>
+			</script>
+			
+			<ui:fragment rendered='#{empty requestScope.showDefaultDateFlag or requestScope.showDefaultDateFlag != "false"}'>
+			<script type="text/javascript">//<![CDATA[
+				function showDefaultDate() {
+					//yesterday
+					var prevdate = new Date();
+					var tmpdate = prevdate.getTime();
+					tmpdate -= 24 * 60 * 60 * 1000;
+					prevdate.setTime(tmpdate);
+					var prevyear = prevdate.getFullYear();
+					var prevmonth = prevdate.getMonth() + 1;
+					var prevday = prevdate.getDate();
+
+					//today
+					var curdate  = new Date();
+					var curyear = curdate.getFullYear();
+					var curmonth = curdate.getMonth() + 1;
+					var curday = curdate.getDate();
+
+					document.inputForm["inputForm:refundAckDateDayFrom"].value = (("" + prevday).length == 1)?("0" + prevday):("" + prevday);
+					document.inputForm["inputForm:refundAckDateMonthFrom"].value = (("" + prevmonth).length == 1)?("0" + prevmonth):("" + prevmonth);
+					document.inputForm["inputForm:refundAckDateYearFrom"].value = "" + prevyear;
+
+					document.inputForm["inputForm:refundAckDateDayTo"].value = (("" + curday).length == 1)?("0" + curday):("" + curday);
+					document.inputForm["inputForm:refundAckDateMonthTo"].value = (("" + curmonth).length == 1)?("0" + curmonth):("" + curmonth);
+					document.inputForm["inputForm:refundAckDateYearTo"].value = "" + curyear;
+				}
+			//]]></script>
+			</ui:fragment>
+			<ui:fragment rendered='#{!empty requestScope.showDefaultDateFlag and requestScope.showDefaultDateFlag == "false"}'>
+			<script type="text/javascript">//<![CDATA[
+				function showDefaultDate() {
+				}
+			//]]></script>
+			</ui:fragment>
+			
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;" onload="showDefaultDate()">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="2">Payment Reconciliation - List of Payment Transaction Refunded and the Corresponding Commission Charges to be Refunded by FI (RPTRECON-R08)<br/></td>
+						</tr>
+						<tr>
+							<td colspan="2"><font color="red"><h:messages/></font></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:outputText value="&#160;" escape="false"/></td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="2">Selection Criteria</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Merchant ID:</td>
+							<td class="tableItem"><h:inputText id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.merchantId}" maxlength="15" size="15"/></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Financial Institution:</td>
+							<td class="tableItem">
+								<h:selectOneMenu id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.fiCode}" onchange="updatePaymentMethodList(this.value)">
+									<f:selectItems value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.allPaymentMethodFiInfoList}" var="p" itemValue="#{p.fiCode}" itemLabel="#{p.fiName}"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem">Refund Ack Date : </td>
+							<td class="tableItem"><h:inputText id="refundAckDateDayFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateDayFrom}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateMonthFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateMonthFrom}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateYearFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateYearFrom}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span> to <h:inputText id="refundAckDateDayTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateDayTo}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateMonthTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateMonthTo}" maxlength="2" size="2"/> / <h:inputText id="refundAckDateYearTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateYearTo}" maxlength="4" size="4"/> <span class="tableItemRed">(DD/MM/YYYY)</span></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:commandButton type="button" value="Submit" onclick="searchRpt()"/> <h:commandButton type="button" value="Back" onclick="backToRptList()"/></td>
+						</tr>
+						<ui:fragment rendered="#{!empty requestScope.XML_DATA_LINK and !empty requestScope.HTML_RPT_LINK}">
+							<tr>
+								<td class="tableItem" colspan="2">
+									<span class="tableItemRed">Please click the following links to view/download the report:<br/></span>
+									<a href="javascript:viewRpt('#{requestScope.XML_DATA_LINK}', 'xml')">View XML file</a><h:outputText value="&#160;&#160;" escape="false"/>
+									<a href="javascript:viewRpt('#{requestScope.HTML_RPT_LINK}', 'html')">View Report</a><h:outputText value="&#160;&#160;" escape="false"/>
+									<a href="javascript:downloadRpt('#{requestScope.XML_DATA_LINK}', 'xml')">Download XML file</a><h:outputText value="&#160;&#160;" escape="false"/>
+									<a href="javascript:downloadRpt('#{requestScope.HTML_RPT_LINK}', 'html')">Download Report</a>
+								</td>
+							</tr>
+						</ui:fragment>
+					</tbody>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.merchantId}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.fiName}"/>
+				<h:inputHidden id="refundAckDateDayFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateDayFrom}"/>
+				<h:inputHidden id="refundAckDateMonthFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateMonthFrom}"/>
+				<h:inputHidden id="refundAckDateYearFrom" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateYearFrom}"/>
+				<h:inputHidden id="refundAckDateDayTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateDayTo}"/>
+				<h:inputHidden id="refundAckDateMonthTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateMonthTo}"/>
+				<h:inputHidden id="refundAckDateYearTo" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.refundAckDateYearTo}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.submit}">
+					<f:setPropertyActionListener value="true" target="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRpt08.generateReport}"/>
+				</h:commandButton>
+			</h:form>
+
+			<h:form id="viewForm" style="display:none;">
+				<h:inputHidden id="rptName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptView.rptName}"/>
+				<h:inputHidden id="rptFormat" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptView.rptFormat}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptView.submit}"/>
+			</h:form>
+
+			<h:form id="downloadForm" style="display:none;">
+				<h:inputHidden id="rptName" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptDownload.rptName}"/>
+				<h:inputHidden id="rptFormat" value="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptDownload.rptFormat}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_report_paymentReconRptDownload.submit}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+</html>

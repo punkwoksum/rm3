@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application-bnd xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://websphere.ibm.com/xml/ns/javaee"
+                 xsi:schemaLocation="http://websphere.ibm.com/xml/ns/javaee http://websphere.ibm.com/xml/ns/javaee/ibm-application-bnd_1_0.xsd"
+                 version="1.0">
+    <security-role name="keyservice_admin">
+        <group name="keyservice_admin" access-id="group:defaultWIMFileBasedRealm/cn=keyservice_admin,o=defaultWIMFileBasedRealm"/>
+    </security-role>
+
+    <security-role name="keyservice_readonly">
+        <group name="keyservice_readonly" access-id="group:defaultWIMFileBasedRealm/cn=keyservice_readonly,o=defaultWIMFileBasedRealm"/>
+        <run-as/>
+    </security-role>
+
+    <security-role name="keyservice_internal">
+        <group name="keyservice_admin" access-id="group:defaultWIMFileBasedRealm/cn=keyservice_internal,o=defaultWIMFileBasedRealm"/>
+    </security-role>
+
+    <security-role name="none"/>
+
+</application-bnd>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://java.sun.com/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_1_0.xsd">
+	<persistence-unit name="RMPU">
+		<jta-data-source>java:jboss/jdbc/RMDataSource</jta-data-source>
+        <jar-file>gcis_rm_common-${common.version}.jar</jar-file>
+		<jar-file>../gcis_rm_reconciliation_payment_dept_ejb-${reconciliation_payment_dept_ejb.version}.jar</jar-file>
+	</persistence-unit>
+</persistence>

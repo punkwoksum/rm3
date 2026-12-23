@@ -1,0 +1,108 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>hk.gov.gcis.ss</groupId>
+    <artifactId>gcis_ss_client-lib</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+    
+    <properties>
+        <gcis_ss_common-version>1.1.2</gcis_ss_common-version>
+        <gcis_ss_msg_soap_client-version>1.1.2</gcis_ss_msg_soap_client-version>
+        <gcis_ss_msg_rest_client-version>1.1.2</gcis_ss_msg_rest_client-version>
+        <gcis_ss_pki_soap_client-version>1.1.0</gcis_ss_pki_soap_client-version>
+        <gcis_ss_pki_rest_client-version>1.1.2</gcis_ss_pki_rest_client-version>
+    </properties>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <version>3.1.3</version>
+
+                <!-- Common Web -->
+                <executions>
+                    <execution>
+                        <id>install_gcis_ss_common</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>install-file</goal>
+                        </goals>
+                        <configuration>
+                            <file>./gcis_ss_common-${gcis_ss_common-version}.jar</file>
+                            <version>${gcis_ss_common-version}</version>
+                            <packaging>jar</packaging>
+                            <generatePom>true</generatePom>
+                            <groupId>hk.gov.gcis.ss</groupId>
+                            <artifactId>gcis_ss_common</artifactId>
+                        </configuration>
+                    </execution>
+
+                    <!-- Messaging Client -->
+                    <execution>
+                        <id>install_gcis_ss_msg_soap_client</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>install-file</goal>
+                        </goals>
+                        <configuration>
+                            <file>./gcis_ss_msg_soap_client-${gcis_ss_msg_soap_client-version}.jar</file>
+                            <version>${gcis_ss_msg_soap_client-version}</version>
+                            <packaging>jar</packaging>
+                            <generatePom>true</generatePom>
+                            <groupId>hk.gov.gcis.ss</groupId>
+                            <artifactId>gcis_ss_msg_soap_client</artifactId>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>install_gcis_ss_msg_rest_client</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>install-file</goal>
+                        </goals>
+                        <configuration>
+                            <file>./gcis_ss_msg_rest_client-${gcis_ss_msg_rest_client-version}.jar</file>
+                            <version>${gcis_ss_msg_rest_client-version}</version>
+                            <packaging>jar</packaging>
+                            <generatePom>true</generatePom>
+                            <groupId>hk.gov.gcis.ss</groupId>
+                            <artifactId>gcis_ss_msg_rest_client</artifactId>
+                        </configuration>
+                    </execution>
+
+                    <!-- PKI Client -->
+                    <execution>
+                        <id>install_gcis_ss_pki_soap_client</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>install-file</goal>
+                        </goals>
+                        <configuration>
+                            <file>./gcis_ss_pki_soap_client-${gcis_ss_pki_soap_client-version}.jar</file>
+                            <version>${gcis_ss_pki_soap_client-version}</version>
+                            <packaging>jar</packaging>
+                            <generatePom>true</generatePom>
+                            <groupId>hk.gov.gcis.ss</groupId>
+                            <artifactId>gcis_ss_pki_soap_client</artifactId>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>install_gcis_ss_pki_rest_client</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>install-file</goal>
+                        </goals>
+                        <configuration>
+                            <file>./gcis_ss_pki_rest_client-${gcis_ss_pki_rest_client-version}.jar</file>
+                            <version>${gcis_ss_pki_rest_client-version}</version>
+                            <packaging>jar</packaging>
+                            <generatePom>true</generatePom>
+                            <groupId>hk.gov.gcis.ss</groupId>
+                            <artifactId>gcis_ss_pki_rest_client</artifactId>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

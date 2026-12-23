@@ -1,0 +1,273 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>Manual Recon Edit</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			
+			<script type="text/javascript">//<![CDATA[
+				var c1 = false;
+				var c2 = false;
+				var c3 = false;
+			//]]></script>
+			
+			<ui:fragment rendered='#{"NF" != requestScope.manualReconResult.errorType}'>
+				<script type="text/javascript">//<![CDATA[
+					c1 = true;
+				//]]></script>
+			</ui:fragment>
+			<ui:fragment rendered='#{"Y" == requestScope.manualReconResult.manualReconStatus or "y" == requestScope.manualReconResult.manualReconStatus}'>
+				<script type="text/javascript">//<![CDATA[
+					c2 = true;
+				//]]></script>
+			</ui:fragment>
+			<ui:fragment rendered='#{"Y" != requestScope.manualReconResult.manualReconStatus and "y" != requestScope.manualReconResult.manualReconStatus}'>
+				<script type="text/javascript">//<![CDATA[
+					c3 = true;
+				//]]></script>
+			</ui:fragment>
+			
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+				
+				function goToManualReconSavePage() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					if (fromForm['inputForm:errorParty'].options[fromForm['inputForm:errorParty'].selectedIndex].value == "") {
+			//]]>
+						alert(&quot;<h:outputText value="#{paymentrecon_dept['manualReconEdit.msg.selectErrorParty']}" escape="false"/>&quot;);
+			//<![CDATA[
+						buttonPressed = false;
+						return;
+					}
+
+					if (c1) {
+						if (fromForm['inputForm:errorParty'].options[fromForm['inputForm:errorParty'].selectedIndex].value == "FI" && fromForm['inputForm:commissionFlag'].checked)
+			//]]>
+							if (!confirm(&quot;<h:outputText value="#{paymentrecon_dept['manualReconEdit.msg.commissionFlagPrompt']}" escape="false"/>&quot;)) {
+			//<![CDATA[
+								buttonPressed = false;
+								return;
+							}
+					}
+
+					if (fromForm['inputForm:remarks'].value.replace(/^\s+/, "").replace(/\s+$/, "") == "") {
+			//]]>
+						alert(&quot;<h:outputText value="#{paymentrecon_dept['manualReconEdit.msg.emptyRemark']}" escape="false"/>&quot;);
+			//<![CDATA[
+						buttonPressed = false;
+						return;
+					}
+
+					var x = false;
+
+					if (c2) {
+			//]]>
+						if (confirm(&quot;<h:outputText value="#{paymentrecon_dept['manualReconEdit.msg.updateManualReconcilePrompt']}" escape="false"/>&quot;)) x = true;
+			//<![CDATA[
+					}
+					if (c3) {
+			//]]>
+						if (confirm(&quot;<h:outputText value="#{paymentrecon_dept['manualReconEdit.msg.manualReconcilePrompt']}" escape="false"/>&quot;)) x = true;
+			//<![CDATA[
+					}
+
+					if (x) {
+						toForm['submitForm:errorParty'].value = fromForm['inputForm:errorParty'].options[fromForm['inputForm:errorParty'].selectedIndex].value;
+						toForm['submitForm:refundByBD'].value = fromForm['inputForm:refundByBD'].checked?"Y":"";
+						if (c1) {
+							toForm['submitForm:commissionFlag'].value = fromForm['inputForm:commissionFlag'].checked?"Y":"";
+						}
+						toForm['submitForm:remarks'].value = fromForm['inputForm:remarks'].value;
+						toForm['submitForm:submitButton'].click();
+					} else
+						buttonPressed = false;
+				}
+
+				function goToManualReconListPage() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					document.listForm['listForm:submitButton'].click();
+				}
+
+				function updateCommissionFlag(x) {
+					if (c1) {
+						if (x  == "PS" || x == "BD")
+							document.inputForm['inputForm:commissionFlag'].checked = true;
+						else
+							document.inputForm['inputForm:commissionFlag'].checked = false;
+					}
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="750" border="0" align="center" cellpadding="2" cellspacing="2">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="9">#{paymentrecon_dept['common.label.manualRecon']} <br/></td>
+						</tr>
+						<tr>
+							<td colspan="9">
+								<ui:fragment rendered='#{!empty requestScope.manualReconSuccess and ("Y" == requestScope.manualReconResult.manualReconStatus or "y" == requestScope.manualReconResult.manualReconStatus)}'>
+									#{paymentrecon_dept['common.msg.updateManualReconcileSuccess']}
+								</ui:fragment>
+								<ui:fragment rendered='#{!empty requestScope.manualReconSuccess and "Y" != requestScope.manualReconResult.manualReconStatus and "y" != requestScope.manualReconResult.manualReconStatus}'>
+									#{paymentrecon_dept['common.msg.manualReconSuccess']}
+								</ui:fragment>
+							</td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="10">#{paymentrecon_dept['manualReconEdit.label.editResult']}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" width="134">#{paymentrecon_dept['common.label.fiLinkKey']}:</td>
+							<td class="tableItemFixed" colspan="2">#{requestScope.manualReconResult.fiLinkKey}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.fiName']} :</td>
+							<td class="tableItemFixed" colspan="2">#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiName}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.paymentMtdName']} :</td>
+							<td class="tableItemFixed" colspan="2">#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdName}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.merchantID']} :</td>
+							<td class="tableItemFixed" colspan="2">#{requestScope.manualReconResult.merchantID}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.txDate']} :</td>
+							<td class="tableItemFixed" colspan="2">#{requestScope.manualReconResult.txDate}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.errorType']} : </td>
+							<ui:fragment rendered='#{"MM" == requestScope.manualReconResult.errorType}'>
+								<td class="tableItemFixed" colspan="2">#{paymentrecon_dept['manualReconSearch.option.mismatch']}</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{"NF" == requestScope.manualReconResult.errorType}'>
+								<td class="tableItemFixed" colspan="2">#{paymentrecon_dept['manualReconSearch.option.notInFI']}</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{"NP" == requestScope.manualReconResult.errorType}'>
+								<td class="tableItemFixed" colspan="2">#{paymentrecon_dept['manualReconSearch.option.notInPSDR']}</td>
+							</ui:fragment>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.manualReconcilied']} :</td>
+							<ui:fragment rendered='#{"Y" == requestScope.manualReconResult.manualReconStatus or "y" == requestScope.manualReconResult.manualReconStatus}'>
+								<td class="tableItemFixed" colspan="2">Yes</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{"Y" != requestScope.manualReconResult.manualReconStatus and "y" != requestScope.manualReconResult.manualReconStatus}'>
+								<td class="tableItemFixed" colspan="2">No</td>
+							</ui:fragment>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableItem"><h:outputText value="&#160;" escape="false"/></td>
+							<td class="tableItem" width="210"><div align="left"><strong>#{paymentrecon_dept['common.label.fiSettleRecord']} </strong></div></td>
+							<td class="tableItem" width="238"><div align="left"><strong>#{paymentrecon_dept['common.label.psdr']}</strong></div></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.paymentAmount']} :</td>
+							<td class="tableItemFixed">#{requestScope.manualReconResult.fiPaymentAmount}</td>
+							<td class="tableItemFixed">#{requestScope.manualReconResult.psdrPaymentAmount}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.paymentStatus']} :</td>
+							<td class="tableItemFixed">#{requestScope.manualReconResult.fiPaymentStatus}</td>
+							<td class="tableItemFixed">#{requestScope.manualReconResult.psdrPaymentStatus}</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.respParty']} :</td>
+							<td class="tableItemFixed" colspan="2">
+								<h:selectOneMenu id="errorParty" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.errorParty}" onchange="updateCommissionFlag(this.options[this.selectedIndex].value)">
+									<f:selectItem itemValue="" itemLabel="#{paymentrecon_dept['manualReconEdit.label.please.select']}"/>
+									<f:selectItem itemValue="FI" itemLabel="#{paymentrecon_dept['manualReconEdit.label.fi']}"/>
+									<f:selectItem itemValue="PS" itemLabel="#{paymentrecon_dept['manualReconEdit.label.ps']}"/>
+									<f:selectItem itemValue="BD" itemLabel="#{paymentrecon_dept['manualReconEdit.label.bd']}"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['manualReconEdit.label.refundByBD']} :</td>
+							<td class="tableItemFixed" colspan="2"><h:selectBooleanCheckbox id="refundByBD" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.refundByBDUI}"/></td>
+						</tr>
+						<ui:fragment rendered='#{"NF" != requestScope.manualReconResult.errorType}'>
+							<tr class="tablebgItem2">
+								<td class="tableRowHeaderB">#{paymentrecon_dept['manualReconEdit.label.commissionFlag']} :</td>
+								<td class="tableItemFixed" colspan="2"><h:selectBooleanCheckbox id="commissionFlag" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.commissionFlagUI}"/></td>
+							</tr>
+						</ui:fragment>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB" valign="top" height="135">#{paymentrecon_dept['manualReconEdit.label.remarks']} :</td>
+							<td class="tableItemFixed" colspan="2"><h:inputTextarea id="remarks" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.remarks}" cols="40" rows="8"/> </td>
+						</tr>
+						<tr>
+							<td align="left" colspan="8">
+								<ui:fragment rendered='#{"Y" == requestScope.manualReconResult.manualReconStatus or "y" == requestScope.manualReconResult.manualReconStatus}'>
+									<h:commandButton type="button" value="#{paymentrecon_dept['manualReconEdit.button.update']}" onclick="goToManualReconSavePage()"/>
+								</ui:fragment>
+								<ui:fragment rendered='#{"Y" != requestScope.manualReconResult.manualReconStatus and "y" != requestScope.manualReconResult.manualReconStatus}'>
+									<h:commandButton type="button" value="#{paymentrecon_dept['manualReconEdit.button.manualReconcile']}" onclick="goToManualReconSavePage()"/>
+								</ui:fragment>
+								<h:commandButton type="button" id="#{paymentrecon_dept['manualReconEdit.button.back']}" value="#{paymentrecon_dept['manualReconEdit.button.back']}" onclick="goToManualReconListPage()"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</h:form>
+			
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="fiLinkKey" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiLinkKey}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiName}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdName}"/>
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.merchantId}"/>
+				<h:inputHidden id="txDate" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDate}"/>
+				<h:inputHidden id="errorParty" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.errorParty}"/>
+				<h:inputHidden id="refundByBD" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.refundByBD}"/>
+				<h:inputHidden id="commissionFlag" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.commissionFlag}"/>
+				<h:inputHidden id="remarks" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.remarks}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.save}"/>
+				
+				<h:inputHidden id="txDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromDay}"/>
+				<h:inputHidden id="txDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromMonth}"/>
+				<h:inputHidden id="txDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromYear}"/>
+				<h:inputHidden id="txDateToDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToDay}"/>
+				<h:inputHidden id="txDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToMonth}"/>
+				<h:inputHidden id="txDateToYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToYear}"/>
+			</h:form>
+
+			<h:form id="listForm" style="display:none;">
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.fiName}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.paymentMtdName}"/>
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.merchantId}"/>
+				<h:inputHidden id="txDateFromDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromDay}"/>
+				<h:inputHidden id="txDateFromMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromMonth}"/>
+				<h:inputHidden id="txDateFromYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateFromYear}"/>
+				<h:inputHidden id="txDateToDay" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToDay}"/>
+				<h:inputHidden id="txDateToMonth" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToMonth}"/>
+				<h:inputHidden id="txDateToYear" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.txDateToYear}"/>
+				<h:inputHidden id="errorType" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.errorType}"/>
+				<h:inputHidden id="manualReconStatus" value="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.manualReconStatus}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_manualrecon_manualRecon.search}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+</html>

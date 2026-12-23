@@ -1,0 +1,11 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<persistence version="2.0" 
+	xmlns="http://java.sun.com/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+	<persistence-unit name="RMPU">
+		<jta-data-source>jdbc/RMDataSource</jta-data-source>
+        <jar-file>gcis_rm_common-${common.version}.jar</jar-file>
+        <jar-file>../gcis_rm_keyservice_ejb-${keyservice_ejb.version}.jar</jar-file>
+	</persistence-unit>
+</persistence>

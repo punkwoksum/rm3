@@ -1,0 +1,292 @@
+/********************************************
+ * Copyright (c) 2013 The Government of the Hong Kong Special Administrative Region. All Rights Reserved.
+ *
+ * Contractor: Hewlett-Packard HK SAR Limited
+ *
+ * Project: Reference Modules For e-Government Applications and Reference Payment Interfaces
+ *
+ * Reference Modules: Online Payment Interface Module
+ *
+ * Author: So Siu Kai
+ *
+ * Creation Date: 2013/12/25
+ * Last Update Date: $Date$
+ *
+ ********************************************/
+package hk.gov.gcis.rm.payment.paymentclient.webserver.cdi.bean.fpspayment;
+
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.Map;
+
+import hk.gov.gcis.rm.payment.paymentclient.webserver.WebConstants;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import javax.imageio.ImageIO;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletRequest;
+//import Java standard package(s) -- END
+
+//import third-party package(s) -- BEGIN
+//import third-party package(s) -- END
+
+//import internal library package(s) -- BEGIN
+import hk.gov.gcis.rm.common.javaee.EnvPropertiesBase;
+import hk.gov.gcis.rm.common.utils.encoder.BASE64Coder;
+import hk.gov.gcis.rm.payment.datastructure.FPSOrderResponse;
+import hk.gov.gcis.rm.payment.datastructure.PSDR;
+import hk.gov.gcis.rm.payment.paymentclient.utils.IPaymentClient;
+import hk.gov.gcis.rm.payment.paymentclient.utils.PaymentClient;
+//import module package(s) -- END
+//import module package(s) -- BEGIN
+import hk.gov.gcis.rm.payment.types.ICurrencyCodes;
+import hk.gov.gcis.rm.payment.types.IPaymentStatus;
+import hk.gov.gcis.rm.payment.utils.LocaleConverter;
+//import internal library package(s) -- END
+import hk.gov.gcis.rm.payment.utils.QRCodeImageUtils;
+
+/**
+ * FPS payment sample bean.<br/>
+ */
+@RequestScoped
+@Named("gcis_rm_paymentclient_fpspayment_sample")
+public class Sample extends EnvPropertiesBase {
+	// public constant(s) -- BEGIN
+	// public constant(s) -- END
+
+	// public data member(s) -- BEGIN
+	// public data member(s) -- END
+
+	// public method(s) -- BEGIN
+	public Sample() {
+		super();
+
+		String currentDt = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
+		m_transactionId = "TXNID" + currentDt;
+		m_applicationRefId = "APPREFID" + currentDt;
+		m_applicationId = "TEST";
+		m_branchCode = "00";
+		m_currencyCode = ICurrencyCodes.HKD;
+		m_paymentAmount = "999.99";
+		m_locale = "en";
+
+		HttpServletRequest request = (HttpServletRequest) FacesContext.getCurrentInstance().getExternalContext()
+				.getRequest();
+		String requestURL = request.getRequestURL().toString();
+		String contextPath = request.getContextPath();
+		
+		m_payOptionValue = request.getParameter("payOption");
+		
+		Map<String, Object> sessionMap = FacesContext.getCurrentInstance().getExternalContext().getSessionMap();
+		if (sessionMap != null) {
+			m_applicationId = (String) sessionMap.get(WebConstants.FORM_APP_ID);
+			m_branchCode = (String) sessionMap.get(WebConstants.FORM_BRANCH_CODE);
+			m_currencyCode = (String) sessionMap.get(WebConstants.FORM_CURRENCY_CODE);
+			m_paymentAmount = (String) sessionMap.get(WebConstants.FORM_PAYMENT_AMOUNT);
+			m_locale = (String) sessionMap.get(WebConstants.FORM_LOCALE);
+		}
+	}
+
+	public String getTransactionId() {
+		return m_transactionId;
+	}
+
+	public void setTransactionId(String transactionId) {
+		m_transactionId = transactionId;
+	}
+
+	public String getApplicationRefId() {
+		return m_applicationRefId;
+	}
+
+	public void setApplicationRefId(String applicationRefId) {
+		m_applicationRefId = applicationRefId;
+	}
+
+	public String getApplicationId() {
+		return m_applicationId;
+	}
+
+	public void setApplicationId(String applicationId) {
+		m_applicationId = applicationId;
+	}
+
+	public String getBranchCode() {
+		return m_branchCode;
+	}
+
+	public void setBranchCode(String branchCode) {
+		m_branchCode = branchCode;
+	}
+
+	public String getCurrencyCode() {
+		return m_currencyCode;
+	}
+
+	public void setCurrencyCode(String currencyCode) {
+		m_currencyCode = currencyCode;
+	}
+
+	public String getPaymentAmount() {
+		return m_paymentAmount;
+	}
+
+	public void setPaymentAmount(String paymentAmount) {
+		m_paymentAmount = paymentAmount;
+	}
+
+	public String getLocale() {
+		return m_locale;
+	}
+
+	public void setLocale(String locale) {
+		m_locale = locale;
+	}
+	
+	public String getPayOptionValue() {
+		return m_payOptionValue;
+	}
+
+	public void setPayOptionValue(String payOptionValue) {
+		this.m_payOptionValue = payOptionValue;
+	}
+
+	public String submitFPSOrderRequest() {
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		try {
+			// Get Tx ID (Generated from TP modules)
+			if (m_transactionId.length() > 40) {
+				facesContext.addMessage(null, new FacesMessage("Invalid transactionID"));
+				return null;
+			}
+			// Get Application Ref. ID (Generated by application)
+			if (m_applicationRefId.length() > 40) {
+				facesContext.addMessage(null, new FacesMessage("Invalid applicationRefID"));
+				return null;
+			}
+			// Get Application ID
+			if (m_applicationId.length() > 8) {
+				facesContext.addMessage(null, new FacesMessage("Invalid applicationID"));
+				return null;
+			}
+			// Get Branch Code ('00' if no branch code)
+			if (m_branchCode.length() > 2) {
+				facesContext.addMessage(null, new FacesMessage("Invalid branchCode"));
+				return null;
+			}
+			// Get Currency Code (e.g. HKD)
+			if (m_currencyCode.length() > 3) {
+				facesContext.addMessage(null, new FacesMessage("Invalid currencyCode"));
+				return null;
+			}
+
+			double paymentAmountDouble = 0.0;
+			try {
+				paymentAmountDouble = Double.parseDouble(m_paymentAmount);
+			} catch (Exception e) {
+				// Set an invalid value
+				paymentAmountDouble = -9999;
+			}
+
+			// Convert the locale variant to standard java locale code (i.e. Locale.ENGLISH
+			// | Locale.TRADITIONAL_CHINESE | Locale.SIMPLIFIED_CHINESE)
+			Locale localeCode = LocaleConverter.convertLocale(m_locale);
+
+			Map<String, Object> sessionMap = facesContext.getExternalContext().getSessionMap();
+
+			// Optional : Save the attribute values in http session (used in payment
+			// error/fail case)
+			///////////////////////////////////////////////////////////////////////////////////////////
+			sessionMap.put(WebConstants.FORM_TRAN_ID, m_transactionId);
+			sessionMap.put(WebConstants.FORM_APP_ID, m_applicationId);
+			sessionMap.put(WebConstants.FORM_BRANCH_CODE, m_branchCode);
+			sessionMap.put(WebConstants.FORM_APP_REF_ID, m_applicationRefId);
+			sessionMap.put(WebConstants.FORM_PAYMENT_AMOUNT, m_paymentAmount);
+			sessionMap.put(WebConstants.FORM_LOCALE, m_locale);
+			sessionMap.put(WebConstants.FORM_PAY_OPTION_VALUE, m_payOptionValue);
+			sessionMap.put(WebConstants.FORM_CURRENCY_CODE, m_currencyCode);
+			///////////////////////////////////////////////////////////////////////////////////////////
+
+			// Start calling payment API
+			IPaymentClient client = new PaymentClient();
+			FPSOrderResponse fpsOrderResponse = client.submitFPSOrderRequest(m_transactionId, m_applicationId,
+					m_branchCode, m_applicationRefId, m_currencyCode, paymentAmountDouble, localeCode, m_payOptionValue);
+
+			logDebug("finished to submit fps orderrequest");
+
+			if (fpsOrderResponse != null) {
+				logDebug("fps order response is not null");
+				logDebug("payment status = " + fpsOrderResponse.getPaymentStatus());
+				if (IPaymentStatus.IN_PROGRESS.equals(fpsOrderResponse.getPaymentStatus())) {
+					logDebug("Payment status is \"In Progress\" as expected.");
+					String fpsQRCode = fpsOrderResponse.getFPSQRCode();
+					BufferedImage fpsQRCodeAsufferedImage = QRCodeImageUtils.generateQRCodeAsBufferedImage(fpsQRCode,
+							300, 300);
+
+					ByteArrayOutputStream out = new ByteArrayOutputStream();
+					ImageIO.write(fpsQRCodeAsufferedImage, "PNG", out);
+					byte[] bytes = out.toByteArray();
+
+					String base64bytes = new String(BASE64Coder.encode(bytes));
+					String imageSrc = "data:image/png;base64," + base64bytes;
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.FPS_QR_CODE, imageSrc);
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.FORM_APP_REF_ID, m_applicationRefId);
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.FORM_APP_ID, m_applicationId);
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.FORM_BRANCH_CODE, m_branchCode);
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.FORM_PAYMENT_ID, fpsOrderResponse.getPaymentId());
+					Date fpserchantTimeoutDateTime = fpsOrderResponse.getFPSMerchantTimeoutDateTime();
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.FPS_MERCHANT_TIMEOUT, fpserchantTimeoutDateTime!=null?new SimpleDateFormat("yyyy/MM/dd HH:mm:ss").format(fpserchantTimeoutDateTime):"");
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.PAYMENT_TOKEN, URLEncoder.encode(fpsOrderResponse.getPaymentToken(), "UTF-8"));
+					logDebug("qr code image src = " + imageSrc);
+					logDebug("foward to success page");
+					return "/fpspayment/sample/ack";
+				} else {
+					PSDR psdr = fpsOrderResponse.getPsdr();
+					facesContext.getExternalContext().getRequestMap().put(WebConstants.PSDR_STATUS, psdr);
+					logDebug("Payment status is NOT \"In Progress\"!");
+					logDebug("foward to fail page");
+					return "/fpspayment/sample/fail";
+				}
+			} else {
+				logDebug("fps order response is null");
+
+				return "/fpspayment/sample/error";
+
+			}
+		} catch (Exception e) {
+			logError("Exception in submitFPSOrderRequest: ", e);
+			facesContext.addMessage(null, new FacesMessage("System error"));
+			return null;
+		}
+	}
+
+	// public method(s) -- END
+
+	// protected constant(s) -- BEGIN
+	// protected constant(s) -- END
+
+	// protected method(s) -- BEGIN
+	// protected method(s) -- END
+
+	// private method(s) -- BEGIN
+	// private method(s) -- END
+
+	// private data member(s) -- BEGIN
+	private String m_transactionId;
+	private String m_applicationRefId;
+	private String m_applicationId;
+	private String m_branchCode;
+	private String m_currencyCode;
+	private String m_paymentAmount;
+	private String m_locale;
+	private String m_payOptionValue;
+	// private data member(s) -- END
+
+	// private constant(s) -- BEGIN
+	// private constant(s) -- END
+}

@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>hk.gov.gcis.rm</groupId>
+        <artifactId>gcis_rm_parent</artifactId>
+        <version>1.1.1</version>
+    </parent>
+
+    <name>reconciliation_payment_portal_batch</name>
+    <version>${revision}</version>
+    <artifactId>gcis_rm_reconciliation_payment_portal_batch</artifactId>
+    <packaging>jar</packaging>
+    
+	<properties>
+        <revision>${reconciliation_payment_portal_batch.version}</revision>
+		<maven.compiler.release>17</maven.compiler.release>
+        <module.dist.dir>${dist.path}/PaymentReconciliation/portal</module.dist.dir>
+	</properties>
+
+    <dependencies>
+        <!-- GCIS SS RM3 Modules START -->
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_common</artifactId>
+            <version>${common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_payment_common</artifactId>
+            <version>${payment_common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_reconciliation_common</artifactId>
+            <version>${reconciliation_common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_reconciliation_payment_common</artifactId>
+            <version>${reconciliation_payment_common.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>hk.gov.gcis.rm</groupId>
+            <artifactId>gcis_rm_reconciliation_payment_portal_web</artifactId>
+            <version>${reconciliation_payment_portal_web.version}</version>
+        </dependency>
+        <!-- GCIS SS RM3 Modules END -->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <configuration>
+                            <archive>
+                                <manifestEntries>
+                                    <Implementation-Title>${project.artifactId}</Implementation-Title>>
+                                    <Implementation-Version>${reconciliation_payment_portal_batch.version} r${module.release.no} ${maven.build.timestamp}</Implementation-Version>
+                                    <Implementation-Vendor>${project.vendor}</Implementation-Vendor>
+                                    <Implementation-Name>${project.artifactId}</Implementation-Name>
+                                    <Build-Time>${maven.build.timestamp}</Build-Time>
+                                </manifestEntries>
+                            </archive>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <configuration>
+                            <target>
+                                <copy todir="${module.dist.dir}/lib" overwrite="true">
+                                    <fileset dir="${project.build.directory}">
+                                        <include name="*.jar"/>
+                                    </fileset>
+                                </copy>
+
+                                <copy todir="${module.dist.dir}/batch/config" overwrite="true">
+                                    <fileset dir="${project.basedir}/config">
+                                        <include name="**"/>
+                                    </fileset>
+                                </copy>
+                                <copy todir="${module.dist.dir}/batch/script" overwrite="true">
+                                    <fileset dir="${project.basedir}/script">
+                                        <include name="**"/>
+                                    </fileset>
+                                </copy>
+
+                                <!-- <copy todir="${module.dist.dir}/../doc/${project.artifactId}" overwrite="true">
+                                    <fileset dir="${project.build.directory}/reports/apidocs">
+                                        <include name="**/*"/>
+                                    </fileset>
+                                </copy> -->
+
+                                <checksum todir="${module.dist.dir}/lib" forceoverwrite="yes" algorithm="SHA-256">
+                                    <fileset dir="${module.dist.dir}/lib">
+                                        <include name="*.jar"/>
+                                    </fileset>
+                                </checksum>
+                            </target>
+                        </configuration>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- <plugin>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>tree</goal>
+                        </goals>
+                        <configuration>
+                            <scope>runtime</scope>
+                            <outputFile>${module.dist.dir}/META-INF/maven/${project.artifactId}-${reconciliation_payment_portal_batch.version}-dependencies.txt</outputFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin> -->
+        </plugins>
+    </build>
+</project>

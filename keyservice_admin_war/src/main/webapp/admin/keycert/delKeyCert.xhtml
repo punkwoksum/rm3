@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function confirm() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var fromForm = document.inputForm;
+						var toForm = document.submitForm;
+
+						if (fromForm['inputForm:password'] != null) toForm['submitForm:password'].value = fromForm['inputForm:password'].value;
+						toForm['submitForm:confirmButton'].click();
+					}
+
+					function cancel() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var toForm = document.submitForm;
+
+						toForm['submitForm:cancelButton'].click();
+					}
+				//]]>
+				</script>
+
+				<span class="errMsg">
+					<h:messages/>
+				</span>
+
+				<h:form id="inputForm">
+					<table width="580" border="0" cellspacing="2" cellpadding="2">
+						<tr bgcolor="#D2AE8C" class="tbl_row_title">
+							<td colspan="2">
+								<div align="left">
+									<h:outputText value="#{keyservice_admin['admin.confirm.del.key.msg']}" rendered='#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey == "Y"}'/>
+									<h:outputText value="#{keyservice_admin['admin.confirm.del.cert.msg']}" rendered='#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey == "N"}'/>
+								</div>
+							</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.friendly.alias']}</td>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.friendlyAlias}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<ui:fragment rendered='#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey == "Y"}'>
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.key.alias']}</td>
+							</ui:fragment>
+							<ui:fragment rendered='#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey != "Y"}'>
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.cert.alias']}</td>
+							</ui:fragment>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.realAlias}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.issuer']}</td>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.issuer}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.from']}</td>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.validFrom}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.to']}</td>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.validTo}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.certificate.location']}</td>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.certLoc}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.type']}</td>
+							<td class="content">#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.storeType}</td>
+						</tr>
+						<ui:fragment rendered='#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey == "Y"}'>
+							<tr bgcolor="#EEF0DA">
+								<td class="tbl_row_title">#{keyservice_admin['admin.login.key.passphrase']}*</td>
+								<td class="content"><h:inputSecret id="password" value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.password}"/></td>
+							</tr>
+						</ui:fragment>
+						<tr>
+							<td colspan="2" align="center">
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.confirm.delete']}" onclick="confirm()"/>
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.cancel']}" onclick="cancel()"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:inputHidden id="password" value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.password}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.friendlyAlias}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.validFrom}"/>
+					<h:inputHidden value="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.isKey}"/>
+					<h:commandButton id="confirmButton" action="#{gcis_rm_keyservice_admin_keycert_deleteKeyCert.delete}"/>
+					<h:commandButton id="cancelButton" action="/admin/keycert/keyServiceMain"/>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition template="/WEB-INF/facelet/template/template.xhtml">
+			<ui:define name="content">
+				<script type="text/javascript">
+				//<![CDATA[
+					var buttonPressed = false;
+
+					function confirm() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var toForm = document.submitForm;
+
+						toForm['submitForm:confirmButton'].click();
+					}
+
+					function amend() {
+						if (buttonPressed) return;
+
+						buttonPressed = true;
+
+						var toForm = document.submitForm;
+
+						toForm['submitForm:amendButton'].click();
+					}
+				//]]>
+				</script>
+
+				<span class="errMsg">
+					<h:messages/>
+				</span>
+
+				<h:form>
+					<table width="580" border="0" cellspacing="2" cellpadding="2">
+						<tr bgcolor="#D2AE8C">
+							<td colspan="2" class="tbl_row_title">
+								<div align="left">#{keyservice_admin['admin.confirm.new.cert']}</div>
+							</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.friendly.alias']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addCert.friendlyAlias}</td>
+						</tr>
+						<tr bgColor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.cert.alias']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addCert.realAlias}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.type']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addCert.storeType}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.store.location']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addCert.storeLoc}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.from']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addCert.validFrom}</td>
+						</tr>
+						<tr bgcolor="#EEF0DA">
+							<td class="tbl_row_title">#{keyservice_admin['admin.input.valid.to']}</td>
+							<td>#{gcis_rm_keyservice_admin_keycert_addCert.validTo}</td>
+						</tr>
+						<tr>
+							<td colspan="2" align="center">
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.confirm']}" onclick="confirm()"/>
+								<h:commandButton type="button" value="#{keyservice_admin['admin.button.amend']}" onclick="amend()"/>
+							</td>
+						</tr>
+					</table>
+				</h:form>
+
+				<h:form id="submitForm" style="display:none;">
+					<h:commandButton id="confirmButton" action="#{gcis_rm_keyservice_admin_keycert_addCert.add}"/>
+					<h:commandButton id="amendButton" action="#{gcis_rm_keyservice_admin_keycert_addCert.add}">
+						<f:setPropertyActionListener value="Y" target="#{gcis_rm_keyservice_admin_keycert_addCert.isAmend}"/>
+					</h:commandButton>
+				</h:form>
+			</ui:define>
+		</ui:composition>
+	</h:body>
+</html>

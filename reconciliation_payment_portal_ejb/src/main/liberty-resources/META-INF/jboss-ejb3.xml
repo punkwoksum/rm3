@@ -1,0 +1,25 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<jboss:ejb-jar
+	xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:jboss="http://www.jboss.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.jboss.com/xml/ns/javaee http://www.jboss.org/j2ee/schema/jboss-ejb3-2_0.xsd
+		http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/ejb-jar_3_1.xsd"
+	version="3.1"
+	impl-version="2.0">
+	<jboss:enterprise-beans>
+		<message-driven>
+			<ejb-name>PSDRExporterScheduleJobMessageDrivenEJB</ejb-name>
+			<activation-config>
+				<activation-config-property>
+					<activation-config-property-name>destination</activation-config-property-name>
+					<activation-config-property-value>java:/jboss/queue/PSDRExporterScheduleJobQueue</activation-config-property-value>
+				</activation-config-property>
+		        <activation-config-property>
+		            <activation-config-property-name>transactionTimeout</activation-config-property-name>
+		            <activation-config-property-value>1800</activation-config-property-value>
+		        </activation-config-property>
+			</activation-config>
+		</message-driven>
+	</jboss:enterprise-beans>
+</jboss:ejb-jar>

@@ -1,0 +1,3 @@
+# PSDR Exporter Job -- BEGIN
+#0 1 * * * /u01/app/rm/batch/reconciliation/payment/portal/script/startPSDRExporterBatchJob.sh > /u01/app/rm/log/reconciliation/payment/portal/paymentrecon_portal_batch_job.log 2>&1
+# PSDR Exporter Job -- END

@@ -1,0 +1,146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>Refund Create</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+			
+			<ui:repeat value="#{gcis_rm_payment_reconciliation_dept_refund_refund.allPaymentMethodFiInfoList}" var="paymentMethodFiInfoList">
+				<script type="text/javascript">//<![CDATA[
+				var list_#{paymentMethodFiInfoList.fiCode} = new Array();
+				//]]></script>
+				<ui:repeat value="#{paymentMethodFiInfoList.paymentMethodInfoList}" var="paymentMethodFiInfo" varStatus="paymentMethodFiInfoStatus">
+					<script type="text/javascript">//<![CDATA[
+					list_#{paymentMethodFiInfoList.fiCode}[#{paymentMethodFiInfoStatus.index}] = new Option("#{paymentMethodFiInfo.paymentMethodName}", "#{paymentMethodFiInfo.paymentMethodCode}");
+					//]]></script>
+				</ui:repeat>
+			</ui:repeat>
+			
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function refundCreate() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					toForm['submitForm:merchantId'].value = fromForm['inputForm:merchantId'].value;
+					toForm['submitForm:fiCode'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].value;
+					toForm['submitForm:fiName'].value = fromForm['inputForm:fiCode'].options[fromForm['inputForm:fiCode'].selectedIndex].text;
+					toForm['submitForm:paymentMtdCode'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].value;
+					toForm['submitForm:paymentMtdName'].value = fromForm['inputForm:paymentMtdCode'].options[fromForm['inputForm:paymentMtdCode'].selectedIndex].text;
+					toForm['submitForm:fiLinkKey'].value = fromForm['inputForm:fiLinkKey'].value;
+					toForm['submitForm:submitButton'].click();
+				}
+
+				function updatePaymentMethodList(x) {
+					var selectedarray = eval("list_" + x);
+					var form = document.inputForm;
+					var i = 0;
+					var selectedIndex = 0;
+					for (var m = form["inputForm:paymentMtdCode"].options.length - 1; m > 0; m--)
+						form["inputForm:paymentMtdCode"].options[m] = null;
+					for (i = 0; i < selectedarray.length; i++) {
+						form["inputForm:paymentMtdCode"].options[i] = selectedarray[i];
+			//]]>
+						if (selectedarray[i].value == &quot;<h:outputText value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}" escape="false"/>&quot;)
+			//<![CDATA[
+							selectedIndex = i;
+					}
+					form["inputForm:paymentMtdCode"].options[selectedIndex].selected = true;
+				}
+
+				function resetPaymentMethod() {
+					updatePaymentMethodList(document.inputForm["inputForm:fiCode"].options[document.inputForm['inputForm:fiCode'].selectedIndex].value);
+				}
+
+				function goBack() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+			//]]>
+					document.location.href = &quot;<h:outputText value="#{request.contextPath}" escape="false"/>/refund/refund.jsf&quot;;
+			//<![CDATA[
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<h:form id="inputForm">
+				<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+					<tbody>
+						<tr>
+							<td class="pageHeader" align="left" colspan="2">#{paymentrecon_dept['common.label.refund']}<br/></td>
+						</tr>
+						<tr>
+							<td colspan="2"><font color="red"><h:messages/></font></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2"><h:outputText value="&#160;" escape="false"/></td>
+						</tr>
+						<tr class="tablebgRowHeader">
+							<td class="tableRowHeaderB" colspan="2">#{paymentrecon_dept['refundCreateSearch.label.enterDetails']} </td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.fiName']} : </td>
+							<td class="tableItem">
+								<h:selectOneMenu id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiCode}" onchange="updatePaymentMethodList(this.options[this.selectedIndex].value)">
+									<f:selectItems value="#{gcis_rm_payment_reconciliation_dept_refund_refund.allPaymentMethodFiInfoList}" var="p" itemValue="#{p.fiCode}" itemLabel="#{p.fiName}"/>
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.paymentMtdName']} : </td>
+							<td class="tableItem">
+								<h:selectOneMenu id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}">
+								</h:selectOneMenu>
+							</td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.merchantID']}: </td>
+							<td class="tableItem"><h:inputText id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.merchantId}" maxlength="15" size="20"/></td>
+						</tr>
+						<tr class="tablebgItem2">
+							<td class="tableRowHeaderB">#{paymentrecon_dept['common.label.fiLinkKey']} :</td>
+							<td class="tableItem"><h:inputText id="fiLinkKey" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiLinkKey}" maxlength="50" size="50"/></td>
+						</tr>
+						<tr>
+							<td align="left" colspan="2">
+								<h:commandButton type="button" id="#{paymentrecon_dept['refundCreateSearch.button.submit']}" value="#{paymentrecon_dept['refundCreateSearch.button.submit']}" onclick="refundCreate()"/>
+								<h:commandButton type="button" id="#{paymentrecon_dept['refundCreateSearch.button.back']}" value="#{paymentrecon_dept['refundCreateSearch.button.back']}" onclick="goBack()"/>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</h:form>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="merchantId" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.merchantId}"/>
+				<h:inputHidden id="fiCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiCode}"/>
+				<h:inputHidden id="fiName" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiName}"/>
+				<h:inputHidden id="paymentMtdCode" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdCode}"/>
+				<h:inputHidden id="paymentMtdName" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.paymentMtdName}"/>
+				<h:inputHidden id="fiLinkKey" value="#{gcis_rm_payment_reconciliation_dept_refund_refund.fiLinkKey}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_payment_reconciliation_dept_refund_refund.create}">
+					<f:setPropertyActionListener value="true" target="#{gcis_rm_payment_reconciliation_dept_refund_refund.validateFlag}"/>
+				</h:commandButton>
+			</h:form>
+
+			<script type="text/javascript">
+			//<![CDATA[
+				resetPaymentMethod();
+			//]]>
+			</script>
+		</h:body>
+	</f:view>
+</html>

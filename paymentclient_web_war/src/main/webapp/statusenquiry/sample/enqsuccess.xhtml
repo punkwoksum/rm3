@@ -1,0 +1,57 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+        <f:view>
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>Sample Payment Status Enquiry Result</title>
+		</h:head>
+		<h:body>
+			<h:outputText value="Record not found. Please ensure you have input the application reference number correctly." rendered="#{empty requestScope.PSDR_STATUS.applicationRefID}"/>
+			<ui:fragment rendered="#{!empty requestScope.PSDR_STATUS.applicationRefID}">
+				<table border="1" width="100%">
+					<tr>
+						<td width="100%" colspan="2" bgcolor="#000000">
+							<b><font color="#FFFFFF">Sample Payment Status Enquiry Result</font></b>
+						</td>
+					</tr>
+					<tr>
+						<td width="22%">Application ID</td>
+						<td width="78%">#{requestScope.PSDR_STATUS.applicationID}</td>
+					</tr>
+					<tr>
+						<td width="22%">Branch Code</td>
+						<td width="78%">#{requestScope.PSDR_STATUS.branchCode}</td>
+					</tr>
+					<tr>
+						<td width="22%">Application Ref ID</td>
+						<td width="78%">#{requestScope.PSDR_STATUS.applicationRefID}</td>
+					</tr>
+					<tr>
+						<td width="22%">Currency Code</td>
+						<td width="78%">#{requestScope.PSDR_STATUS.currencyCode}</td>
+					</tr>
+					<tr>
+						<td width="22%">Payment Amount</td>
+						<td width="78%">#{requestScope.PSDR_STATUS.paymentAmount}</td>
+					</tr>
+					<tr>
+						<td width="22%">Payment Status</td>
+						<td width="78%">
+							<h:outputText value="Payment approved." rendered="#{requestScope.PSDR_STATUS.paymentStatus == 'APPR'}"/>
+							<h:outputText value="Payment rejected." rendered="#{requestScope.PSDR_STATUS.paymentStatus == 'REJT'}"/>
+							<h:outputText value="Payment cancelled." rendered="#{requestScope.PSDR_STATUS.paymentStatus == 'CANC'}"/>
+							<h:outputText value="Payment Timeout." rendered="#{requestScope.PSDR_STATUS.paymentStatus == 'PSTO'}"/>
+							<h:outputText value="Payment in progress. Please enquiry again later." rendered="#{requestScope.PSDR_STATUS.paymentStatus != 'APPR' and requestScope.PSDR_STATUS.paymentStatus != 'REJT' and requestScope.PSDR_STATUS.paymentStatus != 'CANC' and requestScope.PSDR_STATUS.paymentStatus != 'PSTO'}"/>
+						</td>
+					</tr>
+				</table>
+			</ui:fragment>
+			<br/><h:outputLink value="../../statusenquiry/sample/enqform.jsf">Try again</h:outputLink>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

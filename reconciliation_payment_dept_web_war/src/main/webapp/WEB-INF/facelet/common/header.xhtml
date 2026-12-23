@@ -1,0 +1,25 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+	<h:body>
+		<ui:composition>
+			<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+				<tr>
+					<td><table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+						<tr>
+							<td width="84" height="90" background="#{request.contextPath}/images/bkgdtexture.gif"><img src="#{request.contextPath}/images/egis_logo.gif" width="91" height="34" /></td>
+							<td width="506" background="#{request.contextPath}/images/bkgdtexture.gif"><div align="center" class="content_bold">
+								<strong><h:outputText value="#{paymentrecon_dept['common.label.heading']}" escape="false"/></strong>
+							</div></td>
+						</tr>
+					</table></td>
+				</tr>
+			</table><br/>
+
+			<script type="text/javascript">
+				parent.document.title = &quot;<h:outputText value="#{paymentrecon_dept['common.label.browserheading']}" escape="false"/>&quot;;
+			</script>
+		</ui:composition>
+	</h:body>
+</html>

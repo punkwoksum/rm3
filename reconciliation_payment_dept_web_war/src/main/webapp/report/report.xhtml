@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+	<f:view>
+		<h:head>
+			<title>Payment Reconciliation Report List (Departmental)</title>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<link href="#{request.contextPath}/sinclude/css/paymentrecon-dept.css" rel="stylesheet" type="text/css"/>
+		</h:head>
+		<h:body style="background-color:#eeeeee; margin-top:0px;">
+			<ui:include src="/WEB-INF/facelet/common/header.xhtml"/>
+			<table width="750" border="0" align="center" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td class="pageHeader" align="left" colspan="2">Payment Reconciliation Report List (Departmental)<br/></td>
+					</tr>
+					<tr>
+						<td colspan="2"><h:outputText value="&#160;" escape="false"/></td>
+					</tr>
+					<tr class="tablebgRowHeader">
+						<td class="tableRowHeaderB" colspan="2">Please select report to print:</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt01Search.jsf">Payment Reconciliation - List of Reconciled Payment Transactions (RPTRECON-R01)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt02Search.jsf">Payment Reconciliation - Summary of Payment by Credit Date (RPTRECON-R02)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt03Search.jsf">Payment Reconciliation - Commission Charge Report (RPTRECON-R03)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt04Search.jsf">Payment Reconciliation - List of Erroneous Payment Transactions (RPTRECON-R04)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt05Search.jsf">Payment Reconciliation - List of Payment Transactions Manually Handled by User (RPTRECON-R05)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt06Search.jsf">Payment Reconciliation - List of Outstanding Payment Transactions over a Threshold (RPTRECON-R06)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2"> 
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt07Search.jsf">Payment Reconciliation - List of Payment Transactions with Commission Charge to be Refunded (RPTRECON-R07)</h:outputLink>
+						</td>
+					</tr>
+					<tr class="tablebgItem2">
+						<td class="tableItem" colspan="2">
+							<h:outputLink value="#{request.contextPath}/report/paymentReconRpt08Search.jsf">Payment Reconciliation - List of Payment Transaction Refunded and the Corresponding Commission Charges to be Refunded by FI (RPTRECON-R08)</h:outputLink>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</h:body>
+	</f:view>
+</html>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+	xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+	version="3.0"> 
+
+	<distributable/>
+
+    <!-- Enable for Development mode
+	<context-param>
+		<param-name>jakarta.faces.PROJECT_STAGE</param-name>
+		<param-value>Development</param-value>
+	</context-param>
+    -->
+
+	<!-- SRAA-2017:6345 Missing X Frame Options -->
+	<filter>
+		<filter-name>XFSFilter</filter-name>
+		<filter-class>hk.gov.gcis.rm.common.webserver.filter.CustomHeaderFilter</filter-class>
+		<init-param>
+			<param-name>headerName</param-name>
+			<param-value>X-Frame-Options</param-value>
+		</init-param>
+		<init-param>
+			<param-name>headerValue</param-name>
+			<param-value>SAMEORIGIN</param-value>
+		</init-param>
+	</filter>
+	<filter>
+		<filter-name>CSPFilter</filter-name>
+		<filter-class>hk.gov.gcis.rm.common.webserver.filter.CustomHeaderFilter</filter-class>
+		<init-param>
+			<param-name>headerName</param-name>
+			<param-value>Content-Security-Policy</param-value>
+		</init-param>
+		<init-param>
+			<param-name>headerValue</param-name>
+			<param-value>frame-ancestors 'self'</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>XFSFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>CSPFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<servlet>
+		<servlet-name>Faces Servlet</servlet-name>
+		<servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<!-- Uncomment the following block to enable Quartz Scheduler on startup
+	<servlet>
+			<servlet-name>QuartzInitializer</servlet-name>
+			<servlet-class>org.quartz.ee.servlet.QuartzInitializerServlet</servlet-class>
+			<init-param>
+					<param-name>config-file</param-name>
+					<param-value>/xxxxxx/common_app.properties</param-value>
+			</init-param>
+			<init-param>
+					<param-name>shutdown-on-unload</param-name>
+					<param-value>true</param-value>
+			</init-param>
+			<load-on-startup>2</load-on-startup>
+	</servlet>
+	-->
+
+	<servlet-mapping>
+		<servlet-name>Faces Servlet</servlet-name>
+		<url-pattern>*.jsf</url-pattern>
+	</servlet-mapping>
+
+	<session-config>
+		<session-timeout>30</session-timeout>
+		<cookie-config>
+			<http-only>true</http-only>
+			<secure>true</secure>
+		</cookie-config>
+	</session-config>
+
+	<welcome-file-list>
+		<welcome-file>index.jsp</welcome-file>
+	</welcome-file-list>
+
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Secure Content</web-resource-name>
+			<url-pattern>/*</url-pattern>
+		</web-resource-collection>
+		<auth-constraint>
+			<role-name>pradmin</role-name>
+		</auth-constraint>
+		<user-data-constraint>
+			<transport-guarantee>NONE</transport-guarantee>
+		</user-data-constraint>
+	</security-constraint>
+
+	<security-constraint>
+		<web-resource-collection>
+			<web-resource-name>XHTML</web-resource-name>
+			<url-pattern>*.xhtml</url-pattern>
+		</web-resource-collection>
+		<auth-constraint>
+			<role-name>none</role-name>
+		</auth-constraint>
+	</security-constraint>
+
+	<login-config>
+		<auth-method>BASIC</auth-method>
+		<realm-name>Payment Reconcilication (Portal) Realm</realm-name>
+	</login-config>
+
+	<security-role>
+		<description>The role required to access payment recon administrator content</description>
+		<role-name>pradmin</role-name>
+	</security-role>
+
+	<security-role>
+		<description>The role used to protect resources not directly accessible by client</description>
+		<role-name>none</role-name>
+	</security-role>
+
+	<env-entry>
+		<env-entry-name>COMMON_PROPERTIES_FILENAME</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value><![CDATA[/config/common_web.properties]]></env-entry-value>
+	</env-entry>
+
+	<env-entry>
+		<env-entry-name>APP_PROPERTIES_FILENAME</env-entry-name>
+		<env-entry-type>java.lang.String</env-entry-type>
+		<env-entry-value><![CDATA[/config/reconciliation/payment/portal/paymentrecon_portal_app.properties]]></env-entry-value>
+	</env-entry>
+
+</web-app>

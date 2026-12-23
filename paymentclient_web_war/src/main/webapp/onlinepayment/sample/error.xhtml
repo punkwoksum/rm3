@@ -1,0 +1,94 @@
+<ui:composition template="/WEB-INF/template/mainLayout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="jakarta.faces.core"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="mainContent">
+	<f:view locale="#{gcis_rm_paymentclient_common.getLocale(gcis_rm_paymentclient_onlinepayment_sample.locale)}">
+		<h:head>
+			<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+			<title>Online Payment Sample Error Page</title>
+			<script type="text/javascript">
+			//<![CDATA[
+				var buttonPressed = false;
+
+				function retryPayment() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					var fromForm = document.inputForm;
+					var toForm = document.submitForm;
+
+					toForm['submitForm:transactionId'].value = fromForm['inputForm:transactionId'].value;
+					toForm['submitForm:applicationId'].value = fromForm['inputForm:applicationId'].value;
+					toForm['submitForm:branchCode'].value = fromForm['inputForm:branchCode'].value;
+					toForm['submitForm:applicationRefId'].value = fromForm['inputForm:applicationRefId'].value;
+					toForm['submitForm:paymentAmount'].value = fromForm['inputForm:paymentAmount'].value;
+					toForm['submitForm:locale'].value = fromForm['inputForm:locale'].value;
+					toForm['submitForm:currencyCode'].value = fromForm['inputForm:currencyCode'].value;
+					toForm['submitForm:portalSystemReturnURL'].value = fromForm['inputForm:portalSystemReturnURL'].value;
+					toForm['submitForm:prefPaymentMethods'].value = fromForm['inputForm:prefPaymentMethods'].value;
+					toForm['submitForm:submitButton'].click();
+				}
+
+				function abortPayment() {
+					if (buttonPressed) return;
+
+					buttonPressed = true;
+
+					if (confirm("#{paymentclient['paymentclient.errorpage.abortprompt']}"))
+						parent.window.close();
+					else
+						buttonPressed = false;
+				}
+			//]]>
+			</script>
+		</h:head>
+		<h:body>
+			<h:form id="inputForm">
+				<h:inputHidden id="transactionId" value="#{sessionScope.transactionId}"/>
+				<h:inputHidden id="applicationId" value="#{sessionScope.applicationId}"/>
+				<h:inputHidden id="branchCode" value="#{sessionScope.branchCode}"/>
+				<h:inputHidden id="applicationRefId" value="#{sessionScope.applicationRefId}"/>
+				<h:inputHidden id="paymentAmount" value="#{sessionScope.paymentAmount}"/>
+				<h:inputHidden id="locale" value="#{sessionScope.locale}"/>
+				<h:inputHidden id="currencyCode" value="#{sessionScope.currencyCode}"/>
+				<h:inputHidden id="portalSystemReturnURL" value="#{sessionScope.portalSystemReturnURL}"/>
+				<h:inputHidden id="prefPaymentMethods" value="#{sessionScope.prefPaymentMethods}"/>
+			</h:form>
+			<table width="100%" border="0">
+				<tr>
+					<td>#{paymentclient['paymentclient.errorpage.title']}</td>
+				</tr>
+			</table>
+			<table width="100%" border="0">
+				<tr>
+					<td>
+						<h:messages/>
+					</td>
+				</tr>
+				<tr>
+					<td><br/>
+						<h:outputText value="#{paymentclient['paymentclient.errorpage.retrylink']}" escape="false" rendered="#{!empty requestScope.PAYMENT_EXCEPTION and requestScope.PAYMENT_EXCEPTION.canRetry}"/>
+						<h:outputText value="#{paymentclient['paymentclient.errorpage.abortlink']}" escape="false" rendered="#{empty requestScope.PAYMENT_EXCEPTION or !requestScope.PAYMENT_EXCEPTION.canRetry}"/>
+					</td>
+				</tr>
+			</table>
+
+			<h:form id="submitForm" style="display:none;">
+				<h:inputHidden id="transactionId" value="#{gcis_rm_paymentclient_onlinepayment_sample.transactionId}"/>
+				<h:inputHidden id="applicationId" value="#{gcis_rm_paymentclient_onlinepayment_sample.applicationId}"/>
+				<h:inputHidden id="branchCode" value="#{gcis_rm_paymentclient_onlinepayment_sample.branchCode}"/>
+				<h:inputHidden id="applicationRefId" value="#{gcis_rm_paymentclient_onlinepayment_sample.applicationRefId}"/>
+				<h:inputHidden id="paymentAmount" value="#{gcis_rm_paymentclient_onlinepayment_sample.paymentAmount}"/>
+				<h:inputHidden id="locale" value="#{gcis_rm_paymentclient_onlinepayment_sample.locale}"/>
+				<h:inputHidden id="currencyCode" value="#{gcis_rm_paymentclient_onlinepayment_sample.currencyCode}"/>
+				<h:inputHidden id="portalSystemReturnURL" value="#{gcis_rm_paymentclient_onlinepayment_sample.portalSystemReturnURL}"/>
+				<h:inputHidden id="prefPaymentMethods" value="#{gcis_rm_paymentclient_onlinepayment_sample.prefPaymentMethods}"/>
+				<h:commandButton id="submitButton" action="#{gcis_rm_paymentclient_onlinepayment_sample.submitPaymentRequest}"/>
+			</h:form>
+		</h:body>
+	</f:view>
+    </ui:define>
+</ui:composition>

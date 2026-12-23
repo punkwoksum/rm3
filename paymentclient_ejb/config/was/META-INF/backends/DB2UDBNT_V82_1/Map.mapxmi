@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejbrdbmapping:EjbRdbDocumentRoot xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:LUW="http:///com/ibm/db/models/db2/luw.ecore" xmlns:Mapping="Mapping.xmi" xmlns:ejb="ejb.xmi" xmlns:ejbrdbmapping="ejbrdbmapping.xmi" xmi:id="EjbRdbDocumentRoot_1164256098515" topToBottom="true" commandStack="">
+  <helper xmi:type="ejbrdbmapping:RdbSchemaProperies" xmi:id="RdbSchemaProperies_1164256098515" primitivesDocument="DB2UDBNT_V82"/>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517234">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517234">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg373qrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517234">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_1"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg38HqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517235">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_2"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg38nqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517236">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_3"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg39HqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517237">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_4"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg39nqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517250">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_5"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3-HqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#byte[]-VARBINARY"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517251">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_6"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3-nqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#byte[]-VARBINARY"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517252">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_7"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3_HqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_AuditTrailEJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg373qrEduoiIliojB4cg"/>
+  </nested>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517250">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517250">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4FHqrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517253">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_8"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4FXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517254">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_9"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4F3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517255">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_10"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4GXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517256">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_11"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4G3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517257">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_12"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4HXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517258">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_13"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4H3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517259">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_14"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4IXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517260">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_15"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4I3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517261">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_16"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4JXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517262">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_17"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4J3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517263">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_18"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4KXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517264">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_19"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4K3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_MerchantEJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4FHqrEduoiIliojB4cg"/>
+  </nested>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517251">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517251">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg31nqrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517265">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_20"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg313qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517266">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_21"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg32XqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517267">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_22"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg323qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517268">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_23"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg33XqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#byte[]-VARBINARY"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517269">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_24"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg333qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517270">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_25"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg343qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517271">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_26"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg34XqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_PSDREJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg31nqrEduoiIliojB4cg"/>
+  </nested>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517252">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517252">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4AnqrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517272">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_27"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4A3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517273">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_28"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4BXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517274">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_29"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4B3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517275">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_30"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4CXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517276">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_31"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4C3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517277">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_32"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4DXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517278">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_33"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4D3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-CHAR(1)"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517279">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_34"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4EXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_PaymentMethodEJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg4AnqrEduoiIliojB4cg"/>
+  </nested>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517253">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517253">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3YHqrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517280">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_35"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3YXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517281">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_36"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3Y3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517282">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_37"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3ZXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517283">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_38"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3Z3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#byte[]-VARBINARY"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517284">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_39"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3aXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517285">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_40"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3bXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517286">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_41"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3a3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_PSDOEJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3YHqrEduoiIliojB4cg"/>
+  </nested>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517254">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517254">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3fnqrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517287">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_42"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3f3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517288">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_43"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3gXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517289">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_44"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3g3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#byte[]-VARBINARY"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517290">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_45"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3hXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#byte[]-VARBINARY"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517291">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_46"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3iXqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517292">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_47"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3h3qrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_PaymentTranSummaryEJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3fnqrEduoiIliojB4cg"/>
+  </nested>
+  <nested xmi:type="ejbrdbmapping:RDBEjbMapper" xmi:id="RDBEjbMapper_1164256517255">
+    <helper xmi:type="ejbrdbmapping:PrimaryTableStrategy" xmi:id="PrimaryTableStrategy_1164256517255">
+      <table xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3k3qrEduoiIliojB4cg"/>
+    </helper>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517293">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_48"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3lHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517294">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_49"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3lnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517295">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_50"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3mHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517296">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_51"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3mnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517297">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_52"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3nHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517298">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_53"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3nnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517299">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_54"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3oHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517300">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_55"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3onqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517301">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_56"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3pHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517302">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_57"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3pnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517303">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_58"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3qHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517304">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_59"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3qnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517305">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_60"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3rHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517306">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_61"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3rnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517307">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_62"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3sHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517308">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_63"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3snqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517309">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_64"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3tHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517310">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_65"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3tnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517311">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_66"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3uHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517312">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_67"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3unqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517313">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_68"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3vHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517314">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_69"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3vnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517315">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_70"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3wHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517316">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_71"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3wnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Integer-INTEGER"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517317">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_72"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3ynqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517318">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_73"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3zHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517319">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_74"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3xHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517320">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_75"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3xnqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517321">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_76"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3yHqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested> 
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517322">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_77"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctgx0nqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#String-VARCHAR"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517323">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_78"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg30HqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <nested xmi:type="ejbrdbmapping:RDBEjbFieldMapper" xmi:id="RDBEjbFieldMapper_1164256517324">
+      <inputs xmi:type="ejb:CMPAttribute" href="META-INF/ejb-jar.xml#CMPAttribute_79"/>
+      <outputs xmi:type="LUW:LUWColumn" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3znqrEduoiIliojB4cg"/>
+      <typeMapping href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#java.util.Date-TIMESTAMP"/>
+    </nested>
+    <inputs xmi:type="ejb:ContainerManagedEntity" href="META-INF/ejb-jar.xml#ContainerManagedEntity_PaymentTranEJB"/>
+    <outputs xmi:type="LUW:LUWTable" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_Ctg3k3qrEduoiIliojB4cg"/>
+  </nested>
+  <inputs xmi:type="ejb:EJBJar" href="META-INF/ejb-jar.xml#ejb-jar_1"/>
+  <outputs xmi:type="LUW:LUWDatabase" href="META-INF/backends/DB2UDBNT_V82_1/rmtest.dbm#_CfNVoHqrEduoiIliojB4cg"/>
+  <typeMapping xmi:type="Mapping:MappingRoot" href="JavatoDB2UDBNT_V82TypeMaps.V7.xmi#Java_to_DB2UDBNT_V82_TypeMaps"/>
+</ejbrdbmapping:EjbRdbDocumentRoot>

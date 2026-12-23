@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ejb-jar-bnd xmlns="http://websphere.ibm.com/xml/ns/javaee"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://websphere.ibm.com/xml/ns/javaee http://websphere.ibm.com/xml/ns/javaee/ibm-ejb-jar-bnd_1_0.xsd"
+             version="1.0">
+  <session name="BackgroundRecoverySessionEJB" component-id="gcis_rm_paymentclient/gcis_rm_paymentclient_ejb/BackgroundRecoverySessionEJB">
+    <resource-ref name="jdbc/RMDataSource" binding-name="jdbc/RMDataSource"/>
+  </session>
+
+  <session name="OnlinePaymentSessionEJB" component-id="gcis_rm_paymentclient/gcis_rm_paymentclient_ejb/OnlinePaymentSessionEJB">
+    <resource-ref name="jdbc/RMDataSource" binding-name="jdbc/RMDataSource"/>
+  </session>
+
+  <session name="OnlineStatusEnquirySessionEJB" component-id="gcis_rm_paymentclient/gcis_rm_paymentclient_ejb/OnlineStatusEnquirySessionEJB">
+    <resource-ref name="jdbc/RMDataSource" binding-name="jdbc/RMDataSource"/>
+  </session>
+
+  <session name="PaymentConfigEnquirySessionEJB" component-id="gcis_rm_paymentclient/gcis_rm_paymentclient_ejb/PaymentConfigEnquirySessionEJB">
+    <resource-ref name="jdbc/RMDataSource" binding-name="jdbc/RMDataSource"/>
+  </session>
+
+  <message-driven name="BackgroundRecoveryMessageDrivenEJB">
+    <jca-adapter activation-spec-binding-name="queue/BackgroundRecoveryQueue.ac" destination-binding-name="queue/BackgroundRecoveryQueue"/>
+  </message-driven>
+
+  <message-driven name="PaymentConfigEnquiryMessageDrivenEJB">
+    <jca-adapter activation-spec-binding-name="queue/PaymentMethodAvailEnquiryQueue.ac" destination-binding-name="queue/PaymentMethodAvailEnquiryQueue"/>
+  </message-driven>
+
+</ejb-jar-bnd>
+
